@@ -776,7 +776,7 @@ CREATE TABLE users (
    password text NOT NULL,
    last_login timestamp default now(),
    created_on timestamp default now(),
-   active_status boolean NULL,
+   disabled boolean NULL,
    PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX users_index1 ON users(login);

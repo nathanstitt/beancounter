@@ -152,10 +152,10 @@ namespace sql {
 			{ }
 
 			//! place values from all rows selected by sqlstmt into containers
+			//! returns std::pair<rows,columns> that were selected
 			std::pair<int,int> exec( T &con) {
 				typedef typename utils::remove_pointer<typename T::value_type>::type row_container;
 				
-				int num_vals = 0;
 				std::string sqlstmt = (*ptr_).buffer_.flush();
 				(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
 				PGresult *res = PQexec( (*ptr_).conn, sqlstmt.c_str() );

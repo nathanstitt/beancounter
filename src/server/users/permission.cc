@@ -32,8 +32,8 @@ permission_i::permission_i( int  id ) :
 }
 
 permission_i::permission_i() :
-	id_ ( 0 ),
 	savable_i("New Permission"),
+	id_ ( 0 ),
 	rs( sql::tables::permissions() ),
 	mc_( modules::cache::instance() )
 {
@@ -120,6 +120,7 @@ permission_i::perm_code(){
 users::groups_seq * 
 permission_i::groups_having() {
 	users::groups_seq *ret_val = new users::groups_seq;
+
 	groups_cache *g_cache = groups_cache::instance();
 	sql::tables::perm_mappings table;
 	sql::recordset< utils::tuple< sql::tables::perm_mappings::grp<> > > rs( table );
@@ -147,6 +148,7 @@ permission_i::add_group(users::group_ptr group) {
 			this->remove_group_from_children( this,group );
 		}
 	}
+	return ret_val;
 }
 
 
@@ -198,6 +200,7 @@ permission_i::remove_group_from_children( permission_i *perm,const users::group_
 			ret_val = (*ci)->del_group(group);
 		}
 	}
+	return ret_val;
 }
 
 CORBA::Boolean

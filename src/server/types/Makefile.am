@@ -12,6 +12,8 @@ long_obj.cc \
 boolean_obj.cc \
 date_obj.cc
 
+CXXFLAGS = -Wall $(OPTIMIZATION) $(CORBA_CFLAGS)
+
 INCLUDES = -I@top_srcdir@/src/server -I../../ -I../../bc-corba -I@top_srcdir@/src/server/include
 
 

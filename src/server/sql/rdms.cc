@@ -216,7 +216,7 @@ bool
 rdms::release(){
 	this->abort_trans();
 	this->abandon_statement();
-	sql_queue_mutex.unlock();
+	sql_queue_mutex.lock();
 	bench_warmers.push( this );
 	sql_queue_mutex.unlock();
 	return in_trans_;

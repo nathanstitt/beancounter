@@ -68,11 +68,11 @@ namespace modules {
 			sql::tables::modules::name<types::string_obj_i>,
 			sql::tables::modules::description<types::string_obj_i> 
 		> tuple_type;
-
+		int id_;
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
-                int id_;
+                
 		bool is_active_;
 
 		// utility method to initialize state

@@ -89,7 +89,7 @@ namespace users {
 			sql::tables::permissions::name<types::string_obj_i>,
 			sql::tables::permissions::description<types::string_obj_i> 
 		> tuple_type;
-
+		int id_;
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
@@ -102,7 +102,7 @@ namespace users {
 		
 		modules::cache *mc_;
 
-		int id_;
+	
 
 	};
 }

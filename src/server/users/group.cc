@@ -58,7 +58,6 @@ group_i::read_values(){
 
 void
 group_i::set_id(int value){
-
 	id_ = value;
 	where_.set( id_ );
 	rs.exec( &where_ );
@@ -92,7 +91,6 @@ group_i::description(){
 		ret_val->set_mandatory( true );
 	}
 	return ret_val->_this();
-
 }
 
 users::users_seq* 

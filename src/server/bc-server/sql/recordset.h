@@ -54,7 +54,7 @@ namespace sql {
 		field(){
 			return  &utils::tuples::get<Index>(tuple_);
 		}
-		inline int size() const {
+		inline typename std::list<row<Tuple>* >::size_type size() const {
 			return container_.size();
 		}
 		inline bool empty() const {
@@ -82,7 +82,8 @@ namespace sql {
 
 			container<Tuple> insertor(this);
 			rdms::selector<container<Tuple> > selecter( sql );
-			selecter.exec( insertor );
+			std::pair<int,int> ret = selecter.exec( insertor );
+			return ret.first;
 		}
 
 		row<Tuple>*

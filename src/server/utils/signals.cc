@@ -31,11 +31,11 @@
 #include <signal.h>
 #include <unistd.h>
 #include <stdio.h>
-
+#include <fstream>
 static std::list<utils::callback*> call_backs;
 static omni_mutex call_back_mutex;
 static CORBA::ORB_var *orb;
-
+static std::ofstream *log_file = 0;
 bool init_shutdown_thread();
 
 void
@@ -49,7 +49,14 @@ bool
 utils::initialize_objects::operator()(){
 
 	bool ret_val = true;
-	ret_val = utils::log_control::initialize_logging( std::cout, LOG_DEBUG );
+// 	log_file = new std::ofstream();
+// 	log_file->open ("debug.log");
+
+	if ( log_file && log_file->is_open() ) {
+		ret_val = utils::log_control::initialize_logging( *log_file, LOG_DEBUG );
+	} else {
+		ret_val = utils::log_control::initialize_logging( std::cout, LOG_DEBUG );
+	}
 
 	if ( ret_val ) {
 		ret_val = sql::rdms::initialize();
@@ -138,11 +145,15 @@ utils::shutdown(){
 	bool ret_val = true;
 	for ( std::list<callback*>::reverse_iterator it = call_backs.rbegin(); ret_val && ( call_backs.rend() != it); it++ ){
 		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call shutdown handler for " << (*it)->name() << std::endl;
-	
 		if ( ! (*it)->shutdown() ){
 			std::cerr << (*it)->name() << " failed to shutdown" << std::endl;
 			ret_val = false;
 		}
+		delete *it;
+	}
+
+	if ( log_file && log_file->is_open() ) {
+		log_file->close();
 	}
 	return ret_val;
 };

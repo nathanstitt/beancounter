@@ -64,13 +64,23 @@ namespace sql {
 		{ }
 
 		bool set_where( const base_field &where ){
+			if ( where_ ){
+				delete where_;
+				where_ = 0;
+			}
 			where_ = where.clone();
+			return true;
 		}
 
 		//! set sequence that should be checked if an insert
 		//! is performed by write_values
 		bool set_sequence( const base_field &sequence ){
+			if ( sequence_ ) {
+				delete sequence_;
+				sequence_ = 0;
+			}
 			sequence_ = sequence.clone();
+			return true;
 		}
 
 		//! write values to rdms

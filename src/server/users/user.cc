@@ -35,8 +35,8 @@ user_i::user_i( int id ) :
 
 
 user_i::user_i() : 
-	id_( 0 ),
 	savable_i( "New User" ),
+	id_( 0 ),
 	rs( sql::tables::users() )
 {
 	rs.add_row();
@@ -157,10 +157,10 @@ user_i::sync(){
 CORBA::Boolean
 user_i::has_perm( modules::entry_ptr module, CORBA::Short perm ){
 
-	modules::cache *mc = modules::cache::instance();
-	modules::entry_i *entry = mc->get_entry( module->id() );
+	//	modules::cache *mc = modules::cache::instance();
+	//	modules::entry_i *entry = mc->get_entry( module->id() );
 
-	permissions_cache *pcache = permissions_cache::instance();
+	//	permissions_cache *pcache = permissions_cache::instance();
 	//	return pcache->has_perm( this,  );
 	return true;
 }

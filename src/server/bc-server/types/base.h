@@ -76,12 +76,12 @@ namespace types {
 		bool read_only_;
 		bool linked_;
 		bool mandatory_;
-
+		std::string label_;
 		sql::base_field *field_;
 		omni_mutex in_use_mutex_;
 		int number_in_use_;
 		errors::type error_;
-		std::string label_;
+	
 	};
 
 }

@@ -278,5 +278,5 @@ groups_cache::add_group( group_i *group ){
 
 
 groups_cache::~groups_cache(){
-	delete root_group_;
+	//	delete root_group_;
 }

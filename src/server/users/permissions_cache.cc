@@ -56,7 +56,9 @@ permissions_cache::groups_perms( group_i *group ){
 	for ( groups_hash_t::iterator it = ghit.first; it != ghit.second; it++ ){
 		ret_val.push_back( (*it).second );
 	}
+	return ret_val;
 }
+
 
 bool
 permissions_cache::has_perm( group_i *group, permission_i* perm ){

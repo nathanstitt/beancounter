@@ -51,8 +51,8 @@ sql::base_field::create() const {
 sql::base_field::base_field( const sql::base_field &ptr ) : 
 	name_(ptr.name_),
 	table_name_(ptr.table_name_),
-	is_set_( ptr.is_set_ ),
-	select_as_ ( ptr.select_as_)
+	select_as_ ( ptr.select_as_),
+	is_set_( ptr.is_set_ )
 {
 
 }

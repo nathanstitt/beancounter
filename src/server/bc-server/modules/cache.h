@@ -50,6 +50,7 @@ namespace modules {
 			      entries_cache_.end() != it; it++ ){
 				*container++ =  (*it).second;
 			}
+			return true;
 		}
 	private:
 		struct callback : ::utils::callback {

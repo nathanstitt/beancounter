@@ -182,10 +182,8 @@ utils::log_ptr::~log_ptr(){
 		count_mutex_->unlock();
 		delete count_;
 		delete count_mutex_;
-		log_mutex_.unlock();
+		//	log_mutex_.unlock();
 	} else {
 		count_mutex_->unlock();
 	}
 }
-	
-

@@ -174,7 +174,7 @@ bool init_corba(int argc, char **argv){
 			std::cerr << "Unable to bind login object\n";
 			return 1;
 		}
-
+	
 		modules::entries_i *entries = new modules::entries_i;
 		entries->_add_ref();
 		PortableServer::ObjectId_var entries_id = poa->activate_object( entries );
@@ -192,6 +192,9 @@ bool init_corba(int argc, char **argv){
 		pman->activate();
 
 		orb->run();
+
+		delete entries;
+		delete login;
 
 	}
 	catch(CORBA::SystemException&) {
@@ -215,6 +218,7 @@ bool init_corba(int argc, char **argv){
 	}
 
 	orb->destroy();
+
  	return 0;
 }
 

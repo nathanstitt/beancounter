@@ -88,7 +88,6 @@ namespace users {
 		typedef gnu::hash_multimap<int,permission_i*, gnu::hash<int>, gnu::equal_to<int> > groups_hash_t;
 		groups_hash_t groups_hash_;
 
-
 		// type of hash map that holds our absolute perm id -> their location in our perm tree
 		typedef gnu::hash_map< int , permission_i*, gnu::hash<int>, gnu::equal_to<int> > perms_hash_t;
 		perms_hash_t perms_hash_;
@@ -102,8 +101,6 @@ namespace users {
 		permission_i *root_perm_;
 		
 		groups_cache *gc_;
-
-		
 
 	};
 }
