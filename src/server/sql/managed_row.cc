@@ -23,7 +23,7 @@
 
 using namespace SQL;
 
-managed_row::managed_row( SQL::table table ) :
+managed_row::managed_row( const SQL::table& table ) :
 	table_( table ),
 	where_( 0 ),
 	sequence_( 0 )

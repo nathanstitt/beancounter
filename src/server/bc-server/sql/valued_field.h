@@ -54,7 +54,7 @@ namespace SQL {
 			return new valued_field<CONV_FUNC>( *this );
 		}
 
-		virtual valued_field<CONV_FUNC>* create() const {
+		virtual valued_field<conv_func>* create() const {
 			return new valued_field<CONV_FUNC>();
 		}
 

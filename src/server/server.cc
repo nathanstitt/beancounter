@@ -34,7 +34,6 @@
 
 #include <dlfcn.h>
 #include "bc-server/sql/valued_field.h"
-#include "bc-server/sql/tables.h"
 #include "bc-server/modules/entry.h"
 
 std::string mem_use ();

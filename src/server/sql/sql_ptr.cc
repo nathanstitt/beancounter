@@ -21,7 +21,6 @@
 
 using namespace SQL;
 
-
 sql_ptr::sql_ptr() :
 	handle_( SQL::sql::handle() ),
 	count_( new unsigned int(1) ),

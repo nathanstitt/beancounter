@@ -29,7 +29,7 @@
 namespace SQL {
 	class managed_row {
 	public:
-		managed_row( SQL::table table );
+		managed_row( const SQL::table& table );
 		bool add_field( SQL::field &field );
 		bool get_values( SQL::field &where );
 		bool write_values();
