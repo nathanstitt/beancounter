@@ -25,8 +25,7 @@
 using namespace users;
 
 permission_i::permission_i( int  id ) :
-	rs( sql::tables::permissions() ),
-	node_( 0 )
+	rs( sql::tables::permissions() )
 {
 	this->set_id( id );
 }
@@ -34,8 +33,7 @@ permission_i::permission_i( int  id ) :
 permission_i::permission_i() :
 	id_ ( 0 ),
 	savable_i("New User"),
-	rs( sql::tables::permissions() ),
-	node_( 0 )
+	rs( sql::tables::permissions() )
 {
 	rs.add_row();
 	this->read_values();
@@ -111,20 +109,6 @@ permission_i::perm_code(){
 	return  code_->get();
 }
 
-
-utils::tree<permission_i*>*
-permission_i::get_node(){
-	return node_;
-}
-
-
-bool
-permission_i::set_node( utils::tree<permission_i*> *node ){
-	node_=node;
-	return true;
-}
-
-
 		
 users::groups_seq * 
 permission_i::groups_having() {
@@ -159,7 +143,7 @@ permission_i::add_group(users::group_ptr group) {
 
 	if ( rw.write_values() ) {
 		permissions_cache *pcache = permissions_cache::instance();
-		if (  pcache->add_perm_to_group( group->id(),node_ ) ) {
+		if (  pcache->add_perm_to_group( group->id(), this ) ) {
 			ret_val = this->remove_group_from_children( this,group );
 		}
 	}
@@ -175,28 +159,29 @@ permissions_seq*
 permission_i::child_permissions() {
 	permissions_seq *ret_val = new permissions_seq;
   	CORBA::ULong i = 0;
-  	if ( node_){
-  		ret_val->length( node_->num_children() );
-  		for ( utils::tree<permission_i*>::iterator it = node_->begin(); node_->end() != it ; it++ ) {
-			(*ret_val)[ i ] =  (*it)->value()->_this();
-  			i++;
-  		}
-  	}
+	ret_val->length( this->num_children() );
+	for ( utils::tree<permission_i>::iterator it = this->begin(); this->end() != it; it++ ){
+		permission_i *perm = dynamic_cast<permission_i*>( (*it) );
+		//		permission_i *perm = dynamic_cast<permission_i>( &(*it) );
+		if ( perm ) {
+			(*ret_val)[ i ] =  perm->_this();
+		} else {
+			(*LOG(LOG_ERR,"users::permission")) << "AWK! our child is not of the same type that we are ( dynamic_cast failed )\n";
+		}
+
+		i++;
+	}
 	return ret_val;
 }
 
 permission_ptr
 permission_i::parent() {
- 	if ( node_){
-		if ( node_->is_root() ) {
-			return users::permission::_nil();
-		} else {
-			return node_->parent()->value()->_this();
-		}
- 	} else {
-		return users::permission::_nil();
+	permission_ptr ret_val = users::permission::_nil();
+	if ( this->parent() ){
+		permission_i *perm = (*it);//dynamic_cast<permission_i*>( this->parent() );
+		ret_val = perm->_this();
 	}
-	return users::permission::_nil();
+	return ret_val;
 }
 
 users::users_seq *
@@ -210,8 +195,8 @@ permission_i::users_having() {
 bool
 permission_i::remove_group_from_children( permission_i *perm,const users::group_ptr& group ){
 	bool ret_val = true;
-	for ( utils::tree<permission_i*>::iterator ci = perm->node_->begin(); 
-	      ( perm->node_->end() != ci) && ret_val;  ci++ ) {
+	for ( utils::tree<permission_i>::iterator ci = perm->begin();
+	      ( perm->end() != ci) && ret_val;  ci++ ) {
 
 		ret_val = (*ci)->value()->remove_group_from_children( (*ci)->value(), group );
 		if ( ret_val )
@@ -228,7 +213,7 @@ permission_i::del_group( users::group_ptr group ) {
 	where.set( group->id() );
 	if  ( rw.remove( where ) ) {
 		permissions_cache *pcache = permissions_cache::instance();
-		ret_val = pcache->remove_perm( group->id(),node_);
+		ret_val = pcache->remove_perm( group->id(),this );
 	}
 	if ( ! ret_val ) {
 		(*LOG(LOG_ERR,"users::permission")) << "failed to remove group id: " << group->id() << " from permission id: " << id_ << "\n";
@@ -258,7 +243,7 @@ permission_i::reparent( permission_ptr parent ){
 
 	permissions_cache *pcache = permissions_cache::instance();
 
-	utils::tree<permission_i*>* parent_perm = pcache->get_perm( parent->id() );
+	permission_i* parent_perm = pcache->get_perm( parent->id() );
 
 	if ( parent_perm ){
 		sql::tables::permissions table;
@@ -269,13 +254,17 @@ permission_i::reparent( permission_ptr parent ){
 		rw.field<0>()->set( parent->id() );
 		where.set( id_ );
 		if ( rw.write_values() ) {
-			ret_val = node_->reparent( parent_perm );
+			ret_val = node_->reparent( parent_perm->node() );
 		}
-	} else {
+	}
+
+	if ( ! ret_val ) {
 		(*LOG(LOG_ERR,"users::permission"))  << "Failed to retrieve permission object for perm id: "
 						     << parent->id()
 						     << " from perm cache\n";
 	}
+
+
 	return ret_val;
 }
 

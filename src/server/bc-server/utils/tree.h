@@ -24,7 +24,6 @@
 #include "omnithread.h"
 #include <list>
 
-static omni_mutex mutex_;
 
 namespace utils {
 
@@ -34,39 +33,39 @@ namespace utils {
 	class tree {
 	public:
 		/* tree's iterator class to interator of it's children */
-		typedef typename std::list<tree*>::iterator iterator;
-		typedef typename std::list<tree*>::iterator const_iterator;
-		//! ctor
-		tree(T value) : value_(value) {
-			parent_ = 0;
-		}
+		typedef typename std::list<T*>::iterator iterator;
+		typedef typename std::list<T*>::iterator const_iterator;
+
 		//! return parent of current node, or 
 		//! NULL if this node is root
-		tree* parent(){
+		T* parent(){
 			return parent_;
 		}
+
 		//! change parent of node to new_parent
-		bool reparent(tree *new_parent){
+		bool set_parent( T *new_parent ){
 			bool ret_val = false;
 			if ( parent_->remove_child( this ) ){
 				if (  new_parent->add_child( this ) ){
 					ret_val = true;
 				} else {
-					std::cout << "coulnt add child\n";
+					(*LOG(LOG_ERR,"utils::tree")) << "failed to add child\n";
 				}
 			} else {
-				std::cout << "couldnt remove child\n";
+				(*LOG(LOG_ERR,"utils::tree")) << "failed remove child\n";
 			}
 			return ret_val;
 		}
+
 		//! is this node the root of our tree?
 		bool is_root(){
 			// here we rely on the fact that if we
 			// are parent, our parent_ ptr is set to 0
 		       return  ! parent_;
 		}
+
 		//! are we a parent of node?
-		bool is_parent( tree* node ){
+		bool is_parent( T* node ){
 			bool ret_val = false;
 			if ( node == this ) {
 					ret_val = true;
@@ -74,8 +73,8 @@ namespace utils {
 				ret_val = parent_->is_parent( node );
 			}
 			return ret_val;
-			
 		}
+
 		//! iterator to first child node
 		iterator begin(){
 			return children_.begin();
@@ -95,27 +94,14 @@ namespace utils {
 		};
 
 		//! are we a child of node?
-		bool is_child ( tree* node ){
+		bool is_child ( T* node ){
 			bool ret_val = false;
 			for ( iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
-					if ( (*cur_child) == node || ( (*cur_child)->is_child( node ) )) {
-						ret_val = true;
-						break;
-					}
+				if ( (*cur_child) == node || ( (*cur_child)->is_child( node ) )) {
+					ret_val = true;
+					break;
+				}
 			}
-			return ret_val;
-		}
-
-		//! get value associated with node
-		T value(){
-			return value_;
-		}
-
-		//! add a child to node
-		tree* add_child(T value){
-			// create the child
-			tree<T>* ret_val = new tree<T>(this,value);
-			this->add_child(ret_val);
 			return ret_val;
 		}
 
@@ -125,37 +111,43 @@ namespace utils {
 			return children_.size();
 		}
 
+
+	protected:
+		//! ctor
+		tree() {
+			parent_ = 0;
+		}
+
 		//! dtor
-		~tree(){
+		virtual ~tree(){
 			for ( iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
 				delete (*cur_child);
 			}
 		}
 	private:
 		// do the grunt work of adding child
-		bool add_child( tree* node ){
+		inline bool add_child( T* node ){
 			mutex_.lock();
 			children_.push_front(node);
 			node->iterator_ = children_.begin();
 			mutex_.unlock();
 			return true;
 		}
+
 		// do the grunt work of removeing a child
-		bool remove_child( tree* node ){
+		inline bool remove_child( T* node ){
 			mutex_.lock();
 			children_.erase( node->iterator_ );
 			mutex_.unlock();
 			return true;
 		}
-		std::list<tree*> children_;
-		tree *parent_;
-		iterator iterator_;
-		
-		tree( tree *parent,T value ) :
-			parent_(parent), value_(value) {
-		}
 
-		T value_;
+		std::list<T*> children_;
+
+		T *parent_;
+
+		iterator iterator_;
+		omni_mutex mutex_;
 	};
 }
 

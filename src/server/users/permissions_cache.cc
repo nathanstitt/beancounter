@@ -84,7 +84,9 @@ permissions_cache::callback::name() const {
 }
 
 
-
+permissions_cache::~permissions_cache(){
+	root_->_remove_ref();
+}
 
 // FIXME this is IMHO ugly ass code, but am not
 // that worried about it at the present, as it will
@@ -121,8 +123,9 @@ permissions_cache::read_perms(){
 		permission_i *entry = new permission_i( id->get() );
 		entry->_add_ref(); // keep it around until we don't need it
 		if ( ! root_ && ( id->get() == parent->get() ) ){
-			root_ = new utils::tree<permission_i*>(entry);
-			entry->set_node( root_ );
+			root_ = entry;
+		
+
 			perms_hash_[ id->get() ] = root_;
 			// attempt to find module that the perm belongs in
 			perms_module_hash_type *hash = this->find_module( str_code->get() );
@@ -182,11 +185,10 @@ permissions_cache::map_tree ( std::vector<perm_st*>& v_perms ) {
 			// did we find it?
 			if ( found != perms_hash_.end() ){
 
-				utils::tree<permission_i*> *perm_node = (*found).second->add_child( (*perm)->p );
-				(*perm)->p->set_node( perm_node );
+				(*perm)->p->set_parent ( (*found).second );
 
 				// yes, so add it to our perms_hash_
-				perms_hash_[ (*perm)->id ] = perm_node;
+				perms_hash_[ (*perm)->id ] = (*perm)->p;
 
 				// attempt to find module that the perm belongs in
 				perms_module_hash_type *hash = this->find_module( (*perm)->code );
@@ -253,9 +255,9 @@ permissions_cache::map_groups(){
 		assert( group );
 		assert( perm );
 
-		std::vector<utils::tree<permission_i*>* > *v;
+		group_perms_type *v;
 
-		utils::tree<permission_i*> *perm_obj =this->find_perm ( perm->get() );
+		permission_i *perm_obj =this->find_perm ( perm->get() );
 
 		groups_hash_type::const_iterator it = groups_hash_.find( group->get() );
 
@@ -277,15 +279,15 @@ permissions_cache::map_groups(){
 	}
 }
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::get_perm( int perm_id ) {
 	return this->find_perm( perm_id );
 }
 
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code ){
-	utils::tree<permission_i*> *ret_val = 0;
+	permission_i *ret_val = 0;
 	perms_module_hash_type* module = this->find_module( module_code );
 	if ( module ) {
 		ret_val = this->find_perm( module, perm_code);
@@ -309,7 +311,7 @@ permissions_cache::find_module(const std::string& module){
 };
 
 bool
-permissions_cache::remove_perm(group_perms_type* group_perms,utils::tree<permission_i*>* perm){
+permissions_cache::remove_perm(group_perms_type* group_perms, permission_i* perm){
 	bool ret_val = false;
 	if ( perm ){
 		group_perms_type::iterator result = std::find(group_perms->begin(), group_perms->end(), perm);
@@ -322,7 +324,7 @@ permissions_cache::remove_perm(group_perms_type* group_perms,utils::tree<permiss
 }
 
 bool
-permissions_cache::remove_perm( const int group_id, utils::tree<permission_i*>* perm ) {
+permissions_cache::remove_perm( const int group_id, permission_i* perm ) {
 	return this->remove_perm( this->groups_perms( group_id ) ,perm);
 }
 
@@ -330,7 +332,7 @@ bool
 permissions_cache::remove_perm(const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code){
 	bool ret_val = false;
 	
-	utils::tree<permission_i*>* perm = this->find_perm( this->find_module( module_code ), perm_code);
+	permission_i* perm = this->find_perm( this->find_module( module_code ), perm_code);
 	if ( perm ){
 		ret_val = this->remove_perm( this->groups_perms( group_id ) ,perm);
 	}
@@ -339,7 +341,7 @@ permissions_cache::remove_perm(const int group_id,const modules::mcode& module_c
 
 
 bool
-permissions_cache::add_perm_to_group( const int group_id, utils::tree<permission_i*>* perm ){
+permissions_cache::add_perm_to_group( const int group_id, permission_i *perm ){
 	bool ret_val = false;
 	std::cout << __LINE__ << " " << group_id << "\n";
 	group_perms_type* group_perms = this->groups_perms( group_id );
@@ -376,9 +378,9 @@ permissions_cache::groups_perms( const int group_id ){
 	return ret_val;
 }
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::find_perm( const std::string& module,const perms::perm_code& permission ){
-	utils::tree<permission_i*>* ret_val = 0;
+	permission_i* ret_val = 0;
 
 	// first we need to find the hash_table to query for the given module
 	perms_module_hash_type *perms_hash = this->find_module(module);
@@ -392,9 +394,9 @@ permissions_cache::find_perm( const std::string& module,const perms::perm_code& 
 	return ret_val;
 }
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_code perm_code ){
-	utils::tree<permission_i*>* ret_val = 0;
+	permission_i* ret_val = 0;
 	if (module_hash){
 		perms_module_hash_type::const_iterator it = module_hash->find( perm_code );
 		
@@ -405,9 +407,9 @@ permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_cod
 	return ret_val;
 }
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::find_perm( int perm ){
-	utils::tree<permission_i*> *ret_val = 0;
+	permission_i *ret_val = 0;
 
 	perms_hash_type::const_iterator it = perms_hash_.find( perm );
 	if ( it != perms_hash_.end() ){
@@ -420,7 +422,7 @@ permissions_cache::find_perm( int perm ){
 bool
 permissions_cache::has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission ){
 	bool ret_val = 0;
-	utils::tree<permission_i*>* perm = this->find_perm( module,permission );
+	permission_i* perm = this->find_perm( module,permission );
 	if ( permission ){
 		ret_val = this->check_perm( user,perm );
 	}
@@ -433,7 +435,7 @@ permissions_cache::has_perm( users::user_i *user, const std::string& module,cons
 // check if a the user has the given permission.
 // walks through each group the user belongs to calling check_perm(group,perm) for it.
 bool
-permissions_cache::check_perm( users::user_i *user,utils::tree<permission_i*> *perm){
+permissions_cache::check_perm( users::user_i *user,permission_i *perm){
 	bool ret_val = false;
 	
 	// get a reference to our groups_cache singleton class
@@ -462,7 +464,7 @@ permissions_cache::check_perm( users::user_i *user,utils::tree<permission_i*> *p
 // check if a group has the given permission. walks up the tree for to locate
 // a the permission if nessacery.
 bool
-permissions_cache::check_perm( users::group_i *group,utils::tree<permission_i*> *perm ){
+permissions_cache::check_perm( users::group_i *group,permission_i *perm ){
 	bool ret_val = false;
 
 	groups_hash_type::const_iterator it = groups_hash_.find( group->curval() );
@@ -485,7 +487,7 @@ permissions_cache::check_perm( users::group_i *group,utils::tree<permission_i*> 
 }
 
 
-utils::tree<permission_i*>*
+permission_i*
 permissions_cache::root_perm(){
 	(*LOG(LOG_DEBUG,"perm_cache")) << "Root: " << root_  << "\n";
 	return root_;

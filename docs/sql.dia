@@ -25,7 +25,7 @@
           <dia:boolean val="true"/>
         </dia:attribute>
         <dia:attribute name="scaling">
-          <dia:real val="0.175283"/>
+          <dia:real val="0.175351"/>
         </dia:attribute>
         <dia:attribute name="fitto">
           <dia:boolean val="true"/>
@@ -12614,19 +12614,19 @@
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O131">
       <dia:attribute name="obj_pos">
-        <dia:point val="-369.91,-140.539"/>
+        <dia:point val="-370.86,-140.339"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-369.915,-140.544;-360.379,-136.134"/>
+        <dia:rectangle val="-370.865,-140.344;-361.329,-135.134"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="-369.91,-140.539"/>
+        <dia:point val="-370.86,-140.339"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="9.5264"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="4.4"/>
+        <dia:real val="5.2"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#groups#</dia:string>
@@ -12678,6 +12678,26 @@
         </dia:composite>
         <dia:composite type="umlattribute">
           <dia:attribute name="name">
+            <dia:string>#parent#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#int#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string/>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
             <dia:string>#name#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
@@ -12725,14 +12745,14 @@
     </dia:object>
     <dia:object type="UML - Association" version="0" id="O132">
       <dia:attribute name="obj_pos">
-        <dia:point val="-370.764,-127.52"/>
+        <dia:point val="-371.114,-129.07"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-372.797,-145.45;-370.216,-126.72"/>
+        <dia:rectangle val="-372.797,-145.45;-370.216,-128.27"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-370.764,-127.52"/>
-        <dia:point val="-372.792,-127.52"/>
+        <dia:point val="-371.114,-129.07"/>
+        <dia:point val="-372.792,-129.07"/>
         <dia:point val="-372.792,-144.65"/>
         <dia:point val="-370.221,-144.65"/>
       </dia:attribute>
@@ -12778,7 +12798,7 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O191" connection="8"/>
+        <dia:connection handle="0" to="O184" connection="8"/>
         <dia:connection handle="1" to="O134" connection="10"/>
       </dia:connections>
     </dia:object>
@@ -13066,14 +13086,14 @@
     </dia:object>
     <dia:object type="UML - Association" version="0" id="O135">
       <dia:attribute name="obj_pos">
-        <dia:point val="-369.91,-138.639"/>
+        <dia:point val="-370.86,-138.439"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-372.243,-144.65;-369.905,-137.839"/>
+        <dia:rectangle val="-372.243,-144.65;-370.216,-137.639"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-369.91,-138.639"/>
-        <dia:point val="-372.238,-138.639"/>
+        <dia:point val="-370.86,-138.439"/>
+        <dia:point val="-372.238,-138.439"/>
         <dia:point val="-372.238,-143.85"/>
         <dia:point val="-370.221,-143.85"/>
       </dia:attribute>
@@ -13236,14 +13256,14 @@
     </dia:object>
     <dia:object type="UML - Association" version="0" id="O137">
       <dia:attribute name="obj_pos">
-        <dia:point val="-369.91,-138.639"/>
+        <dia:point val="-370.86,-138.439"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
         <dia:rectangle val="-371.601,-142.939;-358.851,-133.452"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-369.91,-138.639"/>
-        <dia:point val="-371.596,-138.639"/>
+        <dia:point val="-370.86,-138.439"/>
+        <dia:point val="-371.596,-138.439"/>
         <dia:point val="-371.596,-142.139"/>
         <dia:point val="-359.645,-142.139"/>
         <dia:point val="-359.645,-134.252"/>
@@ -13361,607 +13381,6 @@
       </dia:connections>
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O139">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-335.172,-139.882"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-335.177,-139.887;-327.095,-135.477"/>
-      </dia:attribute>
-      <dia:attribute name="elem_corner">
-        <dia:point val="-335.172,-139.882"/>
-      </dia:attribute>
-      <dia:attribute name="elem_width">
-        <dia:real val="8.072"/>
-      </dia:attribute>
-      <dia:attribute name="elem_height">
-        <dia:real val="4.4"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string>#log_ojbs#</dia:string>
-      </dia:attribute>
-      <dia:attribute name="stereotype">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="abstract">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_attributes">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_operations">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="visible_attributes">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="visible_operations">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="foreground_color">
-        <dia:color val="#000000"/>
-      </dia:attribute>
-      <dia:attribute name="background_color">
-        <dia:color val="#ffffff"/>
-      </dia:attribute>
-      <dia:attribute name="attributes">
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#id#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="2"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#ojb_name#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#text#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#descrip#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#text#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:attribute name="operations"/>
-      <dia:attribute name="template">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="templates"/>
-    </dia:object>
-    <dia:object type="UML - Class" version="0" id="O140">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-345.144,-139.811"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-345.149,-139.816;-338.43,-135.406"/>
-      </dia:attribute>
-      <dia:attribute name="elem_corner">
-        <dia:point val="-345.144,-139.811"/>
-      </dia:attribute>
-      <dia:attribute name="elem_width">
-        <dia:real val="6.7085"/>
-      </dia:attribute>
-      <dia:attribute name="elem_height">
-        <dia:real val="4.4"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string>#log_enabled#</dia:string>
-      </dia:attribute>
-      <dia:attribute name="stereotype">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="abstract">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_attributes">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_operations">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="visible_attributes">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="visible_operations">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="foreground_color">
-        <dia:color val="#000000"/>
-      </dia:attribute>
-      <dia:attribute name="background_color">
-        <dia:color val="#ffffff"/>
-      </dia:attribute>
-      <dia:attribute name="attributes">
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#id#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="2"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#grp#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#log#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:attribute name="operations"/>
-      <dia:attribute name="template">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="templates"/>
-    </dia:object>
-    <dia:object type="UML - Association" version="0" id="O141">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-369.91,-138.639"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-371.247,-139.439;-345.139,-131.102"/>
-      </dia:attribute>
-      <dia:attribute name="orth_points">
-        <dia:point val="-369.91,-138.639"/>
-        <dia:point val="-371.242,-138.639"/>
-        <dia:point val="-371.242,-131.107"/>
-        <dia:point val="-347.344,-131.107"/>
-        <dia:point val="-347.344,-137.111"/>
-        <dia:point val="-345.144,-137.111"/>
-      </dia:attribute>
-      <dia:attribute name="orth_orient">
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="direction">
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="ends">
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:connections>
-        <dia:connection handle="0" to="O131" connection="8"/>
-        <dia:connection handle="1" to="O140" connection="10"/>
-      </dia:connections>
-    </dia:object>
-    <dia:object type="UML - Association" version="0" id="O142">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-335.172,-137.982"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-346.28,-141.205;-335.167,-135.511"/>
-      </dia:attribute>
-      <dia:attribute name="orth_points">
-        <dia:point val="-335.172,-137.982"/>
-        <dia:point val="-337.16,-137.982"/>
-        <dia:point val="-337.16,-140.405"/>
-        <dia:point val="-346.275,-140.405"/>
-        <dia:point val="-346.275,-136.311"/>
-        <dia:point val="-345.144,-136.311"/>
-      </dia:attribute>
-      <dia:attribute name="orth_orient">
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="direction">
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="ends">
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:connections>
-        <dia:connection handle="0" to="O139" connection="8"/>
-        <dia:connection handle="1" to="O140" connection="12"/>
-      </dia:connections>
-    </dia:object>
-    <dia:object type="UML - Class" version="0" id="O143">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-345.285,-134.437"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-345.29,-134.442;-335.754,-129.232"/>
-      </dia:attribute>
-      <dia:attribute name="elem_corner">
-        <dia:point val="-345.285,-134.437"/>
-      </dia:attribute>
-      <dia:attribute name="elem_width">
-        <dia:real val="9.5264"/>
-      </dia:attribute>
-      <dia:attribute name="elem_height">
-        <dia:real val="5.2"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string>#logs#</dia:string>
-      </dia:attribute>
-      <dia:attribute name="stereotype">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="abstract">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_attributes">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="suppress_operations">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="visible_attributes">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="visible_operations">
-        <dia:boolean val="true"/>
-      </dia:attribute>
-      <dia:attribute name="foreground_color">
-        <dia:color val="#000000"/>
-      </dia:attribute>
-      <dia:attribute name="background_color">
-        <dia:color val="#ffffff"/>
-      </dia:attribute>
-      <dia:attribute name="attributes">
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#id#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="2"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#person#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#log#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#int#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite type="umlattribute">
-          <dia:attribute name="name">
-            <dia:string>#occured#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#datetime#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="value">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:attribute name="operations"/>
-      <dia:attribute name="template">
-        <dia:boolean val="false"/>
-      </dia:attribute>
-      <dia:attribute name="templates"/>
-    </dia:object>
-    <dia:object type="UML - Association" version="0" id="O144">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-335.172,-137.982"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-346.429,-138.782;-335.167,-130.137"/>
-      </dia:attribute>
-      <dia:attribute name="orth_points">
-        <dia:point val="-335.172,-137.982"/>
-        <dia:point val="-337.584,-137.982"/>
-        <dia:point val="-337.584,-134.833"/>
-        <dia:point val="-346.424,-134.833"/>
-        <dia:point val="-346.424,-130.937"/>
-        <dia:point val="-345.285,-130.937"/>
-      </dia:attribute>
-      <dia:attribute name="orth_orient">
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="direction">
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="ends">
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:connections>
-        <dia:connection handle="0" to="O139" connection="8"/>
-        <dia:connection handle="1" to="O143" connection="12"/>
-      </dia:connections>
-    </dia:object>
-    <dia:object type="UML - Association" version="0" id="O145">
-      <dia:attribute name="obj_pos">
-        <dia:point val="-322.371,-147.845"/>
-      </dia:attribute>
-      <dia:attribute name="obj_bb">
-        <dia:rectangle val="-347.985,-148.645;-322.366,-130.937"/>
-      </dia:attribute>
-      <dia:attribute name="orth_points">
-        <dia:point val="-322.371,-147.845"/>
-        <dia:point val="-347.98,-147.845"/>
-        <dia:point val="-347.98,-131.737"/>
-        <dia:point val="-345.285,-131.737"/>
-      </dia:attribute>
-      <dia:attribute name="orth_orient">
-        <dia:enum val="0"/>
-        <dia:enum val="1"/>
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="name">
-        <dia:string/>
-      </dia:attribute>
-      <dia:attribute name="direction">
-        <dia:enum val="0"/>
-      </dia:attribute>
-      <dia:attribute name="ends">
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="true"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-        <dia:composite>
-          <dia:attribute name="role">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="multiplicity">
-            <dia:string/>
-          </dia:attribute>
-          <dia:attribute name="arrow">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="aggregate">
-            <dia:enum val="0"/>
-          </dia:attribute>
-        </dia:composite>
-      </dia:attribute>
-      <dia:connections>
-        <dia:connection handle="0" to="O42" connection="8"/>
-        <dia:connection handle="1" to="O143" connection="10"/>
-      </dia:connections>
-    </dia:object>
-    <dia:object type="UML - Class" version="0" id="O146">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.053,-176.79"/>
       </dia:attribute>
@@ -14092,7 +13511,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O147">
+    <dia:object type="UML - Association" version="0" id="O140">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.133,-194.813"/>
       </dia:attribute>
@@ -14148,10 +13567,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O76" connection="8"/>
-        <dia:connection handle="1" to="O146" connection="10"/>
+        <dia:connection handle="1" to="O139" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O148">
+    <dia:object type="UML - Association" version="0" id="O141">
       <dia:attribute name="obj_pos">
         <dia:point val="-318.339,-201.111"/>
       </dia:attribute>
@@ -14211,10 +13630,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O14" connection="8"/>
-        <dia:connection handle="1" to="O146" connection="12"/>
+        <dia:connection handle="1" to="O139" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O149">
+    <dia:object type="UML - Class" version="0" id="O142">
       <dia:attribute name="obj_pos">
         <dia:point val="-311.402,-139.77"/>
       </dia:attribute>
@@ -14325,7 +13744,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O150">
+    <dia:object type="UML - Class" version="0" id="O143">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.424,-140.377"/>
       </dia:attribute>
@@ -14436,7 +13855,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O151">
+    <dia:object type="UML - Class" version="0" id="O144">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.589,-132.862"/>
       </dia:attribute>
@@ -14607,7 +14026,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O152">
+    <dia:object type="UML - Association" version="0" id="O145">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.593,-218.292"/>
       </dia:attribute>
@@ -14671,10 +14090,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O20" connection="8"/>
-        <dia:connection handle="1" to="O150" connection="10"/>
+        <dia:connection handle="1" to="O143" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O153">
+    <dia:object type="UML - Association" version="0" id="O146">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.589,-130.962"/>
       </dia:attribute>
@@ -14729,11 +14148,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O151" connection="8"/>
-        <dia:connection handle="1" to="O150" connection="12"/>
+        <dia:connection handle="0" to="O144" connection="8"/>
+        <dia:connection handle="1" to="O143" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O154">
+    <dia:object type="UML - Association" version="0" id="O147">
       <dia:attribute name="obj_pos">
         <dia:point val="-311.402,-137.87"/>
       </dia:attribute>
@@ -14792,11 +14211,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O149" connection="8"/>
-        <dia:connection handle="1" to="O151" connection="14"/>
+        <dia:connection handle="0" to="O142" connection="8"/>
+        <dia:connection handle="1" to="O144" connection="14"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O155">
+    <dia:object type="UML - Class" version="0" id="O148">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.824,-218.177"/>
       </dia:attribute>
@@ -14907,7 +14326,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O156">
+    <dia:object type="UML - Class" version="0" id="O149">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.424,-225.177"/>
       </dia:attribute>
@@ -15038,7 +14457,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O157">
+    <dia:object type="UML - Association" version="0" id="O150">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.424,-223.277"/>
       </dia:attribute>
@@ -15093,11 +14512,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O156" connection="8"/>
-        <dia:connection handle="1" to="O155" connection="12"/>
+        <dia:connection handle="0" to="O149" connection="8"/>
+        <dia:connection handle="1" to="O148" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O158">
+    <dia:object type="UML - Association" version="0" id="O151">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.424,-223.277"/>
       </dia:attribute>
@@ -15160,11 +14579,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O156" connection="8"/>
+        <dia:connection handle="0" to="O149" connection="8"/>
         <dia:connection handle="1" to="O20" connection="28"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O159">
+    <dia:object type="UML - Association" version="0" id="O152">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.593,-218.292"/>
       </dia:attribute>
@@ -15224,10 +14643,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O20" connection="8"/>
-        <dia:connection handle="1" to="O155" connection="10"/>
+        <dia:connection handle="1" to="O148" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O160">
+    <dia:object type="UML - Class" version="0" id="O153">
       <dia:attribute name="obj_pos">
         <dia:point val="-364.888,-246.973"/>
       </dia:attribute>
@@ -15378,7 +14797,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O161">
+    <dia:object type="UML - Association" version="0" id="O154">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.788,-234.389"/>
       </dia:attribute>
@@ -15445,7 +14864,7 @@
         <dia:connection handle="1" to="O12" connection="14"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O162">
+    <dia:object type="UML - Association" version="0" id="O155">
       <dia:attribute name="obj_pos">
         <dia:point val="-321.806,-234.248"/>
       </dia:attribute>
@@ -15512,7 +14931,7 @@
         <dia:connection handle="1" to="O12" connection="16"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O163">
+    <dia:object type="UML - Association" version="0" id="O156">
       <dia:attribute name="obj_pos">
         <dia:point val="-350.527,-239.339"/>
       </dia:attribute>
@@ -15568,10 +14987,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O15" connection="8"/>
-        <dia:connection handle="1" to="O160" connection="10"/>
+        <dia:connection handle="1" to="O153" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O164">
+    <dia:object type="UML - Association" version="0" id="O157">
       <dia:attribute name="obj_pos">
         <dia:point val="-364.888,-245.073"/>
       </dia:attribute>
@@ -15626,11 +15045,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O160" connection="8"/>
+        <dia:connection handle="0" to="O153" connection="8"/>
         <dia:connection handle="1" to="O83" connection="16"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O165">
+    <dia:object type="UML - Class" version="0" id="O158">
       <dia:attribute name="obj_pos">
         <dia:point val="-365.312,-217.111"/>
       </dia:attribute>
@@ -15741,7 +15160,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O166">
+    <dia:object type="UML - Association" version="0" id="O159">
       <dia:attribute name="obj_pos">
         <dia:point val="-363.37,-234.693"/>
       </dia:attribute>
@@ -15797,10 +15216,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O3" connection="8"/>
-        <dia:connection handle="1" to="O165" connection="10"/>
+        <dia:connection handle="1" to="O158" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O167">
+    <dia:object type="UML - Association" version="0" id="O160">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.371,-147.845"/>
       </dia:attribute>
@@ -15856,10 +15275,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O42" connection="8"/>
-        <dia:connection handle="1" to="O165" connection="12"/>
+        <dia:connection handle="1" to="O158" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O168">
+    <dia:object type="UML - Class" version="0" id="O161">
       <dia:attribute name="obj_pos">
         <dia:point val="-321.748,-243.719"/>
       </dia:attribute>
@@ -15970,7 +15389,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O169">
+    <dia:object type="UML - Association" version="0" id="O162">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.994,-230.073"/>
       </dia:attribute>
@@ -16026,10 +15445,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O4" connection="8"/>
-        <dia:connection handle="1" to="O168" connection="10"/>
+        <dia:connection handle="1" to="O161" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O170">
+    <dia:object type="UML - Association" version="0" id="O163">
       <dia:attribute name="obj_pos">
         <dia:point val="-311.197,-236.298"/>
       </dia:attribute>
@@ -16089,10 +15508,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O115" connection="8"/>
-        <dia:connection handle="1" to="O168" connection="12"/>
+        <dia:connection handle="1" to="O161" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O171">
+    <dia:object type="UML - Class" version="0" id="O164">
       <dia:attribute name="obj_pos">
         <dia:point val="-365.436,-170.007"/>
       </dia:attribute>
@@ -16202,7 +15621,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O172">
+    <dia:object type="UML - Association" version="0" id="O165">
       <dia:attribute name="obj_pos">
         <dia:point val="-365.436,-168.107"/>
       </dia:attribute>
@@ -16261,11 +15680,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O171" connection="8"/>
+        <dia:connection handle="0" to="O164" connection="8"/>
         <dia:connection handle="1" to="O44" connection="16"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O173">
+    <dia:object type="UML - Class" version="0" id="O166">
       <dia:attribute name="obj_pos">
         <dia:point val="-365.807,-157.864"/>
       </dia:attribute>
@@ -16356,7 +15775,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O174">
+    <dia:object type="UML - Association" version="0" id="O167">
       <dia:attribute name="obj_pos">
         <dia:point val="-365.807,-155.964"/>
       </dia:attribute>
@@ -16411,11 +15830,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O173" connection="8"/>
+        <dia:connection handle="0" to="O166" connection="8"/>
         <dia:connection handle="1" to="O107" connection="14"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O175">
+    <dia:object type="UML - Class" version="0" id="O168">
       <dia:attribute name="obj_pos">
         <dia:point val="-302.654,-184.175"/>
       </dia:attribute>
@@ -16546,7 +15965,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O176">
+    <dia:object type="UML - Association" version="0" id="O169">
       <dia:attribute name="obj_pos">
         <dia:point val="-318.339,-201.111"/>
       </dia:attribute>
@@ -16606,10 +16025,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O14" connection="8"/>
-        <dia:connection handle="1" to="O175" connection="10"/>
+        <dia:connection handle="1" to="O168" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O177">
+    <dia:object type="UML - Association" version="0" id="O170">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.133,-194.813"/>
       </dia:attribute>
@@ -16665,10 +16084,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O76" connection="8"/>
-        <dia:connection handle="1" to="O175" connection="12"/>
+        <dia:connection handle="1" to="O168" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O178">
+    <dia:object type="UML - Class" version="0" id="O171">
       <dia:attribute name="obj_pos">
         <dia:point val="-333.854,-133.518"/>
       </dia:attribute>
@@ -16779,7 +16198,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O179">
+    <dia:object type="UML - Association" version="0" id="O172">
       <dia:attribute name="obj_pos">
         <dia:point val="-333.854,-131.618"/>
       </dia:attribute>
@@ -16838,11 +16257,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O178" connection="8"/>
-        <dia:connection handle="1" to="O151" connection="16"/>
+        <dia:connection handle="0" to="O171" connection="8"/>
+        <dia:connection handle="1" to="O144" connection="16"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O180">
+    <dia:object type="UML - Class" version="0" id="O173">
       <dia:attribute name="obj_pos">
         <dia:point val="-308.819,-132.528"/>
       </dia:attribute>
@@ -16953,7 +16372,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O181">
+    <dia:object type="UML - Association" version="0" id="O174">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.371,-147.845"/>
       </dia:attribute>
@@ -17013,10 +16432,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O42" connection="8"/>
-        <dia:connection handle="1" to="O180" connection="10"/>
+        <dia:connection handle="1" to="O173" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O182">
+    <dia:object type="UML - Class" version="0" id="O175">
       <dia:attribute name="obj_pos">
         <dia:point val="-299.059,-235.003"/>
       </dia:attribute>
@@ -17107,7 +16526,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O183">
+    <dia:object type="UML - Class" version="0" id="O176">
       <dia:attribute name="obj_pos">
         <dia:point val="-303.02,-230.76"/>
       </dia:attribute>
@@ -17218,7 +16637,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O184">
+    <dia:object type="UML - Association" version="0" id="O177">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.593,-218.292"/>
       </dia:attribute>
@@ -17278,10 +16697,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O20" connection="8"/>
-        <dia:connection handle="1" to="O183" connection="10"/>
+        <dia:connection handle="1" to="O176" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O185">
+    <dia:object type="UML - Association" version="0" id="O178">
       <dia:attribute name="obj_pos">
         <dia:point val="-299.059,-233.103"/>
       </dia:attribute>
@@ -17340,11 +16759,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O182" connection="8"/>
-        <dia:connection handle="1" to="O183" connection="12"/>
+        <dia:connection handle="0" to="O175" connection="8"/>
+        <dia:connection handle="1" to="O176" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O186">
+    <dia:object type="UML - Class" version="0" id="O179">
       <dia:attribute name="obj_pos">
         <dia:point val="-333.359,-251.628"/>
       </dia:attribute>
@@ -17515,7 +16934,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O187">
+    <dia:object type="UML - Association" version="0" id="O180">
       <dia:attribute name="obj_pos">
         <dia:point val="-330.593,-218.292"/>
       </dia:attribute>
@@ -17571,10 +16990,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O20" connection="8"/>
-        <dia:connection handle="1" to="O186" connection="10"/>
+        <dia:connection handle="1" to="O179" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O188">
+    <dia:object type="UML - Class" version="0" id="O181">
       <dia:attribute name="obj_pos">
         <dia:point val="-369.145,-199.153"/>
       </dia:attribute>
@@ -17705,7 +17124,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O189">
+    <dia:object type="UML - Association" version="0" id="O182">
       <dia:attribute name="obj_pos">
         <dia:point val="-333.359,-249.728"/>
       </dia:attribute>
@@ -17760,11 +17179,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O186" connection="8"/>
-        <dia:connection handle="1" to="O188" connection="10"/>
+        <dia:connection handle="0" to="O179" connection="8"/>
+        <dia:connection handle="1" to="O181" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O190">
+    <dia:object type="UML - Association" version="0" id="O183">
       <dia:attribute name="obj_pos">
         <dia:point val="-364.929,-190.543"/>
       </dia:attribute>
@@ -17820,24 +17239,24 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O16" connection="8"/>
-        <dia:connection handle="1" to="O188" connection="12"/>
+        <dia:connection handle="1" to="O181" connection="12"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O191">
+    <dia:object type="UML - Class" version="0" id="O184">
       <dia:attribute name="obj_pos">
-        <dia:point val="-370.764,-129.42"/>
+        <dia:point val="-371.114,-130.97"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-370.769,-129.425;-355.415,-121.215"/>
+        <dia:rectangle val="-371.119,-130.975;-355.765,-121.965"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="-370.764,-129.42"/>
+        <dia:point val="-371.114,-130.97"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="15.344"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="8.2"/>
+        <dia:real val="9"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#users#</dia:string>
@@ -17893,6 +17312,26 @@
           </dia:attribute>
           <dia:attribute name="type">
             <dia:string>#int#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string/>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#admin#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string/>
@@ -18033,18 +17472,18 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O192">
+    <dia:object type="UML - Association" version="0" id="O185">
       <dia:attribute name="obj_pos">
         <dia:point val="-322.371,-147.845"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-373.628,-148.645;-322.366,-125.92"/>
+        <dia:rectangle val="-373.628,-148.645;-322.366,-127.47"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
         <dia:point val="-322.371,-147.845"/>
         <dia:point val="-373.623,-147.845"/>
-        <dia:point val="-373.623,-126.72"/>
-        <dia:point val="-370.764,-126.72"/>
+        <dia:point val="-373.623,-128.27"/>
+        <dia:point val="-371.114,-128.27"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="0"/>
@@ -18089,10 +17528,10 @@
       </dia:attribute>
       <dia:connections>
         <dia:connection handle="0" to="O42" connection="8"/>
-        <dia:connection handle="1" to="O191" connection="10"/>
+        <dia:connection handle="1" to="O184" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O193">
+    <dia:object type="UML - Class" version="0" id="O186">
       <dia:attribute name="obj_pos">
         <dia:point val="-357.632,-141.928"/>
       </dia:attribute>
@@ -18202,7 +17641,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O194">
+    <dia:object type="UML - Association" version="0" id="O187">
       <dia:attribute name="obj_pos">
         <dia:point val="-357.632,-140.028"/>
       </dia:attribute>
@@ -18265,11 +17704,11 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O193" connection="8"/>
+        <dia:connection handle="0" to="O186" connection="8"/>
         <dia:connection handle="1" to="O44" connection="18"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O195">
+    <dia:object type="UML - Association" version="0" id="O188">
       <dia:attribute name="obj_pos">
         <dia:point val="-346.301,-126.171"/>
       </dia:attribute>
@@ -18328,7 +17767,7 @@
         <dia:connection handle="1" to="O133" connection="10"/>
       </dia:connections>
     </dia:object>
-    <dia:object type="UML - Class" version="0" id="O196">
+    <dia:object type="UML - Class" version="0" id="O189">
       <dia:attribute name="obj_pos">
         <dia:point val="-351.188,-156.781"/>
       </dia:attribute>
@@ -18478,7 +17917,7 @@
       </dia:attribute>
       <dia:attribute name="templates"/>
     </dia:object>
-    <dia:object type="UML - Association" version="0" id="O197">
+    <dia:object type="UML - Association" version="0" id="O190">
       <dia:attribute name="obj_pos">
         <dia:point val="-351.188,-154.881"/>
       </dia:attribute>
@@ -18541,7 +17980,7 @@
         </dia:composite>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O196" connection="8"/>
+        <dia:connection handle="0" to="O189" connection="8"/>
         <dia:connection handle="1" to="O133" connection="14"/>
       </dia:connections>
     </dia:object>

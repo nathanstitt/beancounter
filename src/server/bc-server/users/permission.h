@@ -33,7 +33,8 @@
 
 namespace users {
 	class permission_i : public virtual POA_users::permission,
-			     public types::savable_i
+			     public types::savable_i,
+			     public utils::tree<permission_i>
 	{
 		friend class permissions_cache;
 	public:
@@ -47,8 +48,6 @@ namespace users {
 		modules::entry_ptr module_defining();
 		//! the permissions code
 		perms::perm_code perm_code();
-		//! the node that the permission refers to
-		utils::tree<permission_i*>* get_node();
 		//! returns the permissions parent
 		users::permission_ptr parent();
 		//! returns the groups that have this permission
@@ -73,9 +72,6 @@ namespace users {
 		virtual int curval();
 		//! save permission state to database
 		virtual CORBA::Boolean sync();
-	protected:
-		//! set the node that the permission refers to
-		bool set_node( utils::tree<permission_i*> *node );
 	private:
 		// remove group from all children
 		bool remove_group_from_children( permission_i *perm,const users::group_ptr& group );
@@ -102,8 +98,6 @@ namespace users {
 		sql::tables::permissions::permissions_seq<> sequence_;
 		
 		int id_;
-
-		utils::tree<permission_i*> *node_;
 
 	};
 }
