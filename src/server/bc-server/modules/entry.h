@@ -60,18 +60,14 @@ namespace MODULES {
 		bool is_active_;
 		SQL::managed_row mr;
 
-		SQL::TABLES::modules::modules_seq<> sequence_;
+	
 		SQL::TABLES::modules::id<> where_;
+		SQL::TABLES::modules::modules_seq<> sequence_;
 
 		SQL::TABLES::modules::code<> code_;
 		SQL::TABLES::modules::name<TYPES::string_obj_i> name_;
 		SQL::TABLES::modules::description<TYPES::string_obj_i> description_;
-
-
-
 	};
-
-
 }
 
 

@@ -20,6 +20,7 @@
 #define _SQL_TABLES_H_
 
 #include "bc-server/sql/table.h"
+#include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
 
@@ -34,7 +35,7 @@ namespace SQL {
                                 id() : field<UTILS::int_t, T >( "id","modules" ) { }
                                 id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
-                                virtual id<T>* create() const { return new id<T>("id","modules"); }
+                                virtual id<T>* create() const { return new id<T>(); }
 
                         };
 
@@ -45,7 +46,7 @@ namespace SQL {
                                 modules_seq() : field<UTILS::int_t, T >( "modules_seq","modules" ) { }
                                 modules_seq( const modules_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
                                 virtual modules_seq<T>* clone() const { return new modules_seq<T>( *this );  }
-                                virtual modules_seq<T>* create() const { return new modules_seq<T>("modules_seq","modules"); }
+                                virtual modules_seq<T>* create() const { return new modules_seq<T>(); }
 
                         };
 
@@ -56,7 +57,7 @@ namespace SQL {
                                 code() : field<UTILS::str_t, T >( "code","modules" ) { }
                                 code( const code& ptr) : field<UTILS::str_t,T >( ptr )  { }
                                 virtual code<T>* clone() const { return new code<T>( *this );  }
-                                virtual code<T>* create() const { return new code<T>("code","modules"); }
+                                virtual code<T>* create() const { return new code<T>(); }
 
                         };
 
@@ -67,7 +68,7 @@ namespace SQL {
                                 name() : field<UTILS::str_t, T >( "name","modules" ) { }
                                 name( const name& ptr) : field<UTILS::str_t,T >( ptr )  { }
                                 virtual name<T>* clone() const { return new name<T>( *this );  }
-                                virtual name<T>* create() const { return new name<T>("name","modules"); }
+                                virtual name<T>* create() const { return new name<T>(); }
 
                         };
 
@@ -78,7 +79,7 @@ namespace SQL {
                                 description() : field<UTILS::str_t, T >( "description","modules" ) { }
                                 description( const description& ptr) : field<UTILS::str_t,T >( ptr )  { }
                                 virtual description<T>* clone() const { return new description<T>( *this );  }
-                                virtual description<T>* create() const { return new description<T>("description","modules"); }
+                                virtual description<T>* create() const { return new description<T>(); }
 
                         };
 

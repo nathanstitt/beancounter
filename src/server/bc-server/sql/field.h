@@ -44,7 +44,7 @@ namespace SQL {
 		typedef NOTIFY_OBJ notify_obj;
 
 		field() :
-			field("",""),
+			base_field("",""),
 			notify_(0)			
 		{
 
@@ -52,7 +52,7 @@ namespace SQL {
 
 		field( const std::string& name,
 		       const std::string& table ) :
-			field(name,table),
+			base_field(name,table),
 			notify_( 0 )
 		{
 			if ( notify_ ){
@@ -98,7 +98,7 @@ namespace SQL {
 			}
 		}
 		field( const field<CONV_FUNC,NOTIFY_OBJ > &ptr ) :
-			field( ptr.name() , ptr.table() ),
+			base_field( ptr.name() , ptr.table_name() ),
 			notify_( 0 )
 		{
 			

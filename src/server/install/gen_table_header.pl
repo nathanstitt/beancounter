@@ -77,7 +77,7 @@ sub print_table {
                                 $field() : field<UTILS::$conv, T >( "$field","$table" ) { }
                                 $field( const $field& ptr) : field<UTILS::$conv,T >( ptr )  { }
                                 virtual $field<T>* clone() const { return new $field<T>( *this );  }
-                                virtual $field<T>* create() const { return new $field<T>("$field","$table"); }
+                                virtual $field<T>* create() const { return new $field<T>(); }
 
                         };
 
