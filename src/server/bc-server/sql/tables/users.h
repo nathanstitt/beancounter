@@ -16,8 +16,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _sql_TABLES_USERS_H_
-#define _sql_TABLES_USERS_H_
+#ifndef _sql_TABLES_users_H_
+#define _sql_TABLES_users_H_
 
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
@@ -149,4 +149,4 @@ namespace sql {
 
 } // namespace sql 
 
-#endif //  _sql_TABLES_USERS_H_
+#endif //  _sql_TABLES_users_H_

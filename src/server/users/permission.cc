@@ -19,7 +19,7 @@
 
 #include "bc-server/users/permission.h"
 
-using namespace USERS;
+using namespace users;
 
 permission_i::permission_i( int  id ) :
 	rs( sql::TABLES::permissions() ),
@@ -120,22 +120,22 @@ permission_i::set_node( utils::tree<permission_i*> *node ){
 
 
 		
-USERS::groups_seq * 
+users::groups_seq * 
 permission_i::groups_having() {
-	USERS::groups_seq *ret_val = new USERS::groups_seq;
+	users::groups_seq *ret_val = new users::groups_seq;
 
 // 	std::string sqlstmt("select grp from perm_mappings where perm=");
 // 	// aquire a database handle
 // 	sql::sql *handle = ::sql::sql::handle();
 
-// 	USERS::group_cache *gcache = ::USERS::group_cache::instance();
+// 	users::group_cache *gcache = ::users::group_cache::instance();
 
 // 	sql::recordset rs=handle->select(sqlstmt+id_);
 // 	// loop through results
 // 	CORBA::ULong i = 0;
 // 	while ( !rs.eof() ){
 // 		sql::row row=rs.currow();
-// 		USERS::group_i *group = gcache->get_group( row.as_int(0) );
+// 		users::group_i *group = gcache->get_group( row.as_int(0) );
 // 		if ( group ){
 // 			ret_val->length( i+1 );
 // 			(*ret_val)[i] = group->_this();
@@ -170,25 +170,25 @@ permission_ptr
 permission_i::parent() {
  	if ( node_){
 		if ( node_->is_root() ) {
-			return USERS::permission::_nil();
+			return users::permission::_nil();
 		} else {
 			return node_->parent()->value()->_this();
 		}
  	} else {
-		return USERS::permission::_nil();
+		return users::permission::_nil();
 	}
-	return USERS::permission::_nil();
+	return users::permission::_nil();
 }
 
-USERS::users_seq *
+users::users_seq *
 permission_i::users_having() {
-	USERS::users_seq *ret_val = new USERS::users_seq;
+	users::users_seq *ret_val = new users::users_seq;
 	return ret_val;
 }
 
 
 CORBA::Boolean
-permission_i::add_group(USERS::group_ptr group) {
+permission_i::add_group(users::group_ptr group) {
 	bool ret_val = false;
 // 	std::cout << "attempting to add group: " << group->name()->get() << "\n";
 
@@ -212,7 +212,7 @@ permission_i::add_group(USERS::group_ptr group) {
 }
 
 void
-permission_i::remove_group_from_children( permission_i *perm,const USERS::group_ptr& group ){
+permission_i::remove_group_from_children( permission_i *perm,const users::group_ptr& group ){
 // 	for ( utils::tree<permission_i*>::child_iterator ci = perm->node_->first_child(); perm->node_->last_child() != ci; ci++ ){
 // 		(*ci)->value()->remove_group_from_children( (*ci)->value(), group );
 // 		(*ci)->value()->del_group(group);
@@ -220,7 +220,7 @@ permission_i::remove_group_from_children( permission_i *perm,const USERS::group_
 }
 
 CORBA::Boolean
-permission_i::del_group( USERS::group_ptr group ) {
+permission_i::del_group( users::group_ptr group ) {
 	CORBA::Boolean ret_val = false;	
 // 	cache *pcache = cache::instance();
 // 	if (  pcache->remove_perm( group->id(),node_) ) {

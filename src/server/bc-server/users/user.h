@@ -19,8 +19,8 @@
 
 
 
-#ifndef _USERS_USER_H_
-#define _USERS_USER_H_
+#ifndef _users_USER_H_
+#define _users_USER_H_
 
 #include "bc-server/types/savable.h"
 #include "bc-server/types/date_obj.h"
@@ -32,10 +32,10 @@
 
 
 
-namespace USERS {
+namespace users {
 
 	class user_i :
-		public virtual POA_USERS::user,
+		public virtual POA_users::user,
                 public types::savable_i
 	{
 	public:
@@ -58,7 +58,7 @@ namespace USERS {
 		//! list of permissions account holds 
 		virtual permissions_seq* permissions_granted();
 		//! list of groups account belongs to
-		virtual USERS::groups_seq* groups();
+		virtual users::groups_seq* groups();
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! check a single permission for validity on the user's account
@@ -100,4 +100,4 @@ namespace USERS {
 	};
 }
 
-#endif // _USERS_USER_H_
+#endif // _users_USER_H_

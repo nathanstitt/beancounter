@@ -159,7 +159,7 @@ bool init_corba(int argc, char **argv){
 		cookie_key = omni_thread::allocate_key();
 		omniORB::getInterceptors()->serverReceiveRequest.add(&cookie_interceptor);
 
-		USERS::login_i *login = new USERS::login_i;
+		users::login_i *login = new users::login_i;
 		login->_add_ref();
 		PortableServer::ObjectId_var login_id = poa->activate_object( login );
 		obj = login->_this();

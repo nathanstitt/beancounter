@@ -32,7 +32,7 @@
 #include <map>
 #include <algorithm>
 
-using namespace USERS;
+using namespace users;
 
 static permissions_cache* pinstance = 0;
 
@@ -340,8 +340,8 @@ permissions_cache::add_perm_to_group( const int group_id, utils::tree<permission
 
 		std::cout << __LINE__ << "\n";
 		
-		USERS::group_cache *gcache = USERS::group_cache::instance();
-		USERS::group_i *group = gcache->get_group( group_id );
+		users::group_cache *gcache = users::group_cache::instance();
+		users::group_i *group = gcache->get_group( group_id );
 
 		// make sure we aren't inserting a dup
 		if ( ! this->check_perm( group,perm ) ){
@@ -359,8 +359,8 @@ permissions_cache::groups_perms( const int group_id ){
 	if ( groups_hash_.end() != it ){
 		ret_val = (*it).second;
 	} else {
-		USERS::group_cache *g_cache = USERS::group_cache::instance();
-		USERS::group_i* group = g_cache->get_group( group_id );
+		users::group_cache *g_cache = users::group_cache::instance();
+		users::group_i* group = g_cache->get_group( group_id );
 		if (group){
 			ret_val = new group_perms_type;
 			groups_hash_[ group_id ] = ret_val;
@@ -387,7 +387,7 @@ permissions_cache::find_perm( const std::string& module,const PERMS::perm_code& 
 }
 
 bool
-permissions_cache::has_perm( USERS::user_i *user, const std::string& module,const PERMS::perm_code& permission ){
+permissions_cache::has_perm( users::user_i *user, const std::string& module,const PERMS::perm_code& permission ){
 	bool ret_val = 0;
 	utils::tree<permission_i*>* perm = this->find_perm( module,permission );
 	if ( permission ){
@@ -402,17 +402,17 @@ permissions_cache::has_perm( USERS::user_i *user, const std::string& module,cons
 // check if a the user has the given permission.
 // walks through each group the user belongs to calling check_perm(group,perm) for it.
 bool
-permissions_cache::check_perm( USERS::user_i *user,utils::tree<permission_i*> *perm){
+permissions_cache::check_perm( users::user_i *user,utils::tree<permission_i*> *perm){
 	bool ret_val = false;
 	
 	// get a reference to our groups_cache singleton class
-	USERS::group_cache *g_cache = USERS::group_cache::instance();
+	users::group_cache *g_cache = users::group_cache::instance();
 
 	// find all the groups the current user holds
-	std::list<USERS::group_i*> groups = g_cache->users_groups( user );
+	std::list<users::group_i*> groups = g_cache->users_groups( user );
 
 	// walk through each group, checking if that group has the permission
- 	for ( std::list<USERS::group_i*>::const_iterator group = groups.begin();
+ 	for ( std::list<users::group_i*>::const_iterator group = groups.begin();
 		group != groups.end(); group++ ){
 
 		(*LOG(LOG_DEBUG,"permissions::cache")) << "Checking group: " << (*group)->curval()  << "\n";
@@ -431,7 +431,7 @@ permissions_cache::check_perm( USERS::user_i *user,utils::tree<permission_i*> *p
 // check if a group has the given permission. walks up the tree for to locate
 // a the permission if nessacery.
 bool
-permissions_cache::check_perm( USERS::group_i *group,utils::tree<permission_i*> *perm ){
+permissions_cache::check_perm( users::group_i *group,utils::tree<permission_i*> *perm ){
 	bool ret_val = false;
 
 	groups_hash_type::const_iterator it = groups_hash_.find( group->curval() );

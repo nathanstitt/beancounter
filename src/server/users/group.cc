@@ -27,7 +27,7 @@
 
 #include <string>
 #include <vector>
-using namespace USERS;
+using namespace users;
 
 group_i::group_i( int id ) :
 	rs( sql::TABLES::groups() )
@@ -89,9 +89,9 @@ group_i::description(){
 
 }
 
-USERS::users_seq* 
+users::users_seq* 
 group_i::users_belonging(){
-	USERS::users_seq *ret_val = new USERS::users_seq;
+	users::users_seq *ret_val = new users::users_seq;
 
 // 	// aquire a database handle
 // 	sql::sql *handle = ::sql::sql::handle();
@@ -124,12 +124,12 @@ group_i::permissions_granted(){
 
 
 CORBA::Boolean
-group_i::add_user(USERS::user_ptr user) {
+group_i::add_user(users::user_ptr user) {
 	return false;
 }
 
 CORBA::Boolean
-group_i::del_user(USERS::user_ptr user) {
+group_i::del_user(users::user_ptr user) {
 	return false;
 
 }

@@ -153,7 +153,7 @@ module modules {
 };
 
 
-module USERS {
+module users {
         // forward declarations
 	interface permission;
         interface group;
@@ -182,7 +182,7 @@ module USERS {
 		//! list of permissions account holds 
 		permissions_seq permissions_granted();
 		//! list of groups account belongs to
-		USERS::groups_seq groups();
+		users::groups_seq groups();
 		//! check a single permission for validity on the user's account
  		boolean has_perm(in modules::mcode mod, in PERMS::perm_code perm);
 	};
@@ -194,11 +194,11 @@ module USERS {
         interface group : types::savable {
                 types::string_obj name();
                 types::string_obj description();
-                USERS::users_seq users_belonging();
+                users::users_seq users_belonging();
                 //! list of permissions this group holds 
                 permissions_seq permissions_granted();
-                boolean add_user(in USERS::user user);
-                boolean del_user(in USERS::user user);
+                boolean add_user(in users::user user);
+                boolean del_user(in users::user user);
 
         };
 
@@ -224,12 +224,12 @@ module USERS {
 		readonly attribute modules::entry module_defining;
 		readonly attribute PERMS::perm_code perm_code;
 
-		USERS::groups_seq groups_having();
-		USERS::users_seq users_having();
+		users::groups_seq groups_having();
+		users::users_seq users_having();
 
-		boolean add_group(in USERS::group group);
+		boolean add_group(in users::group group);
 
-		boolean del_group(in USERS::group group);
+		boolean del_group(in users::group group);
 
 		boolean reparent( in permission new_parent );
 

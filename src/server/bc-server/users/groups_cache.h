@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _USERS_GROUP_CACHE_H_
-#define _USERS_GROUP_CACHE_H_
+#ifndef _users_GROUP_CACHE_H_
+#define _users_GROUP_CACHE_H_
 
 #include <map>
 #include <list>
@@ -28,7 +28,7 @@
 #include "bc-server/users/user.h"
 //current-user.hh"
 
-namespace USERS{
+namespace users{
 	class group_i;
 	class group_cache {
 	public:
@@ -69,4 +69,4 @@ namespace USERS{
 }
 
 
-#endif //  _USERS_GROUP_CACHE_H_
+#endif //  _users_GROUP_CACHE_H_

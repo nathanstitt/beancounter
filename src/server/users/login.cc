@@ -23,16 +23,16 @@
 #include "bc-server/users/current_user.h"
 #include "bc-server/users/user.h"
 
-using namespace USERS;
+using namespace users;
 
 login_i::login_i(){
 
 }
 
-USERS::user_ptr
+users::user_ptr
 login_i::attempt(const char* user, const char* password){
-	USERS::user_i *usr = new USERS::user_i(1);
-	USERS::current_user *cu = USERS::current_user::instance();
+	users::user_i *usr = new users::user_i(1);
+	users::current_user *cu = users::current_user::instance();
 	cu->login(usr);
 	usr->_add_ref();
 	(*LOG(LOG_INFO,"login")) << "New Login for " << user << std::endl;
@@ -41,7 +41,7 @@ login_i::attempt(const char* user, const char* password){
 
 void
 login_i::logout(){
-	USERS::current_user *cu = USERS::current_user::instance();
+	users::current_user *cu = users::current_user::instance();
 	cu->logout();
 }
 

@@ -33,7 +33,7 @@ main (int argc, char **argv)
 
 		CORBA::Object_var obj = getObjectReference(orb);
 
-		USERS::login_ptr login = USERS::login::_narrow(obj);
+		users::login_ptr login = users::login::_narrow(obj);
 
 		
 
@@ -42,16 +42,16 @@ main (int argc, char **argv)
 			return 1;
 		}
 
-		USERS::user_ptr user = login->attempt( "nas","test" );
+		users::user_ptr user = login->attempt( "nas","test" );
 		if ( ! CORBA::is_nil( user ) ){
-			std::cout << "check perm: " << user->has_perm( PERMS::CORE::CODE,PERMS::CORE::USERS::ADD::ID ) << std::endl;
+			std::cout << "check perm: " << user->has_perm( PERMS::CORE::CODE,PERMS::CORE::users::ADD::ID ) << std::endl;
 
 		}
 
 		login->logout();
 		
 // 		{
-// 			USERS::login_ptr = user_ref->password();
+// 			users::login_ptr = user_ref->password();
 // 			utils::cb_ptr<types::string_obj_ptr> passwd =  
 // 			std::cout << passwd->get() << std::endl;
 // 			//			std::string a;

@@ -29,7 +29,7 @@
 #include <omnithread.h>
 #include <algorithm>
 
-using namespace USERS;
+using namespace users;
 
 static group_cache* pinstance = 0;
 static omni_mutex groups_mutex;
@@ -66,7 +66,7 @@ group_cache::load_groups(){
 	sql::recordset< utils::tuple< sql::TABLES::groups::id<> > > rs( table );
 	rs.exec();
 	for ( sql::recordset< utils::tuple< sql::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		USERS::group_i *entry = new USERS::group_i( (*row)->field<0>()->get() );
+		users::group_i *entry = new users::group_i( (*row)->field<0>()->get() );
 		entry->_add_ref();
 		group_hash_.insert( std::pair<int,group_i*>( entry->curval() , entry ) );
 	}

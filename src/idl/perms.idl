@@ -27,7 +27,7 @@ module PERMS { // The root of the Permission Tree
 		};
 
 
-		module USERS {
+		module users {
 			const perm_code ID = 15;	 // User Accounts Master : Perform anything related to user accounts
 
 			module MODIFY {

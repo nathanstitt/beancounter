@@ -19,8 +19,8 @@
 
 
 
-#ifndef _USERS_CURRENT_USER_H_
-#define _USERS_CURRENT_USER_H_
+#ifndef _users_CURRENT_USER_H_
+#define _users_CURRENT_USER_H_
 
 #include "bc-server/users/user.h"
 #include "bc-server/utils/hash_map.h"
@@ -34,7 +34,7 @@
 
 #include <omnithread.h>
 
-namespace USERS {
+namespace users {
 	class current_user {
 	public:
 		//! return single instance of singlton class
@@ -68,4 +68,4 @@ namespace USERS {
 }
 
 
-#endif // _USERS_CURRENT_USER_H_
+#endif // _users_CURRENT_USER_H_

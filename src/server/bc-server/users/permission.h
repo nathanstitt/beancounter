@@ -31,9 +31,9 @@
 #include <vector>
 #include "bc-server/users/permissions_cache.h"
 
-namespace USERS {
+namespace users {
 	class cache;
-	class permission_i : public virtual POA_USERS::permission,
+	class permission_i : public virtual POA_users::permission,
 			     public types::savable_i
 	{
 		friend class permissions_cache;
@@ -49,19 +49,19 @@ namespace USERS {
 		//! the node that the permission refers to
 		utils::tree<permission_i*>* get_node();
 		//! returns the permissions parent
-		USERS::permission_ptr parent();
+		users::permission_ptr parent();
 		//! returns the groups that have this permission
-		USERS::groups_seq* groups_having();
+		users::groups_seq* groups_having();
 		//! returns the users that have this permission
-		USERS::users_seq* users_having();
+		users::users_seq* users_having();
 		//! return a sequence of permissions that are children of this
 		permissions_seq* child_permissions();
 		//! reparent the permission to have a different parent
 		CORBA::Boolean reparent( permission_ptr parent );
 		//! add a group to this permission
-		CORBA::Boolean add_group(USERS::group_ptr group);
+		CORBA::Boolean add_group(users::group_ptr group);
 		//! remove the group from this permission
-		CORBA::Boolean del_group( USERS::group_ptr group );
+		CORBA::Boolean del_group( users::group_ptr group );
 		//! return the name
 		types::string_obj_ptr name();
 		//! return the description
@@ -77,7 +77,7 @@ namespace USERS {
 		bool set_node( utils::tree<permission_i*> *node );
 	private:
 		// remove group from all children
-		void remove_group_from_children( permission_i *perm,const USERS::group_ptr& group );
+		void remove_group_from_children( permission_i *perm,const users::group_ptr& group );
 		// utility method to initialize state
 		inline void read_values();
 		// utility method to call whenever id is set
@@ -108,4 +108,4 @@ namespace USERS {
 }
 
 
-#endif // __USERS_PERMISSION_H__
+#endif // __users_PERMISSION_H__

@@ -25,7 +25,7 @@
 #include <unistd.h>
 
 const time_t auto_logout_value = 86400;
-using namespace USERS;
+using namespace users;
 
 static current_user* pinstance = 0;
 static omni_mutex current_user_mutex;

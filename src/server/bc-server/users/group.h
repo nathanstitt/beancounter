@@ -18,8 +18,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _USERS_GROUP_H_
-#define _USERS_GROUP_H_
+#ifndef _users_GROUP_H_
+#define _users_GROUP_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/sql/recordset.h"
@@ -31,9 +31,9 @@
 #include <vector>
 #include <string>
 
-namespace USERS {
+namespace users {
 
-	class group_i : public virtual POA_USERS::group,
+	class group_i : public virtual POA_users::group,
 			public types::savable_i
 	{
 	public:
@@ -46,13 +46,13 @@ namespace USERS {
 		//! return description of group
 		types::string_obj_ptr description();
 		//! return users belonging to group
-		USERS::users_seq* users_belonging();
+		users::users_seq* users_belonging();
 		//! list of permissions this group holds 
 		permissions_seq* permissions_granted();
 		//! add user to group
-		CORBA::Boolean add_user(USERS::user_ptr user);
+		CORBA::Boolean add_user(users::user_ptr user);
 		//! remove user from group
-		CORBA::Boolean del_user(USERS::user_ptr user);
+		CORBA::Boolean del_user(users::user_ptr user);
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! return current value of database id
@@ -91,4 +91,4 @@ namespace USERS {
 }
 
 
-#endif // _USERS_GROUP_H_
+#endif // _users_GROUP_H_

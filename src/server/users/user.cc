@@ -25,7 +25,7 @@
 
 extern omni_thread::key_t key;
 
-using namespace USERS;
+using namespace users;
 
 user_i::user_i( int id ) : 
 	rs( sql::TABLES::users() )
@@ -129,9 +129,9 @@ user_i::permissions_granted(){
 	return seq;
 }
 
-USERS::groups_seq*
+users::groups_seq*
 user_i::groups(){
-	USERS::groups_seq *seq = new  USERS::groups_seq;
+	users::groups_seq *seq = new  users::groups_seq;
 	return seq;
 }
 

@@ -18,8 +18,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _USERS_PERMISSIONS_CACHE_H_
-#define _USERS_PERMISSIONS_CACHE_H_
+#ifndef _users_PERMISSIONS_CACHE_H_
+#define _users_PERMISSIONS_CACHE_H_
 
 #include "bc-server/utils/tree.h"
 #include "bc-server/users/permission.h"
@@ -31,7 +31,7 @@
 
 #include <functional>
 
-namespace USERS {
+namespace users {
 	class permission_i;
 
 	class permissions_cache {
@@ -40,7 +40,7 @@ namespace USERS {
 		// instance to our singleton class
 		static permissions_cache* instance();
 
-		bool has_perm( USERS::user_i *user, const std::string& module,const PERMS::perm_code& permission );
+		bool has_perm( users::user_i *user, const std::string& module,const PERMS::perm_code& permission );
 		utils::tree<permission_i*>* root_perm();
 
 		utils::tree<permission_i*>* get_perm( const modules::mcode& module_code, const PERMS::perm_code& perm_code );
@@ -56,7 +56,7 @@ namespace USERS {
 			int parent;
 			int i_code;
 			std::string code;
-			USERS::permission_i * p;
+			users::permission_i * p;
 		};
 
 
@@ -94,9 +94,9 @@ namespace USERS {
 
 		perms_module_hash_type* find_module(const std::string& module);
 
-		bool check_perm( USERS::group_i *group,utils::tree<permission_i*> *perm );
+		bool check_perm( users::group_i *group,utils::tree<permission_i*> *perm );
 		bool check_perm( utils::tree<permission_i*> *perm);
-		bool check_perm( USERS::user_i *user,utils::tree<permission_i*> *perm);
+		bool check_perm( users::user_i *user,utils::tree<permission_i*> *perm);
 		bool remove_perm(group_perms_type* group_perms,utils::tree<permission_i*>* perm);
 	
 		permissions_cache();
@@ -104,4 +104,4 @@ namespace USERS {
 }
 
 
-#endif // _USERS_PERMISSIONS_CACHE_H_
+#endif // _users_PERMISSIONS_CACHE_H_

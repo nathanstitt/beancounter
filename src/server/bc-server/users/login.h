@@ -17,21 +17,21 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _USERS_LOGIN_H_
-#define _USERS_LOGIN_H_
+#ifndef _users_LOGIN_H_
+#define _users_LOGIN_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/ref_counted.h"
 
-namespace USERS {
+namespace users {
 
 	class login_i : 
-		public virtual POA_USERS::login 
+		public virtual POA_users::login 
 	{
 
 	public:
 		//! Attempt login.  On success return an user object, on failure return nil reference
-		USERS::user_ptr attempt (const char* user, const char* password);
+		users::user_ptr attempt (const char* user, const char* password);
 		void logout();
 		login_i();
 	private:
@@ -40,4 +40,4 @@ namespace USERS {
 
 }
 
-#endif // _USERS_LOGIN_H_
+#endif // _users_LOGIN_H_

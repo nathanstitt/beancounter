@@ -13,7 +13,7 @@ module modules {
 
 		interface gateway : modules::entry {
 			PERMISSIONS::permission root_permission();
-			USERS::groups_seq all_groups();
+			users::groups_seq all_groups();
 		};
 
 	};
