@@ -40,11 +40,14 @@ namespace modules {
 
 		 //! ctor, will create new row unless set later with operator=
 		 entry_i();
-
+		//! unique id
+		CORBA::Long id();
 		//! return if module is active or not
 		CORBA::Boolean is_active();
 		//! set module active status to value
 		bool set_active( bool value );
+		//! module code as string
+		std::string module_code();
 		//! save changes made to database
 		virtual CORBA::Boolean sync();
 		//! code module goes by

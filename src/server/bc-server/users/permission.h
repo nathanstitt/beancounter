@@ -46,6 +46,8 @@ namespace users {
 		CORBA::Long id();
 		//! return module that holds this permission
 		modules::entry_ptr module_defining();
+		//! return pointer to module
+		modules::entry_i* module_ptr();
 		//! the permissions code
 		perms::perm_code perm_code();
 		//! returns the permissions parent
@@ -96,7 +98,9 @@ namespace users {
 
 		sql::tables::permissions::id<> where_;
 		sql::tables::permissions::permissions_seq<> sequence_;
-		
+	
+		module::cache *mc_;
+
 		int id_;
 
 	};

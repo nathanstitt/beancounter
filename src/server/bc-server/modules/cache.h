@@ -30,7 +30,7 @@ namespace modules {
 	//! class cache, holds instances off all modules registered with the system
 	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
-		typedef gnu::hash_map<std::string, entry_i*, utils::str_hash > entries_cache_t;
+		typedef gnu::hash_map<int, entry_i* > entries_cache_t;
 		entries_cache_t entries_cache_;
 		friend class ::utils::initialize_objects;
 	public:
@@ -39,6 +39,9 @@ namespace modules {
 		//! get entry coresponding to code, returns null pointer
 		//! if entry does not exist
 		entry_i* get_entry( const std::string& code );
+		//! get entry coresponding to entry_id, returns null pointer
+		//! if entry does not exist
+		entry_i* get_entry( int entry_id );
 
 		//! insert all entries into container
 		template <class T>

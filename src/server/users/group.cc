@@ -120,10 +120,10 @@ group_i::permissions_granted(){
 	permissions_seq *ret_val = new permissions_seq;
 	if ( id_ ) {
 		permissions_cache *permc = permissions_cache::instance();
-		permissions_cache::perms_container *pc = permc->groups_perms( id_ );
-		ret_val->length( pc->size() );
+		permissions_cache::perms_container pc = permc->groups_perms( this );
+		ret_val->length( pc.size() );
 		int i = 0;
-		for ( permissions_cache::perms_container::iterator it = pc->begin(); pc->end() != it; it++ ){
+		for ( permissions_cache::perms_container::iterator it = pc.begin(); pc.end() != it; it++ ){
 			(*ret_val)[i++]= (*it)->_this();
 		}
 	}

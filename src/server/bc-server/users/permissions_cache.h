@@ -35,80 +35,74 @@
 namespace users {
 	class permission_i;
 	class group_i;
+	class groups_cache;
 	class permissions_cache {
 		friend class ::utils::initialize_objects;
 	public:
+		//! container to hold permission ptrs
 		typedef std::list< permission_i* > perms_container;
-		perms_container* groups_perms( int group_id );
 
-		// instance to our singleton class
+
+		//! instance to our singleton class
 		static permissions_cache* instance();
 
-		bool has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission );
+		//! return container holding permissions that group has
+		perms_container groups_perms( group_i *group );
+		//! is group granted permission
+		bool has_perm( group_i *group,permission_i* perm );
+		//! is user granted permission
+		bool has_perm( users::user_i *user, permission_i *perm );
+		//! root permission
 		permission_i* root_perm();
+		//! get perm that is identified by perm_id
 		permission_i* get_perm( int perm_id );
-		permission_i* get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code );
-		bool remove_perm( const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code);
-		bool remove_perm( const int group_id, permission_i* perm );
-		bool add_perm_to_group( const int group_id, permission_i* perm);
-		bool read_perms();
+		//! add permission
+		bool add_perm( permission_i *perm );
+		//! grant group permission
+		bool grant_perm_to_group( permission_i* perm, group_i *group );
 	private:
 		struct callback : ::utils::callback {
 			bool shutdown();
 			callback* clone() const;
 			std::string name() const;
 		};
-		~permissions_cache();
+
+		bool is_parent( permission_i *parent, permission_i *perm );
+
+
 		//! init the cache
 		static bool initialize();
 
-		// struct to hold our permissions in untill we can get them mapped into our perms_hash_
-		struct perm_st {
-			int id;
-			int parent;
-			int i_code;
-			std::string code;
-			permission_i * p;
-		};
-	
+		// read our perms from database and stuff 'em into their place in the perm tree
+		void read_perms();
+		// read our groups from database and stuff 'em into our groups_hash_
+		void read_groups();
 
-		// type of hash map that holds our group ids -> list of permissions they have
-		typedef gnu::hash_map<int,perms_container*, gnu::hash<int>, gnu::equal_to<int> > groups_hash_type;
-		groups_hash_type     	groups_hash_;
+		permissions_cache();
+		~permissions_cache();
+		permissions_cache( const permissions_cache& );
+
+		// hash map that holds our group ids -> permissions they have
+		typedef gnu::hash_multimap<int,permission_i*, gnu::hash<int>, gnu::equal_to<int> > groups_hash_t;
+		groups_hash_t groups_hash_;
+
 
 		// type of hash map that holds our absolute perm id -> their location in our perm tree
-		typedef gnu::hash_map< int ,  permission_i*, gnu::hash<int>, gnu::equal_to<int> > perms_hash_type;
-		perms_hash_type    	perms_hash_;
+		typedef gnu::hash_map< int , permission_i*, gnu::hash<int>, gnu::equal_to<int> > perms_hash_t;
+		perms_hash_t perms_hash_;
 
-		// type of hash map that holds our perm module id -> their location in our perm tree
-		typedef gnu::hash_map<perms::perm_code,  permission_i*, gnu::hash<int>, gnu::equal_to<int> > perms_module_hash_type;
 
-		// type of hash map that holds our modules code -> perm hash map above
-		typedef gnu::hash_map<std::string, perms_module_hash_type*, utils::str_hash > modules_hash_type;
-		modules_hash_type   	modules_hash_;
-
+		typedef gnu::hash_map< int, permission_i* > module_perms_hash_t;
+		typedef gnu::hash_map< int, module_perms_hash_t* > modules_hash_t;
+		modules_hash_t modules_hash_;
 
 		// the root of the permission tree
 		permission_i *root_;
+		
+		groups_cache *gc_;
 
-		// read our groups from database and stuff 'em into our groups_hash_
-		void map_groups();
+		
 
-		// insert our permissions into the tree
-		void map_tree ( std::vector<perm_st*>& v_perms );
-
-		permission_i* find_perm( int perm );
-		permission_i* find_perm( const std::string& module,const perms::perm_code& permission );
-		permission_i* find_perm( perms_module_hash_type* module_hash, perms::perm_code perm_code );
-
-		perms_module_hash_type* find_module(const std::string& module);
-
-		bool check_perm( users::group_i *group,permission_i *perm );
-		bool check_perm( permission_i *perm);
-		bool check_perm( users::user_i *user,permission_i *perm);
-		bool remove_perm(perms_container* group_perms,permission_i* perm);
-	
-		permissions_cache();
 	};
 }
 

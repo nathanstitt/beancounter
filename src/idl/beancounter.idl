@@ -126,6 +126,8 @@ module modules {
 	typedef string mcode;
  
 	interface entry : types::savable {
+		//! unique id number
+		readonly attribute long id;
 		//! code module goes by
 		readonly attribute mcode code;
 		//! return if module is active or not
@@ -166,6 +168,8 @@ module users {
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
 	interface user : types::savable {
+		//! unique id number
+		readonly attribute long id;
 		//! Date user last logged in
 		types::date_obj last_login();
 		//! Date account was created.
@@ -184,7 +188,7 @@ module users {
 		//! list of groups account belongs to
 		users::groups_seq groups();
 		//! check a single permission for validity on the user's account
- 		boolean has_perm(in modules::mcode mod, in perms::perm_code perm);
+ 		boolean has_perm(in modules::entry, in perms::perm_code perm);
 	};
 
 	//! sequence of user objects
@@ -192,7 +196,7 @@ module users {
 
         /*!  group, holds all information about a user group.  */ 
         interface group : types::savable {
-		// groups unique id number
+		//! groups unique id number
 		readonly attribute long id;
 		//! name of group
                 types::string_obj name();
@@ -226,7 +230,7 @@ module users {
 	//	typedef sequence<perm_result> results_seq;
 
 	interface permission : types::savable {
-		// unique id number
+		//! unique id number
 		readonly attribute long id;
 
 		types::string_obj name();

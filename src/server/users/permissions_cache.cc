@@ -37,7 +37,7 @@ using namespace users;
 static permissions_cache* pinstance = 0;
 
 
-static omni_mutex modules_hash_mutex;
+static omni_mutex groups_hash_mutex;
 
 permissions_cache*
 permissions_cache::instance(){
@@ -45,11 +45,93 @@ permissions_cache::instance(){
 }
 
 
+permissions_cache::perms_container
+permissions_cache::groups_perms( group_i *group ){
+	perms_container ret_val;
+	omni_mutex_lock l( groups_hash_mutex );
+	std::pair<groups_hash_t::iterator,groups_hash_t::iterator> ghit = groups_hash_.equal_range( group->id() );
+	for ( groups_hash_t::iterator it = uit.first; it != uit.second; it++ ){
+		ret_val.push_back( (*it).second );
+	}
+}
 
-permissions_cache::permissions_cache() :
-	root_(0)
-{
-	this->read_perms();
+bool
+permissions_cache::has_perm( group_i *group, permission_i* perm ){
+	bool ret_val = false;
+	omni_mutex_lock l( groups_hash_mutex );
+	std::pair<groups_hash_t::iterator,groups_hash_t::iterator> ghit = groups_hash_.equal_range( group->id() );
+	for ( groups_hash_t::iterator it = uit.first; it != uit.second; it++ ){
+		if ( ( (*it).second->id() == perm->id() ) || ( this->is_parent( (*it).second,  perm )  ) ){
+			ret_val = true;
+			break
+		}
+	}
+	return ret_val;
+}
+
+
+bool
+permissions_i::has_perm( users::user_i *user, permission_i *perm ){
+	bool ret_val = true;
+	groups_cache::group_container groups = gc_->users_groups( user );
+	for ( groups_cache::group_container::iterator group = groups.begin(); groups.end() != group; group++ ){
+		if ( this->hash_perm( *group,perm) ){
+			ret_val = false;
+			break;
+		}
+	}
+	return ret_val;
+}
+
+
+permission_i*
+permissions_cache::root_perm(){
+	return root_perm_;
+}
+
+
+permission_i*
+permissions_cache::get_perm( int perm_id ){
+	permission_i *ret_val = 0;
+	omni_mutex_lock l( groups_hash_mutex );
+	perms_hash_t::iterator perm = perms_hash_.find( perm_id );
+	if ( perms_hash_.end() != perm ){
+		ret_val = (*perm).second;
+	}
+	return ret_val;
+}
+
+bool
+permissions_cache::add_perm( permission_i *perm ) {
+	if ( perm ) {
+		perm->_add_ref();
+		perms_hash_mutex.lock();
+		perms_hash_.insert( perms_hash_t::value_type( (*row)->field<0>()->get(), perm ) );
+		perms_hash_mutex.unlock();
+		return true;
+	} else {
+		return false;
+	}
+}
+
+bool
+permissions_cache::grant_perm_to_group( permission_i* perm, group_i *group ){
+	if ( ! this->has_perm( perm,group ) ){
+		groups_hash_mutex.lock();
+		groups_hash_.insert( groups_hash_t::value_type( group->id(),perm ) );
+		groups_hash_mutex.unlock();
+		return true;
+	} else {
+		return false;
+	}
+}
+
+bool
+permissions_cache::is_parent( permission_i *parent, permission_i *perm ){
+	if ( ! parent->is_root() ) {
+		return this->search_for_parent( parent->parent_node(),perm );
+	}
+	return false;
 }
 
 
@@ -64,6 +146,107 @@ permissions_cache::initialize(){
 		return false;
 	}
 }
+
+void
+permissions_cache::read_perms(){
+	perms_hash_mutex.lock();
+	perms_hash_.clear();
+	perms_hash_mutex.unlock();
+	
+	typedef utils::tuple<
+		sql::tables::permissions::id<>,     // 0
+		sql::tables::permissions::parent<>, // 1
+		sql::tables::permissions::code<>    // 2
+		> tuple_type;
+
+	sql::tables::permissions table;
+	sql::recordset< tuple_type > rs( table );
+	rs.exec();
+
+	bool inserted = true;
+	std::set<int> keys;
+	while ( inserted ) {
+		inserted = false;
+		for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+			if ( ! keys.count( (*row)->field<0>()->get() ) ) { // make sure we haven't already inserted it
+				
+				if ( (*row)->field<0>()->get() == (*row)->field<1>()->get() ) { // does id == parent
+					root_perm_ = new permission_i( (*row)->field<0>()->get() );
+					this->add_perm( root_perm_ );
+					inserted = true;
+					keys.insert( (*row)->field<0>()->get() );
+				} else {
+					permission_i *parent = this->get_perm( (*row)->field<1>()->get() );
+					if ( parent ) {
+						this->add_perm( new permission_i( (*row)->field<0>()->get() ) );
+						inserted = true;
+						keys.insert( (*row)->field<0>()->get() );
+					}
+				}
+			}
+
+		}
+	}
+
+	if ( ! root_perm_ ) {
+		(*LOG(LOG_ERR,"perm_cache")) << "failed to find root permission\n";
+	}
+	if ( keys.size() != rs.size() ) {
+		for ( sql::recordset<tuple_type>::iterator row = rs.begin(); rs.end() != row; row++ ){
+			if ( ! keys.count( (*row)->field<0>()->get() ) ) {
+				(*LOG(LOG_ERR,"perm_cache"))  
+					<< "Unable to find parent id " 
+					<< (*row)->field<1>()->get() 
+					<< " for perm id " 
+					<< (*row)->field<0>()->get() 
+					<< std::endl;
+			}
+		}
+	}
+}
+
+
+
+void
+permissions_cache::read_groups(){
+
+	typedef utils::tuple<
+		sql::tables::perm_mappings::grp<>,
+		sql::tables::perm_mappings::perm<> > tuple_type;
+
+	sql::tables::perm_mappings table;
+	sql::recordset< tuple_type > rs( table );
+	rs.exec();
+
+
+
+	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		permission_i *perm = this->get_perm( (*row)->field<1>()->get() );
+		group_i *group = gc_->get_group( (*row)->field<0>()->get() );
+
+		if ( ( ! perm ) || ( ! group ) || ( ! this->grant_perm_to_group( perm,group ) ) ){
+			(*LOG(LOG_ERR,"perm_cache"))  
+				<< "Unable to add perm id "
+				<< (*row)->field<1>()->get() 
+				<< " to group id " 
+				<< (*row)->field<0>()->get() 
+				<< std::endl;
+		}
+	}
+
+}
+
+
+
+permissions_cache::permissions_cache() :
+	root_(0),
+	gc_( groups_cache::instance() )
+{
+	this->read_perms();
+	this->read_groups();
+}
+
+
 
 
 bool
@@ -86,409 +269,4 @@ permissions_cache::callback::name() const {
 
 permissions_cache::~permissions_cache(){
 	delete root_;
-}
-
-// FIXME this is IMHO ugly ass code, but am not
-// that worried about it at the present, as it will
-// only run on startup
-bool
-permissions_cache::read_perms(){
-
-
-	std::vector<perm_st*> v_perms;
-	typedef utils::tuple<
-		sql::tables::permissions::id<>,
-		sql::tables::permissions::parent<>,
-		sql::tables::permissions::code<>,
-		sql::field<utils::str_t > > tuple_type;
-
-
-	sql::tables::permissions table;
-	sql::recordset< tuple_type > rs( table );
-	
-	rs.field<3>()->set_select_as( "(select code from modules where id=module)" );
-
-	rs.exec();
-	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		sql::tables::permissions::id<> *id = (*row)->field<0>();
-		sql::tables::permissions::parent<> *parent = (*row)->field<1>();
-		sql::tables::permissions::code<> *code = (*row)->field<2>();
-		sql::field<utils::str_t > *str_code = (*row)->field<3>();
-
-		assert( id );
-		assert( parent );
-		assert( code );
-		assert( str_code );
-		
-		permission_i *entry = new permission_i( id->get() );
-		entry->_add_ref(); // keep it around until we don't need it
-		if ( ! root_ && ( id->get() == parent->get() ) ){
-			root_ = entry;
-		
-
-			perms_hash_[ id->get() ] = root_;
-			// attempt to find module that the perm belongs in
-			perms_module_hash_type *hash = this->find_module( str_code->get() );
-			if ( hash ) {
-				(*hash)[ code->get() ] = root_;
-			} else {
-				perms_module_hash_type *perm_hash = new perms_module_hash_type;
-				(*perm_hash)[ code->get() ] = root_;
-				modules_hash_mutex.lock();
-				modules_hash_[ str_code->get() ] = perm_hash;
-				modules_hash_mutex.unlock();
-			}
-
-		} else {
-			perm_st *pm = new perm_st;
-			pm->id = id->get();
-			pm->parent = parent->get();
-			pm->i_code = code->get();
-			pm->code = str_code->get();
-			pm->p = entry;
-			v_perms.push_back( pm );
-		}
-
-		
-		// attempt to find the module in our module hash_map
-		// if the module id is not in our module_hash_map, then create and insert it.
-		modules_hash_mutex.lock();
-		if ( ! modules_hash_.count( str_code->get() ) ){
-			modules_hash_[ str_code->get() ] = new perms_module_hash_type;
-		}
-		modules_hash_mutex.unlock();
-
-	}
-
-
-	this->map_tree( v_perms );
-	this->map_groups();
-	return true;
-}
-
-void
-permissions_cache::map_tree ( std::vector<perm_st*>& v_perms ) {
-	// our flag so we don't keep looping forever.
-	bool inserted = true;
-	// we keep looping until we havn't inserted a perm into the tree, or our temporary perm holder is empty
-	while ( inserted && v_perms.size() ) {
-		inserted = false;
-		// sort out our tree
-		// start by looping through each of the permissions we read in from
-		// the database
-		for (std::vector<perm_st*>::iterator perm=v_perms.begin() ;
-		     ( perm != v_perms.end() && ! inserted ); perm++){
-
-			// attempt to find a node in our tree with the id of the current permission's parent
-			perms_hash_type::iterator found  = perms_hash_.find( (*perm)->parent );
-
-			// did we find it?
-			if ( found != perms_hash_.end() ){
-
-				(*perm)->p->set_parent ( (*found).second );
-
-				// yes, so add it to our perms_hash_
-				perms_hash_[ (*perm)->id ] = (*perm)->p;
-
-				// attempt to find module that the perm belongs in
-				perms_module_hash_type *hash = this->find_module( (*perm)->code );
-
-				if ( hash ) { // found it
-
-					// add the perm's location in the tree
-					// to the hash_map
-					(*hash)[(*perm)->i_code ] = perms_hash_[ (*perm)->id ];
-					(*LOG(LOG_DEBUG,"perm_cache"))  << "Added " << (*perm)->id << "\n";
-					// free the perm_st struct
-					delete ( (*perm) );
-					(*perm) = 0;
-
-					// and erase it from the vector
-					v_perms.erase( perm );
-
-					// mark that we did do an insert this loop, so we won't give up yet.
-					inserted = true;
-
-				} else { // didn't find it.  Log an error.. mayhap we should abort here?
-					(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT FIND MODULE WITH CODE: " << (*perm)->code << "\n";
-				}
-
-			}
-		}
-	}
-
-	// if we've exited, with perms still in our tree, we need to log the unmapped 'uns
-	// as well as free the memory occupied by them.
-	if ( v_perms.size() ){
-		(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT MAP ALL DATABASE RECORDS TO TREE!" << "\n";
-		for (std::vector<perm_st*>::iterator perm=v_perms.begin() ;
-			perm != v_perms.end(); perm++){
-			(*LOG(LOG_ERR,"perm_cache")) << "ID: " << (*perm)->id << " PARENT: " << (*perm)->parent << "\n";
-
-			(*perm)->p->_remove_ref();
-
-			delete ( (*perm) );
-			(*perm) = 0;
-		}
-	}
-}
-
-
-void
-permissions_cache::map_groups(){
-
-	// make sure we wern't called twice
-	assert ( groups_hash_.empty() );
-
-	typedef utils::tuple<
-		sql::tables::perm_mappings::grp<>,
-		sql::tables::perm_mappings::perm<> > tuple_type;
-
-	sql::tables::perm_mappings table;
-	sql::recordset< tuple_type > rs( table );
-	rs.exec();
-	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
-
-		sql::tables::perm_mappings::grp<> *group = (*row)->field<0>();
-		sql::tables::perm_mappings::perm<> *perm = (*row)->field<1>();
-
-		assert( group );
-		assert( perm );
-
-		perms_container *v;
-
-		permission_i *perm_obj =this->find_perm ( perm->get() );
-
-		groups_hash_type::const_iterator it = groups_hash_.find( group->get() );
-
-		if ( it == groups_hash_.end() ){
-			if ( perm_obj ) {
-				v = new perms_container;
-				groups_hash_[ group->get() ] = v;
-			}
-		} else {
-			v = (*it).second;
-		}
-
-		if ( perm_obj ) {
-			v->push_back( perm_obj );
-		} else {
-			(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT FIND PERM " << perm->get() << " FOR GROUP " << group->get() << "\n";
-		}
-
-	}
-}
-
-permission_i*
-permissions_cache::get_perm( int perm_id ) {
-	return this->find_perm( perm_id );
-}
-
-
-permission_i*
-permissions_cache::get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code ){
-	permission_i *ret_val = 0;
-	perms_module_hash_type* module = this->find_module( module_code );
-	if ( module ) {
-		ret_val = this->find_perm( module, perm_code);
-	}
-	return ret_val;
-}
-
-
-// find all perms hash map that is associated with the given module
-permissions_cache::perms_module_hash_type*
-permissions_cache::find_module(const std::string& module){
-	perms_module_hash_type *ret_val = 0;
-	modules_hash_mutex.lock();
-        modules_hash_type::const_iterator it = modules_hash_.find( module );
-	modules_hash_mutex.unlock();
-        if ( it != modules_hash_.end() ){
-                ret_val = (*it).second;
-        }
-
-	return ret_val;
-};
-
-bool
-permissions_cache::remove_perm(perms_container* group_perms, permission_i* perm){
-	bool ret_val = false;
-	if ( perm ){
-		perms_container::iterator result = std::find(group_perms->begin(), group_perms->end(), perm);
-		if ( result != group_perms->end() ){
-			group_perms->erase( result );
-			ret_val = true;
-		}
-	}
-	return ret_val;
-}
-
-bool
-permissions_cache::remove_perm( const int group_id, permission_i* perm ) {
-	return this->remove_perm( this->groups_perms( group_id ) ,perm);
-}
-
-bool
-permissions_cache::remove_perm(const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code){
-	bool ret_val = false;
-	
-	permission_i* perm = this->find_perm( this->find_module( module_code ), perm_code);
-	if ( perm ){
-		ret_val = this->remove_perm( this->groups_perms( group_id ) ,perm);
-	}
-	return ret_val;
-}
-
-
-bool
-permissions_cache::add_perm_to_group( const int group_id, permission_i *perm ){
-	bool ret_val = false;
-	std::cout << __LINE__ << " " << group_id << "\n";
-	perms_container* group_perms = this->groups_perms( group_id );
-	if ( group_perms ){
-
-		std::cout << __LINE__ << "\n";
-		
-		users::groups_cache *gcache = users::groups_cache::instance();
-		users::group_i *group = gcache->get_group( group_id );
-
-		// make sure we aren't inserting a dup
-		if ( ! this->check_perm( group,perm ) ){
-			group_perms->push_back( perm );
-			ret_val = true;
-		}
-	}
-	return ret_val;
-}
-
-permissions_cache::perms_container*
-permissions_cache::groups_perms( int group_id ){
-	perms_container* ret_val = 0;
-	groups_hash_type::iterator it = groups_hash_.find( group_id );
-	if ( groups_hash_.end() != it ){
-		ret_val = (*it).second;
-	} else {
-		users::groups_cache *g_cache = users::groups_cache::instance();
-		users::group_i* group = g_cache->get_group( group_id );
-		if (group){
-			ret_val = new perms_container;
-			groups_hash_[ group_id ] = ret_val;
-		}
-	}
-	return ret_val;
-}
-
-permission_i*
-permissions_cache::find_perm( const std::string& module,const perms::perm_code& permission ){
-	permission_i* ret_val = 0;
-
-	// first we need to find the hash_table to query for the given module
-	perms_module_hash_type *perms_hash = this->find_module(module);
-
-	if ( perms_hash ){
-		perms_module_hash_type::iterator it = perms_hash->find( permission );
-		if ( perms_hash->end() != it ) {
-			ret_val = (*it).second;
-		}
-	}
-	return ret_val;
-}
-
-permission_i*
-permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_code perm_code ){
-	permission_i* ret_val = 0;
-	if (module_hash){
-		perms_module_hash_type::const_iterator it = module_hash->find( perm_code );
-		
-		if ( it != module_hash->end() ){
-			ret_val = (*it).second;
-		}
-	}
-	return ret_val;
-}
-
-permission_i*
-permissions_cache::find_perm( int perm ){
-	permission_i *ret_val = 0;
-
-	perms_hash_type::const_iterator it = perms_hash_.find( perm );
-	if ( it != perms_hash_.end() ){
-		ret_val = (*it).second;
-	}
-	return ret_val;
-}
-
-
-bool
-permissions_cache::has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission ){
-	bool ret_val = 0;
-	permission_i* perm = this->find_perm( module,permission );
-	if ( permission ){
-		ret_val = this->check_perm( user,perm );
-	}
-	return ret_val;
-}
-
-
-
-
-// check if a the user has the given permission.
-// walks through each group the user belongs to calling check_perm(group,perm) for it.
-bool
-permissions_cache::check_perm( users::user_i *user,permission_i *perm){
-	bool ret_val = false;
-	
-	// get a reference to our groups_cache singleton class
-	users::groups_cache *g_cache = users::groups_cache::instance();
-
-	// find all the groups the current user holds
-	std::list<users::group_i*> groups = g_cache->users_groups( user );
-
-	// walk through each group, checking if that group has the permission
- 	for ( std::list<users::group_i*>::const_iterator group = groups.begin();
-		group != groups.end(); group++ ){
-
-		(*LOG(LOG_DEBUG,"perm_cache")) << "Checking group: " << (*group)->curval()  << "\n";
-
-		ret_val = this->check_perm( (*group),perm );
-
-		// if found there break, as no need to keep looking
-		if ( ret_val ){
-			break;
-		}
-
-	}
-	return ret_val;
-}
-
-// check if a group has the given permission. walks up the tree for to locate
-// a the permission if nessacery.
-bool
-permissions_cache::check_perm( users::group_i *group,permission_i *perm ){
-	bool ret_val = false;
-
-	groups_hash_type::const_iterator it = groups_hash_.find( group->curval() );
-	if ( it != groups_hash_.end() ){
-
-		perms_container *groups_permissions = (*it).second;
-		
-		(*LOG(LOG_DEBUG,"perm_cache")) << "Group: " << group->curval() << " has " << groups_permissions->size() << " Perms\n";
-	
-		for ( perms_container::const_iterator group_perm = groups_permissions->begin();
-		      group_perm != groups_permissions->end(); group_perm++ ){
-
-			if ( (*group_perm) == perm || perm->is_parent( (*group_perm) ) ){
-				ret_val = true;
-				break;
-			}
-		}
-	}
-	return ret_val;
-}
-
-
-permission_i*
-permissions_cache::root_perm(){
-	(*LOG(LOG_DEBUG,"perm_cache")) << "Root: " << root_  << "\n";
-	return root_;
 }

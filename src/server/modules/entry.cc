@@ -65,6 +65,11 @@ entry_i::set_id(int value){
 	this->set_label( label );
 }
 
+CORBA::Long
+entry_i::id(){
+	return id_;
+}
+
 CORBA::Boolean
 entry_i::is_active(){
 	return is_active_;
@@ -88,6 +93,12 @@ entry_i::sync(){
  	}
  	return ret_val;
 }
+
+std::string
+entry_i::module_code(){
+	return code_->string_get();
+}
+
 
 modules::mcode
 entry_i::code(){

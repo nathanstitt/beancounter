@@ -42,7 +42,7 @@ namespace users {
 		user_i( int id );
 		user_i();
 		//! unique id for the user
-		int id();
+		CORBA::Long id();
 		//! Date user last logged in
 		virtual types::date_obj_ptr last_login();
 		//! Date account was created.
@@ -63,7 +63,7 @@ namespace users {
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! check a single permission for validity on the user's account
-		CORBA::Boolean has_perm(const char* mod, CORBA::Short perm);
+		CORBA::Boolean has_perm(modules::enry_ptr module, CORBA::Short perm);
 
 		virtual int curval();
 		int operator=( int value );

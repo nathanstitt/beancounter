@@ -72,7 +72,7 @@ user_i::set_id(int value){
 	this->set_label( label );
 }
 
-int
+CORBA::Long
 user_i::id(){
 	return id_;
 }
