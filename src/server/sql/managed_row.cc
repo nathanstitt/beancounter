@@ -26,7 +26,8 @@ using namespace SQL;
 managed_row::managed_row( const SQL::table& table ) :
 	table_( table ),
 	where_( 0 ),
-	sequence_( 0 )
+	sequence_( 0 ),
+	first_field_ ( 0 )
 {
 
 }
@@ -37,6 +38,8 @@ managed_row::add_field( SQL::base_field &field ) {
 	field_s->field = &field;
 	if ( first_field_ ){
 		field_s->next=first_field_;
+	} else {
+		field_s->next = 0;
 	}
 	first_field_ = field_s;
 	iterator_mutex_.unlock();

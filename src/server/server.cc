@@ -36,7 +36,7 @@
 #include "bc-server/sql/field.h"
 #include "bc-server/modules/entry.h"
 #include "bc-server/modules/cache.h"
-
+#include "bc-server/utils/log.h"
 std::string mem_use ();
 
 
@@ -62,16 +62,23 @@ CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_p
 
 
 
+
+
 typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
 static omni_mutex my_mutex;
 int
 main(int argc, char **argv)
 {
 
-	//	MODULES::entry_i *entry = new MODULES::entry_i(1);
+	UTILS::initialize_logging( std::cout, LOG_DEBUG );
+
+	LOG().stream << "Test" << " One, " << " Two," << " Three\n";
+	
+	//MODULES::entry_i *entry = new MODULES::entry_i(1);
 
 	MODULES::cache *cache = MODULES::cache::instance();
 
+	std::cout << "Act " << cache->activate_module("CORE") << "\n";
 	//	std::cout << "sync ret: " << entry->sync() << "\n";
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
@@ -174,7 +181,7 @@ main(int argc, char **argv)
 
 static CosNaming::NamingContext_ptr
 get_context(CORBA::ORB_var orb) {
-
+	
 	CosNaming::NamingContext_ptr ret_val;
 	CosNaming::NamingContext_ptr rootContext;
 

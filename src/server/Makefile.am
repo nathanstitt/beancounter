@@ -1,4 +1,4 @@
-SUBDIRS = types sql modules
+SUBDIRS = types sql modules utils
 
 bin_PROGRAMS = server 
 
@@ -13,9 +13,8 @@ LDADD = \
 modules/libmodules.a \
 types/libtypes.a \
 sql/libsql.a \
+utils/libutils.a \
 ../bc-corba/libcorba.a \
 $(XML_LIBS) \
 $(SQL_LIBS) \
 $(CORBA_LIBS) 
-
-

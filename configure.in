@@ -117,6 +117,9 @@ AC_SUBST(CPPFLAGS)
 LDADD="$XML_LIBS $SQL_LIBS) $CORBA_LIBS"
 AC_SUBST(LDADD)
 
+
+
+
 AC_OUTPUT(
 	Makefile
 	src/Makefile
@@ -126,6 +129,7 @@ AC_OUTPUT(
 	src/server/types/Makefile
 	src/server/sql/Makefile
 	src/server/modules/Makefile
+	src/server/utils/Makefile
 
 	src/client/Makefile
 )

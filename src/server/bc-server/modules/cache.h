@@ -34,10 +34,10 @@ namespace MODULES {
 
 		entry_i* get_entry( const std::string& code );
 		entry_i* get_entry( int id );
-
+		static void shutdown();
 	private:
 		cache();
-
+		~cache();
 		entry_i* find_module(  const std::string& code );
 		entry_i* find_module(  int id );
 

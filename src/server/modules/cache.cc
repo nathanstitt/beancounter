@@ -84,8 +84,15 @@ cache::get_entry( int id ){
 }
 
 
-cache::cache(){
+void
+cache::shutdown(){
+	if ( pinstance ){
+		delete pinstance;
+		pinstance = 0;
+	}
+}
 
+cache::cache(){
 	SQL::row_container rc;
 	SQL::TABLES::modules::id<> id_field;
 	rc.add_field( id_field );
@@ -94,10 +101,19 @@ cache::cache(){
 	SQL::recordset rs( module , rc );
 
 	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-		std::cout << "here\n";
-		MODULES::entry_i( *(*it) );
-		
+
+		SQL::TABLES::modules::id<> *id = (*it)->get_field<SQL::TABLES::modules::id<> >(0);
+		if ( id ) {
+			MODULES::entry_i *entry = new MODULES::entry_i( *id );
+			i_cache_.insert( std::pair<int,entry_i*>( id->get() , entry ) );
+			s_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
+		}
 	}
-	
 }
 
+
+cache::~cache(){
+	for ( i_cache_t::iterator it = i_cache_.begin() ;  i_cache_.end() != it; it++ ){
+		delete ( (*it).second );
+	}
+}
