@@ -38,6 +38,7 @@ main (int argc, char **argv)
 		}
 		{
 			TYPES::string_obj_ptr passwd = user_ref->password();
+			CORBA::release( passwd );
 		}
 
 		//passwd->_remove_ref();

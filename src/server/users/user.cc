@@ -88,6 +88,7 @@ user_i::password(){
 		passwd->set_mandatory( true );
 	}
 	TYPES::string_obj_ptr ret_val = passwd->_this();
+	std::cout << "incarnated" << std::endl;
 	passwd->_remove_ref();
 	return ret_val;
 }

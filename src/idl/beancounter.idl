@@ -33,7 +33,8 @@ module TYPES {
 		readonly attribute ERRORS::type error;
 		//! The name of the object, should be suitable for showing to user.
 		readonly attribute string label;
-
+		//! destroy object
+		void destroy();
 	};
 
 

@@ -132,13 +132,8 @@ bool init_corba(int argc, char **argv){
 
 		poa = PortableServer::POA::_narrow(obj);
 		
-		CORBA::PolicyList policies;
-
-		// create a POA for global objects derived from ServantBase
-		policies.length(1);
-		policies[0] = poa->create_servant_retention_policy(PortableServer::NON_RETAIN);
 		
-		PortableServer::POA_var	cust_poa = poa->create_POA("shortcut", pman, policies);
+
 
 
 		CosNaming::NamingContext_var our_context = get_context(orb);
@@ -204,7 +199,7 @@ bool init_corba(int argc, char **argv){
 		//	login->_remove_ref();
 
 
-		pman = cust_poa->the_POAManager();
+		pman = poa->the_POAManager();
 		pman->activate();
 
 		orb->run();

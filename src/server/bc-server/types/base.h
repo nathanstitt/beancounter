@@ -65,6 +65,12 @@ namespace TYPES {
 		void unset_field();
 		//! dtor
 		virtual ~base_i();
+
+		
+		//!
+		virtual void _add_ref();
+		virtual void _remove_ref();
+
 	private:
 		// copy and assignment not allowed
 		base_i(const base_i &);
@@ -77,7 +83,8 @@ namespace TYPES {
 		bool mandatory_;
 
 		SQL::base_field *field_;
-
+		omni_mutex in_use_mutex_;
+		int number_in_use_;
 		ERRORS::type error_;
 		std::string label_;
 	};
