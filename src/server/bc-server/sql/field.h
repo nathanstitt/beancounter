@@ -27,10 +27,9 @@
 namespace SQL {
 	class field {
 	public:
-		field( const std::string& name,
-		       const std::string& table );
-		field();
 
+		virtual field* clone() const = 0;
+		virtual field* create() const = 0;
 
 		void lock();
 		void unlock();
@@ -40,7 +39,7 @@ namespace SQL {
 
 		void string_set(const std::string& value );
 		std::string string_get();
-
+		bool is_set();
 		bool is_modified();
 		std::string final();
 
@@ -49,14 +48,18 @@ namespace SQL {
 		void unset_notify();
 
 		~field();
-
-	private:
+	protected:
+		field( const std::string& name,
+		       const std::string& table );
+		field();
+		field( const field &ptr );
 		std::string name_;
 		std::string table_;
-
+	private:
 		field & operator=(const field& ptr);
-		virtual void unset_notifying_field()=0;
+	
 
+		virtual void unset_notifying_field()=0;
 		virtual void set_string_value( const std::string& value ) = 0;
 		virtual std::string string_curval()=0;
 
