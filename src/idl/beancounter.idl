@@ -3,14 +3,14 @@
 
 #pragma prefix "omniturtle.com"
 
-#ifndef __BEANCOUNTER_IDL__
-#define  __BEANCOUNTER_IDL__
+#ifndef _BEANCOUNTER_IDL_
+#define _BEANCOUNTER_IDL_
 
 
 
 typedef sequence<string> string_seq;
 
-module ERRORS {
+module errors {
 	enum type {
 		NULLUM,  // no error
 		sql,     // sql database error
@@ -20,7 +20,7 @@ module ERRORS {
 };
 
 
-module PERMS {
+module perms {
 	typedef short perm_code;
 };
 
@@ -40,7 +40,7 @@ module types {
 		//! Must this record have a value? Defaults to true.
 		readonly attribute boolean is_mandatory;
 		//! has an error occured?
-		readonly attribute ERRORS::type error;
+		readonly attribute errors::type error;
 		//! The name of the object, should be suitable for showing to user.
 		readonly attribute string label;
 	};
@@ -184,7 +184,7 @@ module users {
 		//! list of groups account belongs to
 		users::groups_seq groups();
 		//! check a single permission for validity on the user's account
- 		boolean has_perm(in modules::mcode mod, in PERMS::perm_code perm);
+ 		boolean has_perm(in modules::mcode mod, in perms::perm_code perm);
 	};
 
 	//! sequence of user objects
@@ -222,7 +222,7 @@ module users {
 		permission parent();
 
 		readonly attribute modules::entry module_defining;
-		readonly attribute PERMS::perm_code perm_code;
+		readonly attribute perms::perm_code perm_code;
 
 		users::groups_seq groups_having();
 		users::users_seq users_having();
@@ -241,4 +241,4 @@ module users {
 
 
 
-#endif //  __BEANCOUNTER_IDL__
+#endif //  _BEANCOUNTER_IDL_

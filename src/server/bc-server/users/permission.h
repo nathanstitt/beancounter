@@ -45,7 +45,7 @@ namespace users {
 		//! return module that holds this permission
 		modules::entry_ptr module_defining();
 		//! the permissions code
-		PERMS::perm_code perm_code();
+		perms::perm_code perm_code();
 		//! the node that the permission refers to
 		utils::tree<permission_i*>* get_node();
 		//! returns the permissions parent
@@ -85,20 +85,20 @@ namespace users {
 		
 		// various database fields used
 		typedef utils::tuple<
-			sql::TABLES::permissions::code<>,
-			sql::TABLES::permissions::name<types::string_obj_i>,
-			sql::TABLES::permissions::description<types::string_obj_i> 
+			sql::tables::permissions::code<>,
+			sql::tables::permissions::name<types::string_obj_i>,
+			sql::tables::permissions::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
-		sql::TABLES::permissions::code<> *code_;
-		sql::TABLES::permissions::name<types::string_obj_i> *name_;
-		sql::TABLES::permissions::description<types::string_obj_i> *description_;
+		sql::tables::permissions::code<> *code_;
+		sql::tables::permissions::name<types::string_obj_i> *name_;
+		sql::tables::permissions::description<types::string_obj_i> *description_;
 
-		sql::TABLES::permissions::id<> where_;
-		sql::TABLES::permissions::permissions_seq<> sequence_;
+		sql::tables::permissions::id<> where_;
+		sql::tables::permissions::permissions_seq<> sequence_;
 		
 		int id_;
 
@@ -108,4 +108,4 @@ namespace users {
 }
 
 
-#endif // __users_PERMISSION_H__
+#endif // __USERS_PERMISSION_H__

@@ -69,22 +69,22 @@ permissions_cache::read_perms(){
 
 	std::vector<perm_st*> v_perms;
 	typedef utils::tuple<
-		sql::TABLES::permissions::id<>,
-		sql::TABLES::permissions::parent<>,
-		sql::TABLES::permissions::code<>,
+		sql::tables::permissions::id<>,
+		sql::tables::permissions::parent<>,
+		sql::tables::permissions::code<>,
 		sql::field<utils::str_t > > tuple_type;
 
 
-	sql::TABLES::permissions table;
+	sql::tables::permissions table;
 	sql::recordset< tuple_type > rs( table );
 	
 	rs.field<3>()->set_select_as( "(select code from modules where id=module)" );
 
 	rs.exec();
 	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		sql::TABLES::permissions::id<> *id = (*row)->field<0>();
-		sql::TABLES::permissions::parent<> *parent = (*row)->field<1>();
-		sql::TABLES::permissions::code<> *code = (*row)->field<2>();
+		sql::tables::permissions::id<> *id = (*row)->field<0>();
+		sql::tables::permissions::parent<> *parent = (*row)->field<1>();
+		sql::tables::permissions::code<> *code = (*row)->field<2>();
 		sql::field<utils::str_t > *str_code = (*row)->field<3>();
 
 		assert( id );
@@ -213,16 +213,16 @@ permissions_cache::map_groups(){
 	assert ( groups_hash_.empty() );
 
 	typedef utils::tuple<
-		sql::TABLES::perm_mappings::grp<>,
-		sql::TABLES::perm_mappings::perm<> > tuple_type;
+		sql::tables::perm_mappings::grp<>,
+		sql::tables::perm_mappings::perm<> > tuple_type;
 
-	sql::TABLES::perm_mappings table;
+	sql::tables::perm_mappings table;
 	sql::recordset< tuple_type > rs( table );
 	rs.exec();
 	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 
-		sql::TABLES::perm_mappings::grp<> *group = (*row)->field<0>();
-		sql::TABLES::perm_mappings::perm<> *perm = (*row)->field<1>();
+		sql::tables::perm_mappings::grp<> *group = (*row)->field<0>();
+		sql::tables::perm_mappings::perm<> *perm = (*row)->field<1>();
 
 		assert( group );
 		assert( perm );
@@ -265,7 +265,7 @@ permissions_cache::find_perm( int perm ){
 
 
 utils::tree<permission_i*>*
-permissions_cache::get_perm( const modules::mcode& module_code, const PERMS::perm_code& perm_code ){
+permissions_cache::get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code ){
 	utils::tree<permission_i*> *ret_val = 0;
 	perms_module_hash_type* module = this->find_module( module_code );
 	if ( module ) {
@@ -275,7 +275,7 @@ permissions_cache::get_perm( const modules::mcode& module_code, const PERMS::per
 }
 
 utils::tree<permission_i*>*
-permissions_cache::find_perm(perms_module_hash_type* module_hash,PERMS::perm_code perm_code ){
+permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_code perm_code ){
 	utils::tree<permission_i*>* ret_val = 0;
 	if (module_hash){
 		perms_module_hash_type::const_iterator it = module_hash->find( perm_code );
@@ -320,7 +320,7 @@ permissions_cache::remove_perm( const int group_id, utils::tree<permission_i*>* 
 }
 
 bool
-permissions_cache::remove_perm(const int group_id,const modules::mcode& module_code,const PERMS::perm_code& perm_code){
+permissions_cache::remove_perm(const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code){
 	bool ret_val = false;
 	
 	utils::tree<permission_i*>* perm = this->find_perm( this->find_module( module_code ), perm_code);
@@ -371,7 +371,7 @@ permissions_cache::groups_perms( const int group_id ){
 
 
 utils::tree<permission_i*>*
-permissions_cache::find_perm( const std::string& module,const PERMS::perm_code& permission ){
+permissions_cache::find_perm( const std::string& module,const perms::perm_code& permission ){
 	utils::tree<permission_i*>* ret_val = 0;
 
 	// first we need to find the hash_table to query for the given module
@@ -387,7 +387,7 @@ permissions_cache::find_perm( const std::string& module,const PERMS::perm_code& 
 }
 
 bool
-permissions_cache::has_perm( users::user_i *user, const std::string& module,const PERMS::perm_code& permission ){
+permissions_cache::has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission ){
 	bool ret_val = 0;
 	utils::tree<permission_i*>* perm = this->find_perm( module,permission );
 	if ( permission ){

@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _utils_TREE_H_
-#define _utils_TREE_H_
+#ifndef _UTILS_TREE_H_
+#define _UTILS_TREE_H_
 
 #include "bc-server/utils/log.h"
 #include "omnithread.h"
@@ -150,4 +150,4 @@ namespace utils {
 	};
 }
 
-#endif // _utils_TREE_H_
+#endif // _UTILS_TREE_H_

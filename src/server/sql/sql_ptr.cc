@@ -22,7 +22,7 @@
 using namespace sql;
 
 sql_ptr::sql_ptr() :
-	handle_( sql::sql::handle() ),
+	handle_( rdms::handle() ),
 	count_( new unsigned int(1) ),
 	count_mutex_( new omni_mutex )
 {
@@ -40,14 +40,14 @@ sql_ptr::sql_ptr(sql_ptr const &ptr) :
 }
 
 
-sql&
+rdms&
 sql_ptr::operator*() const
 {
 	assert( handle_ );
 	return *handle_;
 }
 
-sql*
+rdms*
 sql_ptr::operator->() const
 {
 	assert( handle_ );

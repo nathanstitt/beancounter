@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _users_GROUP_CACHE_H_
-#define _users_GROUP_CACHE_H_
+#ifndef _USERS_GROUP_CACHE_H_
+#define _USERS_GROUP_CACHE_H_
 
 #include <map>
 #include <list>
@@ -69,4 +69,4 @@ namespace users{
 }
 
 
-#endif //  _users_GROUP_CACHE_H_
+#endif //  _USERS_GROUP_CACHE_H_

@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _types_SHORT_OBJ_H_
-#define _types_SHORT_OBJ_H_
+#ifndef _TYPES_SHORT_OBJ_H_
+#define _TYPES_SHORT_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
@@ -48,4 +48,4 @@ namespace types {
 	};
 }
 
-#endif // _types_SHORT_OBJ_H_
+#endif // _TYPES_SHORT_OBJ_H_

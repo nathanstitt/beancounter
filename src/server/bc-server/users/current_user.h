@@ -19,8 +19,8 @@
 
 
 
-#ifndef _users_CURRENT_USER_H_
-#define _users_CURRENT_USER_H_
+#ifndef _USERS_CURRENT_USER_H_
+#define _USERS_CURRENT_USER_H_
 
 #include "bc-server/users/user.h"
 #include "bc-server/utils/hash_map.h"
@@ -68,4 +68,4 @@ namespace users {
 }
 
 
-#endif // _users_CURRENT_USER_H_
+#endif // _USERS_CURRENT_USER_H_

@@ -28,8 +28,7 @@
 
 using namespace sql;
 
-
-typedef std::queue<sql::sql*> queue_type;
+typedef std::queue<class sql::rdms*> queue_type;
 
 static queue_type bench_warmers;
 
@@ -38,9 +37,9 @@ const queue_type::size_type max_spare_handlers = 5;
 static omni_mutex sql_queue_mutex;
 
 bool 
-sql::exec() {
+rdms::exec() {
 	bool ret_val=true;
-	(* LOG(LOG_DEBUG,"sql") ) << "exec: " << buffer_.curval();
+	(* LOG(LOG_DEBUG,"rdms") ) << "exec: " << buffer_.curval();
 	std::string sqlstmt = buffer_.flush();
 	PGresult *res = PQexec( conn, sqlstmt.c_str() );
 	if (PQresultStatus(res) != PGRES_COMMAND_OK) {
@@ -48,7 +47,7 @@ sql::exec() {
         } else {
 		this->log_error(sqlstmt,res);
 	}
-	(* LOG(LOG_DEBUG,"sql") ) << "\nRet: " << ret_val << "\n";
+	(* LOG(LOG_DEBUG,"rdms") ) << "\nRet: " << ret_val << "\n";
 	PQclear(res);
 	return ret_val;
 }
@@ -56,7 +55,7 @@ sql::exec() {
 
 
 bool
-sql::begin_trans() {
+rdms::begin_trans() {
 	bool ret_val=false;
 	if (!in_trans_){
 		PGresult *res = PQexec( conn, "BEGIN TRANSACTION" );
@@ -74,7 +73,7 @@ sql::begin_trans() {
 
 
 bool
-sql::commit_trans() {
+rdms::commit_trans() {
 	bool ret_val=false;
 	if (in_trans_){
 		PGresult *res = PQexec( conn, "COMMIT TRANSACTION");
@@ -90,7 +89,7 @@ sql::commit_trans() {
 
 
 bool
-sql::abort_trans() {
+rdms::abort_trans() {
 	bool ret_val=false;
 
 	if ( in_trans_ ){
@@ -109,12 +108,12 @@ sql::abort_trans() {
 
 
 bool 
-sql::in_trans() {
+rdms::in_trans() {
 	return in_trans_;
 }
 
 std::string 
-sql::quote(const std::string& st, bool enclose ) {
+rdms::quote(const std::string& st, bool enclose ) {
 	std::string ret_val = st;
  	char *to = new char[ ( st.length() * 2 ) + 1 ];
  	PQescapeString ( to, st.c_str(), st.length() );
@@ -130,7 +129,7 @@ sql::quote(const std::string& st, bool enclose ) {
 }
 
 bool
-sql::ping(){
+rdms::ping(){
 	if ( PQstatus(conn) == CONNECTION_OK) {
 		connected_=true;
 	} else {
@@ -140,17 +139,17 @@ sql::ping(){
 }
 
 std::string
-sql::epoch_date(const std::string& field){
+rdms::epoch_date(const std::string& field){
 	return "date_part('epoch',"+field+")";
 }
 
 void
-sql::abandon_statement(){
+rdms::abandon_statement(){
 	buffer_.abandon();
 }
 
 std::string
-sql::single_value () {
+rdms::single_value () {
 	std::string ret_val;
 	std::string sqlstmt = buffer_.flush();
 	PGresult *res = PQexec( conn, sqlstmt.c_str() );
@@ -164,7 +163,7 @@ sql::single_value () {
 }
 
 std::string
-sql::insert( const std::string& sequence ){
+rdms::insert( const std::string& sequence ){
 	std::string ret_val;
 	if ( this->exec() && ( ! sequence.empty() ) ) {
 		(*this) << "select currval(" << this->quote( sequence ) << ")";
@@ -175,11 +174,11 @@ sql::insert( const std::string& sequence ){
 
 
 
-sql::~sql() {
+rdms::~rdms() {
 	PQfinish(conn);
 }
 
-sql::sql() :
+rdms::rdms() :
 	// seems silly/dangerous to to do this, as output_buffer 
 	// isn't defined yet, but is needed to keep gcc 3.x happy
 	std::ostream( &buffer_ )
@@ -188,12 +187,12 @@ sql::sql() :
 	connected_=connect();
 }
 
-sql*
-sql::handle () {
-	sql* ret_val;
+rdms*
+rdms::handle () {
+	rdms* ret_val;
 	sql_queue_mutex.lock();
 	if ( bench_warmers.empty() ) {
-		ret_val = new sql;
+		ret_val = new rdms;
 	} else {
 		ret_val = bench_warmers.front();
 		bench_warmers.pop();
@@ -203,7 +202,7 @@ sql::handle () {
 	      num_spares > max_spare_handlers;
 	      num_spares-- ) {
 
-		sql *handle = bench_warmers.front();
+		rdms *handle = bench_warmers.front();
 		bench_warmers.pop();
 		delete (handle);
 
@@ -214,7 +213,7 @@ sql::handle () {
 
 
 bool
-sql::release(){
+rdms::release(){
 	this->abort_trans();
 	this->abandon_statement();
 	sql_queue_mutex.unlock();
@@ -225,7 +224,7 @@ sql::release(){
 
 
 bool
-sql::connect() {
+rdms::connect() {
 	in_trans_ = false; 
 	std::string conninfo,host,dbname,user,port;
 	
@@ -248,7 +247,7 @@ sql::connect() {
 	if ( PQstatus(conn) == CONNECTION_OK) {
 		connected_=true;
 	} else {
-		(* LOG(LOG_FATAL,"sql") ) << "Unable to connect to sql database using: " 
+		(* LOG(LOG_FATAL,"rdms") ) << "Unable to connect to sql database using: " 
 					  << "    " << "Host:   " << host << "\n"
 					  << "    " << "DBname: " << dbname << "\n"
 					  << "    " << "User:   " << user << "\n"
@@ -263,43 +262,43 @@ sql::connect() {
 
 
 
-sql::sql_stmt_buffer::sql_stmt_buffer(){
+rdms::sql_stmt_buffer::sql_stmt_buffer(){
 	
 }
 
 std::string
-sql::sql_stmt_buffer::flush(){
+rdms::sql_stmt_buffer::flush(){
 	std::string ret_val = buffer_;
 	buffer_="";
 	return ret_val;
 	
 }
 std::string
-sql::sql_stmt_buffer::curval(){
+rdms::sql_stmt_buffer::curval(){
 	return buffer_;
 }
 
 void
-sql::sql_stmt_buffer::abandon(){
+rdms::sql_stmt_buffer::abandon(){
 	buffer_="";
 }
 
 
 int
-sql::sql_stmt_buffer::overflow(int c) {
+rdms::sql_stmt_buffer::overflow(int c) {
 	buffer_ += static_cast<char>(c);
 	return c;
 }
 
 std::string
-sql::error_msg(){
+rdms::error_msg(){
 	return last_error_;
 }
 
 void
-sql::log_error( const std::string& sqlstmt,const PGresult *res ){
+rdms::log_error( const std::string& sqlstmt,const PGresult *res ){
 	last_error_ = PQresultErrorMessage(res);
-	(* LOG(LOG_ERR,"sql") ) << "select statement\n" 
+	(* LOG(LOG_ERR,"rdms") ) << "select statement\n" 
 				  << sqlstmt 
 				  << "\nfailed with error message:\n" 
 				  << last_error_ << "\n";

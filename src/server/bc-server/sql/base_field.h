@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _sql_BASE_FIELD_H_
-#define _sql_BASE_FIELD_H_
+#ifndef _SQL_BASE_FIELD_H_
+#define _SQL_BASE_FIELD_H_
 
 #include <string>
 #include <omnithread.h>
@@ -88,4 +88,4 @@ namespace sql {
 
 std::ostream & operator << ( std::ostream& out_stream, sql::base_field& f );
 
-#endif // _sql_BASE_FIELD_H_
+#endif // _SQL_BASE_FIELD_H_

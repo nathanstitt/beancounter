@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _users_LOGIN_H_
-#define _users_LOGIN_H_
+#ifndef _USERS_LOGIN_H_
+#define _USERS_LOGIN_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/ref_counted.h"
@@ -40,4 +40,4 @@ namespace users {
 
 }
 
-#endif // _users_LOGIN_H_
+#endif // _USERS_LOGIN_H_

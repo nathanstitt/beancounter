@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _utils_utils_H_
-#define _utils_utils_H_
+#ifndef _UTILS_utils_H_
+#define _UTILS_utils_H_
 
 #include <cstddef>
 #include <string>
@@ -73,4 +73,4 @@ namespace utils {
 }
 
 
-#endif // _utils_utils_H_
+#endif // _UTILS_utils_H_

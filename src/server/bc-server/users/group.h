@@ -18,8 +18,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _users_GROUP_H_
-#define _users_GROUP_H_
+#ifndef _USERS_GROUP_H_
+#define _USERS_GROUP_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/sql/recordset.h"
@@ -71,18 +71,18 @@ namespace users {
 	
 		// various database fields used
 		typedef utils::tuple<
-			sql::TABLES::groups::name<types::string_obj_i>,
-			sql::TABLES::groups::description<types::string_obj_i> 
+			sql::tables::groups::name<types::string_obj_i>,
+			sql::tables::groups::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
-		sql::TABLES::groups::groups_seq<> sequence_;
-		sql::TABLES::groups::id<> where_;
+		sql::tables::groups::groups_seq<> sequence_;
+		sql::tables::groups::id<> where_;
 
-		sql::TABLES::groups::name<types::string_obj_i> *name_;
-		sql::TABLES::groups::description<types::string_obj_i> *description_;
+		sql::tables::groups::name<types::string_obj_i> *name_;
+		sql::tables::groups::description<types::string_obj_i> *description_;
 	};
 
 
@@ -91,4 +91,4 @@ namespace users {
 }
 
 
-#endif // _users_GROUP_H_
+#endif // _USERS_GROUP_H_

@@ -16,8 +16,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _sql_TABLES_USER_GROUPS_H_
-#define _sql_TABLES_USER_GROUPS_H_
+#ifndef _SQL_TABLES_USER_GROUPS_H_
+#define _SQL_TABLES_USER_GROUPS_H_
 
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
@@ -25,7 +25,7 @@
 #include "bc-server/utils/conversion_functors.h"
 
 namespace sql {
-        namespace TABLES {
+        namespace tables {
                 //! table user_groups
                 struct user_groups : public table {
 		    user_groups() : table("user_groups") { }
@@ -95,8 +95,8 @@ namespace sql {
 
                 };
 
-        } // namspace TABLES 
+        } // namspace tables 
 
 } // namespace sql 
 
-#endif //  _sql_TABLES_USER_GROUPS_H_
+#endif //  _SQL_TABLES_USER_GROUPS_H_

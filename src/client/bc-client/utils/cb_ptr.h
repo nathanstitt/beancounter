@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _utils_CB_PTR_H_
-#define _utils_CB_PTR_H_
+#ifndef _UTILS_CB_PTR_H_
+#define _UTILS_CB_PTR_H_
 
 #include "bc-corba/beancounter.h"
 #include "omnithread.h"

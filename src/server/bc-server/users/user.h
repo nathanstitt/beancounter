@@ -19,8 +19,8 @@
 
 
 
-#ifndef _users_USER_H_
-#define _users_USER_H_
+#ifndef _USERS_USER_H_
+#define _USERS_USER_H_
 
 #include "bc-server/types/savable.h"
 #include "bc-server/types/date_obj.h"
@@ -79,25 +79,25 @@ namespace users {
 	
 		// various database fields used
 		typedef utils::tuple<
-			sql::TABLES::users::last_login<types::date_obj_i>,
-			sql::TABLES::users::created_on<types::date_obj_i>,
-			sql::TABLES::users::login<types::string_obj_i>,
-			sql::TABLES::users::disabled<types::boolean_obj_i>,
-			sql::TABLES::users::password<types::string_obj_i>
+			sql::tables::users::last_login<types::date_obj_i>,
+			sql::tables::users::created_on<types::date_obj_i>,
+			sql::tables::users::login<types::string_obj_i>,
+			sql::tables::users::disabled<types::boolean_obj_i>,
+			sql::tables::users::password<types::string_obj_i>
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
- 		sql::TABLES::users::id<> where_;
- 		sql::TABLES::users::users_seq<> sequence_;
+ 		sql::tables::users::id<> where_;
+ 		sql::tables::users::users_seq<> sequence_;
 
- 		sql::TABLES::users::last_login<types::date_obj_i> 	*last_login_;
- 		sql::TABLES::users::created_on<types::date_obj_i> 	*created_on_;
- 		sql::TABLES::users::login<types::string_obj_i> 		*login_;
- 		sql::TABLES::users::disabled<types::boolean_obj_i> 	*disabled_;
- 		sql::TABLES::users::password<types::string_obj_i> 	*password_;
+ 		sql::tables::users::last_login<types::date_obj_i> 	*last_login_;
+ 		sql::tables::users::created_on<types::date_obj_i> 	*created_on_;
+ 		sql::tables::users::login<types::string_obj_i> 		*login_;
+ 		sql::tables::users::disabled<types::boolean_obj_i> 	*disabled_;
+ 		sql::tables::users::password<types::string_obj_i> 	*password_;
 	};
 }
 
-#endif // _users_USER_H_
+#endif // _USERS_USER_H_

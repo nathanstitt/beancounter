@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _sql_COMMAS_H_
-#define _sql_COMMAS_H_
+#ifndef _SQL_COMMAS_H_
+#define _SQL_COMMAS_H_
 
 #include <string>
 #include <iostream>
@@ -41,5 +41,5 @@ namespace sql {
 
 std::ostream & operator << ( std::ostream& out_stream, sql::commas& comma );
 
-#endif // _sql_COMMAS_H_
+#endif // _SQL_COMMAS_H_
 

@@ -18,8 +18,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef __types_MULTI_CHOICE_STRING_H__
-#define __types_MULTI_CHOICE_STRING_H__
+#ifndef __TYPES_MULTI_CHOICE_STRING_H__
+#define __TYPES_MULTI_CHOICE_STRING_H__
 
 #include <string>
 #include "bc-server/types/multi_choice.h"
@@ -46,4 +46,4 @@ namespace types {
 	};
 }
 
-#endif // __types_MULTI_CHOICE_STRING_H__
+#endif // __TYPES_MULTI_CHOICE_STRING_H__

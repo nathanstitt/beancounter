@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _types_DATE_OBJ_H_
-#define _types_DATE_OBJ_H_
+#ifndef _TYPES_DATE_OBJ_H_
+#define _TYPES_DATE_OBJ_H_
 
 #include "bc-server/types/base.h"
 #include "bc-corba/beancounter.h"
@@ -58,4 +58,4 @@ namespace types {
 
 }
 
-#endif // _types_DATE_OBJ_H_
+#endif // _TYPES_DATE_OBJ_H_

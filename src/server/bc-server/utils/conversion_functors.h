@@ -22,8 +22,8 @@
  */
 
 
-#ifndef _utils_CONVERSION_FUNCTORS_H_
-#define _utils_CONVERSION_FUNCTORS_H_
+#ifndef _UTILS_CONVERSION_FUNCTORS_H_
+#define _UTILS_CONVERSION_FUNCTORS_H_
 
 #include <sstream>
 #include <stdlib.h>
@@ -108,4 +108,4 @@ namespace utils {
 
 }
 
-#endif // _utils_CONVERSION_FUNCTORS_H_
+#endif // _UTILS_CONVERSION_FUNCTORS_H_

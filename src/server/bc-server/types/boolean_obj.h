@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _types_BOOLEAN_OBJ_H_
-#define _types_BOOLEAN_OBJ_H_
+#ifndef _TYPES_BOOLEAN_OBJ_H_
+#define _TYPES_BOOLEAN_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
@@ -49,4 +49,4 @@ namespace types {
 	};
 }
 
-#endif // _types_BOOLEAN_OBJ_H_
+#endif // _TYPES_BOOLEAN_OBJ_H_

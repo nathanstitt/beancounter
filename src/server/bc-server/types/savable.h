@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _types_SAVABLE_H_
-#define _types_SAVABLE_H_
+#ifndef _TYPES_SAVABLE_H_
+#define _TYPES_SAVABLE_H_
 
 #include "bc-server/types/base.h"
 
@@ -39,4 +39,4 @@ namespace types {
 	};
 }
 
-#endif // _types_SAVABLE_H_
+#endif // _TYPES_SAVABLE_H_

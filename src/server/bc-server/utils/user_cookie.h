@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _utils_USER_COOKIE_H_
-#define _utils_USER_COOKIE_H_
+#ifndef _UTILS_USER_COOKIE_H_
+#define _UTILS_USER_COOKIE_H_
 
 // For interceptors
 #include <omniORB4/omniInterceptors.h>
@@ -49,4 +49,4 @@ namespace utils {
 	};
 }
 
-#endif // _utils_USER_COOKIE_H_
+#endif // _UTILS_USER_COOKIE_H_

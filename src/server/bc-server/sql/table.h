@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _sql_TABLE_H_
-#define _sql_TABLE_H_
+#ifndef _SQL_TABLE_H_
+#define _SQL_TABLE_H_
 
 #include <iostream>
 #include <string>
@@ -41,4 +41,4 @@ namespace sql {
 
 std::ostream & operator << ( std::ostream& out_stream, sql::table& tb );
 
-#endif // _sql_TABLE_H_
+#endif // _SQL_TABLE_H_

@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _sql_PTR_H_
-#define _sql_PTR_H_
+#ifndef _SQL_PTR_H_
+#define _SQL_PTR_H_
 
 #include "bc-server/sql/sql.h"
 #include <omnithread.h>
@@ -37,10 +37,10 @@ namespace sql {
 		//! copy ctor
 		sql_ptr(sql_ptr const &);
 		//! dref operator
-		sql& operator*() const;
+		rdms& operator*() const;
 		//! allow use as if was a pointer to
 		//! the sql class
-		sql* operator->() const;
+		rdms* operator->() const;
 		//! release the sql class,
 		//! DO NOT call this and then attempt 
 		//! further usage, as a segfault
@@ -50,10 +50,10 @@ namespace sql {
 		~sql_ptr();
 	private:
 		sql_ptr & operator=(const sql_ptr& ptr);
-		sql *handle_;
+		rdms *handle_;
 		unsigned int *count_;
 		omni_mutex *count_mutex_;
 	};
 }
 
-#endif // _sql_PTR_H_
+#endif // _SQL_PTR_H_

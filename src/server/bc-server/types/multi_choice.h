@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _types_MULTI_CHOICE_H_
-#define _types_MULTI_CHOICE_H_
+#ifndef _TYPES_MULTI_CHOICE_H_
+#define _TYPES_MULTI_CHOICE_H_
 
 #include "bc-server/types/base.h"
 #include "bc-corba/beancounter.h"
@@ -54,4 +54,4 @@ namespace types {
 	};
 }
 
-#endif // _types_MULTI_CHOICE_H_
+#endif // _TYPES_MULTI_CHOICE_H_

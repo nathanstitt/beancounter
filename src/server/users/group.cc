@@ -30,14 +30,14 @@
 using namespace users;
 
 group_i::group_i( int id ) :
-	rs( sql::TABLES::groups() )
+	rs( sql::tables::groups() )
 {
 	this->set_id( id );
 }
 
 group_i::group_i() :
 	id_( 0 ),
-	rs( sql::TABLES::groups() )
+	rs( sql::tables::groups() )
 {
 	rs.add_row();
 	this->read_values();

@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _types_LONG_OBJ_H_
-#define _types_LONG_OBJ_H_
+#ifndef _TYPES_LONG_OBJ_H_
+#define _TYPES_LONG_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
@@ -47,4 +47,4 @@ namespace types {
 	};
 }
 
-#endif // _types_LONG_OBJ_H_
+#endif // _TYPES_LONG_OBJ_H_

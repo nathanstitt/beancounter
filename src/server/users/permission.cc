@@ -22,7 +22,7 @@
 using namespace users;
 
 permission_i::permission_i( int  id ) :
-	rs( sql::TABLES::permissions() ),
+	rs( sql::tables::permissions() ),
 	node_( 0 )
 {
 	this->set_id( id );
@@ -32,7 +32,7 @@ permission_i::permission_i( int  id ) :
 permission_i::permission_i() :
 	id_ ( 0 ),
 	savable_i("New User"),
-	rs( sql::TABLES::permissions() ),
+	rs( sql::tables::permissions() ),
 	node_( 0 )
 {
 	rs.add_row();
@@ -100,7 +100,7 @@ permission_i::module_defining(){
 };
 
 
-PERMS::perm_code
+perms::perm_code
 permission_i::perm_code(){
 	return  code_->get();
 }

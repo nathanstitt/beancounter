@@ -18,8 +18,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _users_PERMISSIONS_CACHE_H_
-#define _users_PERMISSIONS_CACHE_H_
+#ifndef _USERS_PERMISSIONS_CACHE_H_
+#define _USERS_PERMISSIONS_CACHE_H_
 
 #include "bc-server/utils/tree.h"
 #include "bc-server/users/permission.h"
@@ -40,11 +40,11 @@ namespace users {
 		// instance to our singleton class
 		static permissions_cache* instance();
 
-		bool has_perm( users::user_i *user, const std::string& module,const PERMS::perm_code& permission );
+		bool has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission );
 		utils::tree<permission_i*>* root_perm();
 
-		utils::tree<permission_i*>* get_perm( const modules::mcode& module_code, const PERMS::perm_code& perm_code );
-		bool remove_perm( const int group_id,const modules::mcode& module_code,const PERMS::perm_code& perm_code);
+		utils::tree<permission_i*>* get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code );
+		bool remove_perm( const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code);
 		bool remove_perm( const int group_id, utils::tree<permission_i*>* perm );
 		bool add_perm_to_group( const int group_id, utils::tree<permission_i*>* perm);
 		bool read_perms();
@@ -71,7 +71,7 @@ namespace users {
 		perms_hash_type    	perms_hash_;
 
 		// type of hash map that holds our perm module id -> their location in our perm tree
-		typedef gnu::hash_map<PERMS::perm_code,  utils::tree<permission_i*>*, gnu::hash<int>, gnu::equal_to<int> > perms_module_hash_type;
+		typedef gnu::hash_map<perms::perm_code,  utils::tree<permission_i*>*, gnu::hash<int>, gnu::equal_to<int> > perms_module_hash_type;
 
 		// type of hash map that holds our modules code -> perm hash map above
 		typedef gnu::hash_map<std::string, perms_module_hash_type*, utils::str_hash > modules_hash_type;
@@ -89,8 +89,8 @@ namespace users {
 		void map_tree ( std::vector<perm_st*>& v_perms );
 
 		utils::tree<permission_i*>* find_perm( int perm );
-		utils::tree<permission_i*>* find_perm( const std::string& module,const PERMS::perm_code& permission );
-		utils::tree<permission_i*>* find_perm( perms_module_hash_type* module_hash, PERMS::perm_code perm_code );
+		utils::tree<permission_i*>* find_perm( const std::string& module,const perms::perm_code& permission );
+		utils::tree<permission_i*>* find_perm( perms_module_hash_type* module_hash, perms::perm_code perm_code );
 
 		perms_module_hash_type* find_module(const std::string& module);
 
@@ -104,4 +104,4 @@ namespace users {
 }
 
 
-#endif // _users_PERMISSIONS_CACHE_H_
+#endif // _USERS_PERMISSIONS_CACHE_H_

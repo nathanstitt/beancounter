@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef sql_H_FLAG
-#define sql_H_FLAG
+#ifndef _SQL_H_FLAG_
+#define _SQL_H_FLAG_
 
 
 #include "bc-server/utils/misc_functors.h"
@@ -41,7 +41,7 @@ extern "C" {
   Holds all resources associated with accessing a RDMS
 */
 namespace sql {
-	
+
 	//!  The base sql class.
 	/*!
 	  the sql class is a singleton, meaning that only
@@ -56,7 +56,7 @@ namespace sql {
 	  This class is meant to be written in a database generic method, so that we 
 	  can switch to different RDMS if nessecery.
 	*/
-	class sql : public std::ostream {
+	class rdms : public std::ostream {
 		friend class sql_ptr;
 	public:
 
@@ -140,7 +140,7 @@ namespace sql {
 		std::string error_msg();
 
 		//! destructor
-		~sql();
+		~rdms();
 
 		template <typename T>
 		class selector {
@@ -187,8 +187,8 @@ namespace sql {
 		std::string last_error_;
 		//! log error message
 		void log_error( const std::string& sqlstmt,const PGresult *res );
-		sql();
-		static sql* handle();
+		rdms();
+		static rdms* handle();
 		bool release();
 		bool connect();
 
@@ -224,4 +224,4 @@ namespace sql {
 
 
   
-#endif // sql_H_FLAG
+#endif // _SQL_H_FLAG_

@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _types_STRING_OBJ_H_
-#define _types_STRING_OBJ_H_
+#ifndef _TYPES_STRING_OBJ_H_
+#define _TYPES_STRING_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
@@ -53,4 +53,4 @@ namespace types {
 	};
 }
 
-#endif // _types_STRING_OBJ_H_
+#endif // _TYPES_STRING_OBJ_H_

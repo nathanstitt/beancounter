@@ -37,7 +37,7 @@ base_i::blank_attribs(){
 	read_only_ = false;
 	linked_=false;
 	mandatory_=false;
-	error_=ERRORS::NULLUM;
+	error_=errors::NULLUM;
 }
 
 // readonly
@@ -83,12 +83,12 @@ base_i::is_mandatory(){
 
 // error
 bool
-base_i::set_error(ERRORS::type val){
+base_i::set_error(errors::type val){
 	error_=val;
 	return true;
 }
 
-ERRORS::type
+errors::type
 base_i::error(){
 	return error_;
 }

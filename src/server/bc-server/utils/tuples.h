@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _utils_TUPLES_H_
-#define _utils_TUPLES_H_
+#ifndef _UTILS_TUPLES_H_
+#define _UTILS_TUPLES_H_
 
 
 #include "boost/tuple/tuple.hpp"
@@ -36,4 +36,4 @@ namespace utils {
 
 
 
-#endif // _utils_TUPLES_H_
+#endif // _UTILS_TUPLES_H_

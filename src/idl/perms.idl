@@ -2,13 +2,13 @@
 
 #pragma prefix "omniturtle.com"
 
-#ifndef _PERMS_IDL_
-#define _PERMS_IDL_
+#ifndef _perms_IDL_
+#define _perms_IDL_
 
 #include "beancounter.idl"
 
 
-module PERMS { // The root of the Permission Tree
+module perms { // The root of the Permission Tree
 
 
 	const perm_code ID = 1;
@@ -18,7 +18,7 @@ module PERMS { // The root of the Permission Tree
 
 		const perm_code ID = 5; // Core Module Master : Core Module Master
 
-		module PERMS {
+		module perms {
 			const perm_code ID = 8; // May Modify Permissions Tree : User Modify Permissions Tree
 		};
 
@@ -47,4 +47,4 @@ module PERMS { // The root of the Permission Tree
 };
 
 
-#endif // _PERMS_IDL_
+#endif // _perms_IDL_

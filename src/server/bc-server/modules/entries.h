@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _modules_ENTRIES_H_
-#define _modules_ENTRIES_H_
+#ifndef _MODULES_ENTRIES_H_
+#define _MODULES_ENTRIES_H_
 
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
@@ -48,4 +48,4 @@ namespace modules {
 	};
 }
 
-#endif //  _modules_ENTRIES_H_
+#endif //  _MODULES_ENTRIES_H_

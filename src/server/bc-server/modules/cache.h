@@ -16,8 +16,8 @@
  * License along with this software; if not, write to the Free
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-#ifndef _modules_CACHE_H_
-#define _modules_CACHE_H_
+#ifndef _MODULES_CACHE_H_
+#define _MODULES_CACHE_H_
 
 #include "bc-server/utils/misc_functors.h"
 #include "bc-server/utils/hash_map.h"
@@ -63,4 +63,4 @@ namespace modules {
 	};
 }
 
-#endif // _modules_CACHE_H_
+#endif // _MODULES_CACHE_H_

@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _types_BASE_H_
-#define _types_BASE_H_
+#ifndef _TYPES_BASE_H_
+#define _TYPES_BASE_H_
 
 #include <string>
 
@@ -49,9 +49,9 @@ namespace types {
 		//! set readonly value to val
 		bool 	set_read_only(const bool val);
 		//! set error value
-		bool set_error( const ERRORS::type val );
+		bool set_error( const errors::type val );
 		//! retrieve objects error value
-		ERRORS::type error();
+		errors::type error();
 		//! set label
 		bool set_label( const std::string& label );
 		//! get label
@@ -80,9 +80,9 @@ namespace types {
 		sql::base_field *field_;
 		omni_mutex in_use_mutex_;
 		int number_in_use_;
-		ERRORS::type error_;
+		errors::type error_;
 		std::string label_;
 	};
 
 }
-#endif // _types_BASE_H_
+#endif // _TYPES_BASE_H_

@@ -19,8 +19,8 @@
 
 
 
-#ifndef _types_REF_COUNTED_
-#define _types_REF_COUNTED_
+#ifndef _TYPES_REF_COUNTED_
+#define _TYPES_REF_COUNTED_
 
 #include <string>
 
@@ -58,4 +58,4 @@ namespace types {
 
 };
 
-#endif // _types_REF_COUNTED
+#endif // _TYPES_REF_COUNTED

@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _sql_FIELD_H_
-#define _sql_FIELD_H_
+#ifndef _SQL_FIELD_H_
+#define _SQL_FIELD_H_
 
 #include "bc-server/sql/base_field.h"
 #include <omnithread.h>
@@ -149,4 +149,4 @@ namespace sql {
 	};
 }
 
-#endif // _sql_FIELD_H_
+#endif // _SQL_FIELD_H_

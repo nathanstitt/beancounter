@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _sql_RECORDSET_H_
-#define _sql_RECORDSET_H_
+#ifndef _SQL_RECORDSET_H_
+#define _SQL_RECORDSET_H_
 
 #include "bc-server/sql/field.h"
 #include "bc-server/sql/table.h"
@@ -42,7 +42,7 @@ namespace sql {
 		//! const iterator
 		typedef typename std::list<row<Tuple>* >::const_iterator const_iterator;
 
-		recordset( const sql::table& table) :
+		recordset( const table& table) :
 			table_(table)
 		{
 
@@ -58,15 +58,15 @@ namespace sql {
 		inline bool empty(){
 			return container_.empty();
 		}
-		bool exec( sql::base_field *where = 0 ){
+		bool exec( base_field *where = 0 ){
 			this->free_container();
 
 			std::list<std::string> fields;
 			std::insert_iterator<std::list<std::string> > ii( fields, fields.begin());
 			select_as_into_container< head_type, tail_type, std::insert_iterator<std::list<std::string> >  >( tuple_ , ii );
 
-			sql::sql_ptr sql;
-			sql::commas comma;
+			sql_ptr sql;
+			commas comma;
 			(*sql) << "select ";
 			for ( std::list<std::string>::iterator it = fields.begin(); fields.end() != it; it++ ) {
 				(*sql) << comma  << (*it);
@@ -75,16 +75,16 @@ namespace sql {
 			(*sql) << " from " << table_.table_name();
 
 			if ( where )
-				(*sql) << " where " << where->name() << " = " << sql::sql::quote( where->string_get() );
+				(*sql) << " where " << where->name() << " = " << rdms::quote( where->string_get() );
 
 			container<Tuple> insertor(this);
-			sql::selector<container<Tuple> > selecter( sql );
+			rdms::selector<container<Tuple> > selecter( sql );
 			selecter.exec( insertor );
 		}
 
-		sql::row<Tuple>*
+		row<Tuple>*
 		add_row(){
-			sql::row<Tuple>* ret_val = new sql::row<Tuple>( tuple_,table_ );
+			row<Tuple>* ret_val = new row<Tuple>( tuple_,table_ );
 			container_.push_back(ret_val);
 			return ret_val;
 		}
@@ -115,20 +115,20 @@ namespace sql {
 		Tuple tuple_;
 		// disallow copies, as don't wish to fight over
 		// ownsership of pointers in container_
-		recordset( const sql::recordset<Tuple>& ); 
-		std::list<sql::row<Tuple>* > container_;
-		sql::table table_;
+		recordset( const recordset<Tuple>& ); 
+		std::list<row<Tuple>* > container_;
+		table table_;
 
 
 		template<typename T>
 		struct container {
 			typedef std::list<std::string> value_type;
-			container( sql::recordset<T> *parent ) :
+			container( recordset<T> *parent ) :
 				parent_(parent) { }
 			inline void push_back ( std::list<std::string> *values ){
-				sql::row<T> *row = new sql::row<T>(parent_->tuple_,parent_->table_);
-				row->assign( *values );
-				parent_->container_.push_back( row );
+				row<T> *rw = new row<T>(parent_->tuple_,parent_->table_);
+				rw->assign( *values );
+				parent_->container_.push_back( rw );
 				delete values;
 			}
 			recordset<T> *parent_;
@@ -145,4 +145,4 @@ namespace sql {
 
 }
 
-#endif // _sql_RECORDSET_H_
+#endif // _SQL_RECORDSET_H_

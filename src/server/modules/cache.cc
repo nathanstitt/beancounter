@@ -58,10 +58,10 @@ cache::shutdown(){
 }
 
 cache::cache(){
-	sql::TABLES::modules table;
-	sql::recordset< utils::tuple< sql::TABLES::modules::id<> > > rs( table );
+	sql::tables::modules table;
+	sql::recordset< utils::tuple< sql::tables::modules::id<> > > rs( table );
 	rs.exec();
-	for ( sql::recordset< utils::tuple< sql::TABLES::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+	for ( sql::recordset< utils::tuple< sql::tables::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
 		modules::entry_i *entry = new modules::entry_i(  (*row)->field<0>()->get() );
 		entry->_add_ref();
 		entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );

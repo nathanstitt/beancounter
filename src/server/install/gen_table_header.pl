@@ -38,8 +38,8 @@ print <<EOT;
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
 
-namespace SQL {
-        namespace TABLES {
+namespace sql {
+        namespace tables {
                 //! table $table
                 struct $table : public table {
 		    $table() : table("$table") { }
@@ -56,8 +56,8 @@ for ( my $line = 3; $line < $num_fields; $line++ ) {
     }
 }
 print "                };\n\n";
-print "        } // namspace TABLES \n\n";
-print "} // namespace SQL \n\n";
+print "        } // namspace tables \n\n";
+print "} // namespace sql \n\n";
 print "#endif //  _SQL_TABLES_$u_table\_H_\n";
 
 
@@ -80,16 +80,16 @@ sub print_table {
     print <<EOT;
 
                         //! field $field
-                        template< typename T = null_observer<UTILS::$conv> >
-                        struct $field : public field<UTILS::$conv,T> {
+                        template< typename T = null_observer<utils::$conv> >
+                        struct $field : public field<utils::$conv,T> {
                                 //! ctor
-                                $field() : field<UTILS::$conv, T >( "$field","$table" ) {
+                                $field() : field<utils::$conv, T >( "$field","$table" ) {
 EOT
-print "                                        this->set_select_as( SQL::sql::epoch_date(\"$field\") );\n" if ( $type eq "timestamp" );
+print "                                        this->set_select_as( ::sql::rdms::epoch_date(\"$field\") );\n" if ( $type eq "timestamp" );
 print <<EOT;
                                 }
                                 //! copy ctor
-                                $field( const $field& ptr) : field<UTILS::$conv,T >( ptr )  { }
+                                $field( const $field& ptr) : field<utils::$conv,T >( ptr )  { }
                                 //! clone field instance
                                 virtual $field<T>* clone() const { return new $field<T>( *this );  }
                                 //! create new instance

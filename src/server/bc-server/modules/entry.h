@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _modules_ENTRY_H_
-#define _modules_ENTRY_H_
+#ifndef _MODULES_ENTRY_H_
+#define _MODULES_ENTRY_H_
 #include "bc-server/utils/tuples.h"
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
@@ -61,9 +61,9 @@ namespace modules {
 		virtual ~entry_i();
         private:
 		typedef utils::tuple<
-			sql::TABLES::modules::code<>,
-			sql::TABLES::modules::name<types::string_obj_i>,
-			sql::TABLES::modules::description<types::string_obj_i> 
+			sql::tables::modules::code<>,
+			sql::tables::modules::name<types::string_obj_i>,
+			sql::tables::modules::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
@@ -77,15 +77,15 @@ namespace modules {
 		// utility method to call whenever id is set
 		inline void set_id( int new_value );
 
-		sql::TABLES::modules::id<> where_;
-		sql::TABLES::modules::modules_seq<> sequence_;
+		sql::tables::modules::id<> where_;
+		sql::tables::modules::modules_seq<> sequence_;
 
-		sql::TABLES::modules::code<> *code_;
-		sql::TABLES::modules::name<types::string_obj_i> *name_;
-		sql::TABLES::modules::description<types::string_obj_i> *description_;
+		sql::tables::modules::code<> *code_;
+		sql::tables::modules::name<types::string_obj_i> *name_;
+		sql::tables::modules::description<types::string_obj_i> *description_;
 	};
 }
 
 
 
-#endif // _modules_ENTRY_H_
+#endif // _MODULES_ENTRY_H_
