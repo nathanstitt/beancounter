@@ -49,10 +49,10 @@ int main(int argc, char **argv)
 {
 	bool status = true;
 	init_logging() ;
-	UTILS::crypt_pass *cp = UTILS::crypt_pass::instance();
-	std::string crypted = cp->encrypt( "test" );
-	
-	std::cout << "crypt: " << crypted << " compares " << cp->compare("test",crypted) << std::endl;
+
+	std::string crypted = UTILS::crypt::encrypt( "test" );
+
+	std::cout << "crypt: " << crypted << " compares " << UTILS::crypt::compare("test",crypted) << std::endl;
 
 
 // 	if ( init_logging() &&  init_shutdown_thread() ) {

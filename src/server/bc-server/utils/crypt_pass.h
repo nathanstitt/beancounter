@@ -29,22 +29,16 @@
 
 namespace UTILS {
 
-	class crypt_pass {
-	public:
-		static crypt_pass* instance();
-		std::string encrypt( const std::string& crypted_passwd );
-		bool compare( const std::string& passwd, const std::string& crypted_passwd );
-	private:
-		std::string salt();
-		crypt_pass();
-		crypt_pass( const crypt_pass& );
-		bool refresh_pool();
-};
+	namespace crypt {
+		
+		extern std::string encrypt( const std::string& crypted_passwd );
 
+		extern bool compare( const std::string& passwd, const std::string& crypted_passwd );		
 
-
-
+	}
 
 }
+
+
 
 #endif // _UTILS_CRYPT_PASS_H_
