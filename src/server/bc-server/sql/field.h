@@ -98,11 +98,8 @@ namespace SQL {
 
 		//! set our value
 		void set_value(const value_type &value){
-			if ( ! this->is_set() ) {
-				this->string_set( conv_func.to_string( value ) );
-			} else {
-				value_ = value;
-			}
+			this->set_is_set( true );
+			value_ = value;
 			if ( notify_ ){
 				(*notify_)=value_;
 			}

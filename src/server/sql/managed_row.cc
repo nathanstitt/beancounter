@@ -92,7 +92,8 @@ managed_row::write_values(){
 	} else {
 		(*sql) << "insert into " << table_ << " (";
 		for ( iterator *field = first_field_; field ; field=field->next ){
-			(*sql) << comma << (*(*field)).name();
+			if ( (* (*field) ).is_set() )
+				(*sql) << comma << (*(*field)).name();
 		}
 		comma.reset();
 		(*sql) << " ) values ( ";

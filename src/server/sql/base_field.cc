@@ -90,6 +90,10 @@ SQL::base_field::is_set() const {
 	return is_set_;
 }
 
+void
+SQL::base_field::set_is_set( bool val ){
+	is_set_ = val;
+}
 
 bool
 SQL::base_field::is_modified() const{
@@ -109,7 +113,6 @@ SQL::base_field::operator=(const std::string& value){
 	this->string_set(value);
 	return value;
 }
-
 
 
 void

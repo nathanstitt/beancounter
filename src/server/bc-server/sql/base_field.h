@@ -65,6 +65,7 @@ namespace SQL {
 		       const std::string& table );
 		base_field();
 		base_field( const base_field &ptr );
+		void set_is_set( bool val );
 	private:
 		base_field & operator=(const base_field& ptr);
 		std::string name_;
