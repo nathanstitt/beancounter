@@ -1,0 +1,10 @@
+module MODULES {
+	module CORE {
+
+		interface gateway : MODULES::entry {
+			PERMISSIONS::permission root_permission();
+			USERS::groups_seq all_groups();
+		};
+
+	};
+};

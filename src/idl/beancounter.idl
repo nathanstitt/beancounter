@@ -45,81 +45,34 @@ module OBJECTS {
 		readonly attribute string as_string;
 
 	};
-
-	//! a regular base object which has some backend stuff added
-	//! to allow it to be easily initialized from the database.
-	//! to the client side, it behaves no differently than a  base object
-	interface database : base { };
-
-	//! an  object which performs the database query to initilize itself and it's base objects.
-	//! it needs sync() called so that it knows when to save itself.
-	interface savable : database {
-		//! Commit changes made to database, returns true on success, false on failure.
-		boolean sync();
-	};
-
-	
-	//! an object that returns a single row from the database,
-	//! from the client side, it is no different than savable
-	interface single_row : savable { };
-	
-	//! A multiple choice object, which has a list of allowable values that may be selected.
-	interface multi_choice : database {
-		//! is user allowed to add options to list?
-		readonly attribute boolean allow_add;
-
-		//! is user allowed to remove options from list?
-		readonly attribute boolean allow_remove;
-
-	};
-
-
-	//! A multiple choice object, which has a list of allowable strings that may be selected.
-	interface multi_choice_string : multi_choice {
-
-		//! the option that should be initially selected
-		string selected();
-
-		//! list of options that can be selected
-		string_seq options();
-		
-		//! set to option
-		boolean set(in string option);
-
-		//! Add an option to list. Only valid if allow_add is true.
-		boolean add (in string name);
-	
-		//! Remove option from list.  Only valid if allow_remove is true
-		boolean remove (in string name);
-	};
 };
 
 
 module TYPES {
 
 
-	interface smart_string : OBJECTS::database {
+	interface string_t : OBJECTS::base {
 		string get();
 		boolean set( in string val );
 
 	};
 
-	interface smart_short : OBJECTS::database {
+	interface short_t : OBJECTS::base {
 		short get();
 		boolean set(in short val);
 	};
 
-	interface smart_long : OBJECTS::database {
+	interface long_t : OBJECTS::base {
 		long get();
 		boolean set(in long val);
 	};
 
-	interface smart_boolean : OBJECTS::database {
+	interface boolean_t : OBJECTS::base {
 		boolean get();
 		boolean set(in boolean val);
 	};
 
- 	interface smart_date : OBJECTS::database {
+ 	interface date_t : OBJECTS::base {
 		//! return the date as a unix timestamp value
 		long get();
 		//! set the date class
@@ -129,8 +82,6 @@ module TYPES {
 		//! retrieve in default format YYYY-MM-DD
 		string default_format();
  	};
-
-
 };
 
 
@@ -139,12 +90,12 @@ module TYPES {
 
 module CONTACT_METHODS {
 
-	interface territory : OBJECTS::multi_choice_string { };
-		
-	interface country : OBJECTS::multi_choice_string { };
+	interface territory : OBJECTS::base { };
+
+	interface country : OBJECTS::base { };
 
 	//!  an address
-	interface address : OBJECTS::single_row {
+	interface address : OBJECTS::base {
 		//! Date last modified
 		readonly attribute TYPES::smart_date last_modified;
 		//! First line of address
@@ -171,7 +122,7 @@ module PEOPLE {
 	  people who's records are held in
 	  the system
 	*/
-	interface person : OBJECTS::single_row {
+	interface person : OBJECTS::base {
 		TYPES::smart_string first_name();
 		TYPES::smart_string last_name();
 		TYPES::smart_string middle_name();
@@ -201,7 +152,7 @@ module MODULES {
 
 	typedef string mcode;
 
-	interface entry : OBJECTS::single_row {
+	interface entry : OBJECTS::base {
 		readonly attribute mcode code;
 		TYPES::smart_string name();
 		TYPES::smart_string description();
@@ -231,7 +182,7 @@ module PERMISSIONS {
 	//! sequence of results returned from the query.
 	//	typedef sequence<perm_result> results_seq;
 
-	interface permission : OBJECTS::single_row {
+	interface permission : OBJECTS::base {
 		TYPES::smart_string name();
 		TYPES::smart_string description();
 
@@ -259,7 +210,7 @@ module USERS {
 
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
-	interface user : OBJECTS::single_row {
+	interface user : OBJECTS::base {
 
 		//! Date user last logged in
 		TYPES::smart_date last_login();
@@ -301,10 +252,8 @@ module USERS {
 	};
 	
 
-
-
 	/*!  group, holds all information about a user group.  */ 
-	interface group : OBJECTS::single_row {
+	interface group : OBJECTS::base {
 		short id();
 		TYPES::smart_string name();
 
@@ -320,22 +269,8 @@ module USERS {
 		boolean del_user(in USERS::user user);
 
 	};
-
-
 };
 
-
-module MODULES {
-	module CORE {
-
-		interface gateway : MODULES::entry {
-			PERMISSIONS::permission root_permission();
-			USERS::groups_seq all_groups();
-		};
-
-	};
-
-};
 
 
 
