@@ -138,7 +138,8 @@ namespace SQL {
 			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
 				if ( PQntuples(res) ) {
 					for ( ; num_vals < PQnfields(res); num_vals++){
-						*container++ =  PQgetvalue(res, 0, num_vals );
+						(*container) =  PQgetvalue(res, 0, num_vals );
+						container++;
 					}
 				}
 			}
@@ -160,7 +161,8 @@ namespace SQL {
 					for ( y=0; y < num_fields; y++){
 						row.insert( row.end() , PQgetvalue(res, x,y ) );
 					}
-					*container++ = row;
+					(*container) = row;
+					container++;
 				}
 			}
 			PQclear(res);
