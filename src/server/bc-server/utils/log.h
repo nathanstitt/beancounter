@@ -22,6 +22,7 @@
 
 #include <iostream>
 #include "omnithread.h"
+#include "bc-server/utils/signals.h"
 
 //! log levels
 /*! 
@@ -67,16 +68,28 @@ namespace utils {
 	 * @return true on success, false on failure
 	 */
 	extern bool set_log_level( log_level ll, const char* category="nullum" );
-	/*! 
-	 * Initialize the logging system. Must be called before any messages are logged
-	 * 
-	 * @param out ostream to log to
-	 * @param default_level default logging level for all categories
-	 * 
-	 * @return true on success, false on failure
-	 */
-	extern bool initialize_logging( std::ostream& out,log_level default_level );
 
+
+	class log_control {
+	private: // yes I know it's the default
+		friend class ::utils::initialize_objects;
+		/*! 
+		 * Initialize the logging system. Must be called before any messages are logged
+		 * 
+		 * @param out ostream to log to
+		 * @param default_level default logging level for all categories
+		 * 
+		 * @return true on success, false on failure
+		 */
+		static bool initialize_logging( std::ostream& out,log_level default_level );
+
+		struct callback : ::utils::callback {
+			bool shutdown();
+			callback* clone() const;
+			std::string name() const;
+		};
+
+	};
 
 	class log_buffer : public std::streambuf {
 	public:

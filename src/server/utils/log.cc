@@ -51,7 +51,6 @@ cat_level( const char* category ){
 utils::log_ptr
 LOG( log_level ll, const char *category ) {
 	if ( ll <= cat_level( category ) ){
-		//		(*logstrm_).width(10);
 		(*logstrm_) << std::setw(6)  <<  getpid() << " " << std::setw(10) << std::left << category << " : ";
 		return utils::log_ptr( logstrm_ );
 	} else {
@@ -65,14 +64,36 @@ utils::set_log_level( log_level ll, const char* category ){
 	hash_mutex_.lock();
 	log_cats_[category] = ll;
 	hash_mutex_.unlock();
+
 	return true;
 }
 
 bool
-utils::initialize_logging( std::ostream& out,log_level default_level ){
+utils::log_control::callback::shutdown() {
+	delete logstrm_;
+	logstrm_=0;
+	delete null_logstrm_;
+	null_logstrm_=0;
+	return true;
+};
+
+utils::log_control::callback*
+utils::log_control::callback::clone() const {
+	return new callback;
+}
+
+std::string
+utils::log_control::callback::name() const {
+	return "logging";
+}
+
+bool
+utils::log_control::initialize_logging( std::ostream& out,log_level default_level ){
 	logstrm_ = new logger(out);
 	null_logstrm_ = new null_logger;
 	default_level_ = default_level;
+	callback cb;
+	::utils::register_callback( cb );
 	return true;
 }
 

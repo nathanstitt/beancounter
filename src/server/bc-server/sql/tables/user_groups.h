@@ -19,7 +19,7 @@
 #ifndef _SQL_TABLES_USER_GROUPS_H_
 #define _SQL_TABLES_USER_GROUPS_H_
 
-#include "bc-server/sql/sql.h"
+
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"

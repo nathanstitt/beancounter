@@ -22,26 +22,23 @@
 #include "bc-server/utils/misc_functors.h"
 #include "bc-server/utils/hash_map.h"
 #include "bc-server/modules/entry.h"
+#include "bc-server/utils/signals.h"
 #include <string>
 
-
 namespace modules {
+
 	//! class cache, holds instances off all modules registered with the system
 	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
 		typedef gnu::hash_map<std::string, entry_i*, utils::str_hash > entries_cache_t;
 		entries_cache_t entries_cache_;
+		friend class ::utils::initialize_objects;
 	public:
 		//! return instance of the singleton
 		static cache* instance();
-
 		//! get entry coresponding to code, returns null pointer
 		//! if entry does not exist
 		entry_i* get_entry( const std::string& code );
-
-		//! to be called upon program termination.
-		//! needed to keep shoddy memory leak detectors happy
-		void shutdown();
 
 		//! insert all entries into container
 		template <class T>
@@ -52,6 +49,13 @@ namespace modules {
 			}
 		}
 	private:
+		struct callback : ::utils::callback {
+			bool shutdown();
+			callback* clone() const;
+			std::string name() const;
+		};
+		//! init the cache
+		static bool initialize();
 		cache();
 		~cache();
 		// find and return module represented by code,

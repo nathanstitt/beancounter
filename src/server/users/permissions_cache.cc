@@ -36,17 +36,11 @@ using namespace users;
 
 static permissions_cache* pinstance = 0;
 
-static omni_mutex perms_cache_mutex;
-static omni_mutex mod_map_mutex;
+
 static omni_mutex modules_hash_mutex;
 
 permissions_cache*
 permissions_cache::instance(){
-	perms_cache_mutex.lock();
-	if (pinstance == 0){  // is it the first call?
-		pinstance = new permissions_cache; // create sole instance
-	}
-	perms_cache_mutex.unlock();
 	return pinstance;
 }
 
@@ -57,6 +51,38 @@ permissions_cache::permissions_cache() :
 {
 	this->read_perms();
 }
+
+
+bool
+permissions_cache::initialize(){
+	if (pinstance == 0){  // is it the first call?
+                pinstance = new permissions_cache; // create sole instance
+		callback cb;
+		::utils::register_callback( cb );
+		return true;
+        } else {
+		return false;
+	}
+}
+
+
+bool
+permissions_cache::callback::shutdown() {
+	delete pinstance;
+	pinstance = 0;
+	return true;
+};
+
+permissions_cache::callback*
+permissions_cache::callback::clone() const {
+	return new callback;
+}
+
+std::string
+permissions_cache::callback::name() const {
+	return "permissions cache";
+}
+
 
 
 
@@ -170,7 +196,7 @@ permissions_cache::map_tree ( std::vector<perm_st*>& v_perms ) {
 					// add the perm's location in the tree
 					// to the hash_map
 					(*hash)[(*perm)->i_code ] = perms_hash_[ (*perm)->id ];
-					(*LOG(LOG_DEBUG,"permissions::cache"))  << "Added " << (*perm)->id << "\n";
+					(*LOG(LOG_DEBUG,"perm_cache"))  << "Added " << (*perm)->id << "\n";
 					// free the perm_st struct
 					delete ( (*perm) );
 					(*perm) = 0;
@@ -182,7 +208,7 @@ permissions_cache::map_tree ( std::vector<perm_st*>& v_perms ) {
 					inserted = true;
 
 				} else { // didn't find it.  Log an error.. mayhap we should abort here?
-					(*LOG(LOG_ERR,"permissions::cache")) << "COULD NOT FIND MODULE WITH CODE: " << (*perm)->code << "\n";
+					(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT FIND MODULE WITH CODE: " << (*perm)->code << "\n";
 				}
 
 			}
@@ -192,10 +218,10 @@ permissions_cache::map_tree ( std::vector<perm_st*>& v_perms ) {
 	// if we've exited, with perms still in our tree, we need to log the unmapped 'uns
 	// as well as free the memory occupied by them.
 	if ( v_perms.size() ){
-		(*LOG(LOG_ERR,"permissions::cache")) << "COULD NOT MAP ALL DATABASE RECORDS TO TREE!" << "\n";
+		(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT MAP ALL DATABASE RECORDS TO TREE!" << "\n";
 		for (std::vector<perm_st*>::iterator perm=v_perms.begin() ;
 			perm != v_perms.end(); perm++){
-			(*LOG(LOG_ERR,"permissions::cache")) << "ID: " << (*perm)->id << " PARENT: " << (*perm)->parent << "\n";
+			(*LOG(LOG_ERR,"perm_cache")) << "ID: " << (*perm)->id << " PARENT: " << (*perm)->parent << "\n";
 
 			(*perm)->p->_remove_ref();
 
@@ -245,7 +271,7 @@ permissions_cache::map_groups(){
 		if ( perm_obj ) {
 			v->push_back( perm_obj );
 		} else {
-			(*LOG(LOG_ERR,"permissions::cache")) << "COULD NOT FIND PERM " << perm->get() << " FOR GROUP " << group->get() << "\n";
+			(*LOG(LOG_ERR,"perm_cache")) << "COULD NOT FIND PERM " << perm->get() << " FOR GROUP " << group->get() << "\n";
 		}
 
 	}
@@ -420,7 +446,7 @@ permissions_cache::check_perm( users::user_i *user,utils::tree<permission_i*> *p
  	for ( std::list<users::group_i*>::const_iterator group = groups.begin();
 		group != groups.end(); group++ ){
 
-		(*LOG(LOG_DEBUG,"permissions::cache")) << "Checking group: " << (*group)->curval()  << "\n";
+		(*LOG(LOG_DEBUG,"perm_cache")) << "Checking group: " << (*group)->curval()  << "\n";
 
 		ret_val = this->check_perm( (*group),perm );
 
@@ -444,7 +470,7 @@ permissions_cache::check_perm( users::group_i *group,utils::tree<permission_i*> 
 
 		group_perms_type *groups_permissions = (*it).second;
 		
-		(*LOG(LOG_DEBUG,"permissions::cache")) << "Group: " << group->curval() << " has " << groups_permissions->size() << " Perms\n";
+		(*LOG(LOG_DEBUG,"perm_cache")) << "Group: " << group->curval() << " has " << groups_permissions->size() << " Perms\n";
 	
 		for ( group_perms_type::const_iterator group_perm = groups_permissions->begin();
 		      group_perm != groups_permissions->end(); group_perm++ ){
@@ -461,6 +487,6 @@ permissions_cache::check_perm( users::group_i *group,utils::tree<permission_i*> 
 
 utils::tree<permission_i*>*
 permissions_cache::root_perm(){
-	(*LOG(LOG_DEBUG,"permissions::cache")) << "Root: " << root_  << "\n";
+	(*LOG(LOG_DEBUG,"perm_cache")) << "Root: " << root_  << "\n";
 	return root_;
 }

@@ -20,7 +20,7 @@
 
 #ifndef _SQL_ROW_H_
 #define _SQL_ROW_H_
-#include "bc-server/sql/sql.h"
+
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/recordset.h"
 #include "bc-server/sql/base_field.h"

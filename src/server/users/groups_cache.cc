@@ -20,7 +20,7 @@
 #include "bc-server/utils/log.h"
 #include "bc-server/users/group_cache.h"
 #include "bc-server/users/current_user.h"
-#include "bc-server/sql/sql.h"
+#include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/recordset.h"
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/sql/tables/user_groups.h"
@@ -36,12 +36,37 @@ static omni_mutex groups_mutex;
 
 group_cache*
 group_cache::instance(){
-	if (pinstance == 0){  // is it the first call?
-		pinstance = new group_cache; // create sole instance
-	}
 	return pinstance;
 }
 
+bool
+group_cache::initialize(){
+	if (pinstance == 0){  // is it the first call?
+                pinstance = new group_cache; // create sole instance
+		callback cb;
+		::utils::register_callback( cb );
+		return true;
+        } else {
+		return false;
+	}
+}
+
+bool
+group_cache::callback::shutdown() {
+	delete pinstance;
+	pinstance = 0;
+	return true;
+};
+
+group_cache::callback*
+group_cache::callback::clone() const {
+	return new callback;
+}
+
+std::string
+group_cache::callback::name() const {
+	return "group cache";
+}
 
 group_cache::group_cache(){
 	this->load_groups();

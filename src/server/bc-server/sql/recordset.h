@@ -24,7 +24,7 @@
 #include "bc-server/sql/field.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/row.h"
-#include "bc-server/sql/sql.h"
+#include "bc-server/sql/sql_ptr.h"
 #include "bc-server/utils/tuples.h"
 #include <list>
 
@@ -32,7 +32,7 @@
 namespace sql {
 	template<class Tuple>
 	class recordset {
-		friend class sql;
+
 	public:
 		typedef typename Tuple::head_type head_type;
 		typedef typename Tuple::tail_type tail_type;

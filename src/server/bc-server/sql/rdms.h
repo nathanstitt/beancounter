@@ -24,6 +24,7 @@
 #include "bc-server/utils/misc_functors.h"
 #include <string>
 #include "bc-server/utils/log.h"
+#include "bc-server/utils/signals.h"
 
 extern "C" { 
 #include "postgresql/libpq-fe.h"
@@ -58,6 +59,7 @@ namespace sql {
 	*/
 	class rdms : public std::ostream {
 		friend class sql_ptr;
+		friend class ::utils::initialize_objects;
 	public:
 
 		//! For all sql operations that do not return rows.
@@ -205,6 +207,14 @@ namespace sql {
 
 		//! are we connected to the RDMS?
 		bool connected_;
+
+		struct callback : ::utils::callback {
+			bool shutdown();
+			callback* clone() const;
+			std::string name() const;
+		};
+		//! initialize
+		static bool initialize();
 
 		class sql_stmt_buffer : public std::streambuf {
 		public:

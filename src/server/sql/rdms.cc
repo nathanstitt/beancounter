@@ -18,7 +18,7 @@
  */
 
 
-#include "bc-server/sql/sql.h"
+#include "bc-server/sql/rdms.h"
 
 #include <iostream>
 #include <sstream>
@@ -302,4 +302,32 @@ rdms::log_error( const std::string& sqlstmt,const PGresult *res ){
 				  << sqlstmt 
 				  << "\nfailed with error message:\n" 
 				  << last_error_ << "\n";
+}
+
+	
+bool
+rdms::initialize(){
+	callback cb;
+	::utils::register_callback( cb );
+	return true;
+}
+
+bool
+rdms::callback::shutdown() {
+	for ( queue_type::size_type num_spares = bench_warmers.size();   num_spares;  num_spares-- ) {
+		rdms *handle = bench_warmers.front();
+		bench_warmers.pop();
+		delete (handle);
+	}
+	return true;
+};
+
+rdms::callback*
+rdms::callback::clone() const {
+	return new callback;
+}
+
+std::string
+rdms::callback::name() const {
+	return "rmds";
 }

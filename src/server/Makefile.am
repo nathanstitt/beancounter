@@ -1,6 +1,6 @@
 SUBDIRS = types sql modules utils users
 
-bin_PROGRAMS = server 
+bin_PROGRAMS = server
 
 server_SOURCES = server.cc
 

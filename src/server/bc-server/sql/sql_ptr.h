@@ -21,7 +21,7 @@
 #ifndef _SQL_PTR_H_
 #define _SQL_PTR_H_
 
-#include "bc-server/sql/sql.h"
+#include "bc-server/sql/rdms.h"
 #include <omnithread.h>
 
 

@@ -21,6 +21,7 @@
 #ifndef _USERS_PERMISSIONS_CACHE_H_
 #define _USERS_PERMISSIONS_CACHE_H_
 
+#include "bc-server/utils/signals.h"
 #include "bc-server/utils/tree.h"
 #include "bc-server/users/permission.h"
 #include "bc-server/users/group.h"
@@ -33,9 +34,9 @@
 
 namespace users {
 	class permission_i;
-
+	class group_i;
 	class permissions_cache {
-
+		friend class ::utils::initialize_objects;
 	public:
 		// instance to our singleton class
 		static permissions_cache* instance();
@@ -50,6 +51,14 @@ namespace users {
 		bool add_perm_to_group( const int group_id, utils::tree<permission_i*>* perm);
 		bool read_perms();
 	private:
+		struct callback : ::utils::callback {
+			bool shutdown();
+			callback* clone() const;
+			std::string name() const;
+		};
+
+		//! init the cache
+		static bool initialize();
 
 		// struct to hold our permissions in untill we can get them mapped into our perms_hash_
 		struct perm_st {
@@ -59,8 +68,6 @@ namespace users {
 			std::string code;
 			users::permission_i * p;
 		};
-
-
 		typedef std::vector< utils::tree<permission_i*>* > group_perms_type;
 
 		// type of hash map that holds our group ids -> vector of permissions they have

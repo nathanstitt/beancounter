@@ -18,6 +18,7 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+
 #include <iostream>
 #include <fstream>
 
@@ -31,24 +32,37 @@
 
 #include <dlfcn.h>
 #include <omnithread.h>
-#include <pthread.h>
-#include <semaphore.h>
-#include <signal.h>
-
-
 
 #include "bc-server/utils/crypt_pass.h"
+#include "bc-server/utils/signals.h"
 
-bool init_logging();
-bool init_shutdown_thread();
+static CORBA::ORB_var orb;
+PortableServer::POA_var poa;
+PortableServer::POAManager_var pman;
+
 bool init_corba(int argc, char **argv);
 
-
+bool load_modules();
 
 int main(int argc, char **argv)
 {
 	bool status = true;
-	init_logging() ;
+	utils::initialize_objects iop;
+	if ( iop() ) {
+		(*LOG(LOG_NOTICE,"server")) << "objects notified cleanly" << std::endl;
+		if ( utils::startup(orb) ){
+			(*LOG(LOG_NOTICE,"server")) << "objects started cleanly" << std::endl;
+			(*LOG(LOG_NOTICE,"server")) << "now starting corba services" << std::endl;
+			init_corba( argc,argv );
+		} else {
+			(*LOG(LOG_NOTICE,"server")) << "objects did not start cleanly" << std::endl;
+		}
+	} else {
+		(*LOG(LOG_NOTICE,"server")) << "objects failed notification" << std::endl;
+	}
+
+	
+	(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
 
 	std::string crypted = utils::crypt::encrypt( "test" );
 
@@ -73,7 +87,6 @@ int main(int argc, char **argv)
 
 std::string mem_use ();
 
-omni_thread::key_t cookie_key;
 
 void cleanup (int sig);
 
@@ -82,59 +95,50 @@ static CosNaming::NamingContext_ptr get_context(CORBA::ORB_var orb);
 CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_ptr objref, CosNaming::Name& objectName );
 
 
-static CORBA::ORB_var orb;
-PortableServer::POA_var poa;
-PortableServer::POAManager_var pman;
 
-extern "C" {
-	extern sem_t signal_sem;
-	extern sem_t hup_sem;
-	extern sem_t finalize_sem;
-	extern void *handler_(void *);
-	extern void handler(int);
-};
 
-sem_t signal_sem;
-sem_t hup_sem;
-sem_t finalize_sem;
 
 typedef void 
 ( *dynamic_module_func_type )
 	( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
 
 
-
 bool
-init_shutdown_thread(){
-	sem_init(&signal_sem, 0, 0);
-	sem_init(&hup_sem, 0, 0);
-	sem_init(&finalize_sem, 0, 0);
-	{
-		pthread_t shutdown_thread;
-		pthread_create(&shutdown_thread, 0, handler_, 0);
-	}
+load_modules(){
 
-	{
-		struct sigaction action;
+		//		CORBA::String_var sior(orb->object_to_string(obj));
+
+		//		std::cerr << "'" << (char*)sior << "'" << std::endl;
+
+
+// 		dynamic_module_func_type dnamic_module_func = 0;
+
+// 		std::cerr << "Starting Modules Load\n";
+// 		/* Load dynamically loaded library */
+// 		void *lib_handle = dlopen("/home/nas/code/build/src/server/modules/core/.libs/libbccore.so", RTLD_NOW|RTLD_GLOBAL);
+// 		if (! lib_handle ) {
+// 			std::cerr << "Couldn't open lib: " <<  dlerror() << std::endl;
+// 			exit(1);
+// 		}
+// 		if ( ( dnamic_module_func = ( dynamic_module_func_type ) dlsym( lib_handle, "initilize" ) ) == NULL ) {
+// 			std::string err( dlerror() );
+// 			std::cerr << err << "\n";
+// 		} else {
+// 			dnamic_module_func( our_context,poa );
+// 		}
+// 		std::cerr << "Finished Modules Load\n";
+
+		// now that modules have all registered themselves, read perms into cache
+
+
 		
-		action.sa_handler = handler;
-		sigemptyset(&action.sa_mask);
-		action.sa_flags = 0;
+		//	login->_remove_ref();
 
-		sigaction(SIGHUP, &action, 0);
-		sigaction(SIGINT, &action, 0);
-		sigaction(SIGTERM, &action, 0);
-	}
-	return true;
-}
-
-bool
-init_logging(){
-	//	std::ofstream out("log.of"); // Write
-	utils::initialize_logging( std::cout, LOG_DEBUG );
 
 	return true;
 }
+
+omni_thread::key_t cookie_key;
 
 bool init_corba(int argc, char **argv){
 
@@ -150,7 +154,7 @@ bool init_corba(int argc, char **argv){
 		poa = PortableServer::POA::_narrow(obj);
 		
 		CosNaming::NamingContext_var our_context = get_context(orb);
-
+		
 		if ( CORBA::is_nil( our_context ) ) {
 			std::cerr << "Unable to bind our context\n";
 			return 1;
@@ -189,33 +193,6 @@ bool init_corba(int argc, char **argv){
 		
 
 
-		//		CORBA::String_var sior(orb->object_to_string(obj));
-
-		//		std::cerr << "'" << (char*)sior << "'" << std::endl;
-
-
-// 		dynamic_module_func_type dnamic_module_func = 0;
-
-// 		std::cerr << "Starting Modules Load\n";
-// 		/* Load dynamically loaded library */
-// 		void *lib_handle = dlopen("/home/nas/code/build/src/server/modules/core/.libs/libbccore.so", RTLD_NOW|RTLD_GLOBAL);
-// 		if (! lib_handle ) {
-// 			std::cerr << "Couldn't open lib: " <<  dlerror() << std::endl;
-// 			exit(1);
-// 		}
-// 		if ( ( dnamic_module_func = ( dynamic_module_func_type ) dlsym( lib_handle, "initilize" ) ) == NULL ) {
-// 			std::string err( dlerror() );
-// 			std::cerr << err << "\n";
-// 		} else {
-// 			dnamic_module_func( our_context,poa );
-// 		}
-// 		std::cerr << "Finished Modules Load\n";
-
-		// now that modules have all registered themselves, read perms into cache
-
-
-		
-		//	login->_remove_ref();
 
 
 		pman = poa->the_POAManager();
@@ -251,32 +228,6 @@ bool init_corba(int argc, char **argv){
 //////////////////////////////////////////////////////////////////////
 
 
-
-void *handler_(void *_)
-{
-	for (;;) {
-		sem_wait(&signal_sem);
-		if (!sem_trywait(&hup_sem)) {
-			// do whatever you need to do here on SIGHUP (reconfigure, etc.)
-		}
-		if (!sem_trywait(&finalize_sem)) {
-			// do whatever you need to do here on SIGINT/SIGTERM
-			(*LOG(LOG_NOTICE,"server")) << "shuttting down" << std::endl;
-			orb->shutdown( 1 ); // causes the_orb->run() to return
-			return(0); // complete this thread
-		}
-	}
-}
-
-void handler(int s) // the signal handler
-{
-	if (s == SIGHUP) {
-		sem_post(&hup_sem);
-	} else {
-		sem_post(&finalize_sem);
-	}
-	sem_post(&signal_sem);
-}
 
 
 

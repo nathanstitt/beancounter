@@ -26,14 +26,15 @@
 
 #include "bc-server/utils/hash_map.h"
 #include "bc-server/users/user.h"
-//current-user.hh"
+#include "bc-server/utils/signals.h"
+#include "bc-server/users/group.h"
 
 namespace users{
 	class group_i;
 	class group_cache {
+		friend class ::utils::initialize_objects;
+
 	public:
-
-
 		//! return single instance of singleton
 		static group_cache* instance();
 
@@ -46,6 +47,15 @@ namespace users{
 		//! return all groups known to system
 		std::list<group_i*> all_groups();
 	private:
+		struct callback : ::utils::callback {
+			bool shutdown();
+			callback* clone() const;
+			std::string name() const;
+		};
+
+		//! init the cache
+		static bool initialize();
+
 		typedef std::list<group_i*> users_groups_type;
 
 		// hash to hold mapping of user id -> groups they belong to

@@ -29,12 +29,39 @@ using namespace modules;
 static cache* pinstance = 0;
 static omni_mutex instance_mutex;
 
+
 cache*
 cache::instance(){
+        return pinstance;
+}
+
+bool
+cache::initialize(){
 	if (pinstance == 0){  // is it the first call?
                 pinstance = new cache; // create sole instance
-        }
-        return pinstance;
+		callback cb;
+		utils::register_callback( cb );
+		return true;
+        } else {
+		return false;
+	}
+}
+
+bool
+cache::callback::shutdown() {
+	delete pinstance;
+	pinstance = 0;
+	return true;
+};
+
+cache::callback*
+cache::callback::clone() const {
+	return new callback;
+}
+
+std::string
+cache::callback::name() const {
+	return "modules cache";
 }
 
 
@@ -49,13 +76,6 @@ cache::get_entry( const std::string& code ){
         return ret_val;
 }
 
-void
-cache::shutdown(){
-	if ( pinstance ){
-		delete pinstance;
-		pinstance = 0;
-	}
-}
 
 cache::cache(){
 	sql::tables::modules table;
