@@ -26,10 +26,10 @@
 
 namespace SQL {
 
-	//! a 'dummy' struct to be given to the field class below, if the notifying features
+	//! a 'dummy' struct to be given to the field class below, if the observeing features
 	//! are not desired
 	template<class T>
-	struct null_notify {
+	struct null_observer {
 		typedef typename T::value_type value_type;
 		void set_field( SQL::base_field *field ) { }
 		void unset_field() { }
@@ -41,29 +41,29 @@ namespace SQL {
 
 	//! a temlate class designed to hold the values taken from a database field,
 	//! and convert them to the apropriate type.
-	//! it can optionaly notify an object when the values have changed, and retrieve the
-	//! values from the notifying object for reinsertion back into the database.
+	//! it can optionaly observe an object when the values have changed, and retrieve the
+	//! values from the observeing object for reinsertion back into the database.
 	//! This is basically the glue object that is key to mapping rdms values
 	//! to objects and back again.
 
 	/** 
-	 * @param CONV_FUNC the functor object responsible for converting
+	 * @param Conv_func the functor object responsible for converting
 	 * the value to and from std::string
-	 * @param NOTIFY_OBJ the object type to notify of the value, and retrieve
+	 * @param Observe the object type to observe of the value, and retrieve
 	 * the final value from.
 	 */
-	template <class CONV_FUNC,class NOTIFY_OBJ = null_notify<CONV_FUNC> >
+	template <class Conv_func,class Observer = null_observer<Conv_func> >
 	class field : public base_field {
 
 	public:
 		//! the type to convert to and from
-		typedef typename CONV_FUNC::value_type value_type;
-		//! the type of the object we are to notify
-		typedef NOTIFY_OBJ notify_obj;
+		typedef typename Conv_func::value_type value_type;
+		//! the type of the object we are to observe
+		typedef Observer observe_obj;
 		//! ctor
 		field() :
 			base_field("",""),
-			notify_(0)			
+			observe_(0)			
 		{
 		}
 
@@ -74,34 +74,34 @@ namespace SQL {
 		field( const char* name,
 		       const char* table ) :
 			base_field(name,table),
-			notify_( 0 )
+			observe_( 0 )
 		{
 		}
 
-		//! return a copy of the object, notify value is not copied
-		virtual field<CONV_FUNC,NOTIFY_OBJ>* clone() const {
-			return new field<CONV_FUNC,NOTIFY_OBJ>( *this );
+		//! return a copy of the object, observe value is not copied
+		virtual field<Conv_func,Observer>* clone() const {
+			return new field<Conv_func,Observer>( *this );
 		}
 		//! return a new instance of the object
-		virtual field<CONV_FUNC,NOTIFY_OBJ>* create() const {
-			return new field<CONV_FUNC,NOTIFY_OBJ>();
+		virtual field<Conv_func,Observer>* create() const {
+			return new field<Conv_func,Observer>();
 		}
 
-		//! set the object to notify and retrieve values from
-		void set_notify( notify_obj* notify){
-			notify_ = notify;
-			if ( notify_ ) {
-				notify_->set_field( this );
-				(*notify_)=value_;
+		//! set the object to observe and retrieve values from
+		void observe( observe_obj* observe){
+			observe_ = observe;
+			if ( observe_ ) {
+				observe_->set_field( this );
+				(*observe_)=value_;
 			}
 		}
 
 		//! set our value
-		void set_value(const value_type &value){
+		void set(const value_type &value){
 			this->set_is_set( true );
 			value_ = value;
-			if ( notify_ ){
-				(*notify_)=value_;
+			if ( observe_ ){
+				(*observe_)=value_;
 			}
 		}
 
@@ -112,31 +112,39 @@ namespace SQL {
 
 		//! dtor
 		virtual ~field() { 
-			if ( notify_ ) {
-				notify_->unset_field();
+			if ( observe_ ) {
+				observe_->unset_field();
 			}
 		}
 		//! copy ctor
-		field( const field<CONV_FUNC,NOTIFY_OBJ > &ptr ) :
+		field( const field<Conv_func,Observer > &ptr ) :
 			base_field( ptr ),
-			notify_( 0 )
+			observe_( 0 ),
+			value_( ptr.value_ )
 		{
 		}
 
+		const field<Conv_func,Observer > &
+ 		operator=(const field<Conv_func,Observer > &ptr){
+ 			(base_field)*this = ptr;
+ 			observe_ = 0;
+ 			value_ = ptr.value_;
+ 			return ptr;
+ 		}
 	private:
-		virtual void unset_notifying_field(){
-			notify_ = 0;
+		virtual void unset_observeing_field(){
+			observe_ = 0;
 		}
 		virtual void set_string_value( const std::string& value ){
-			this->set_value( conv_func.from_string( value ) );
+			this->set( conv_func.from_string( value ) );
 		}
 
 		virtual std::string string_curval() const {
 			return conv_func.to_string( value_ );
 		}
 
-		CONV_FUNC conv_func;
-		notify_obj *notify_;
+		Conv_func conv_func;
+		observe_obj *observe_;
 		value_type value_;
 	};
 }

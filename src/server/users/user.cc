@@ -28,44 +28,56 @@ extern omni_thread::key_t key;
 using namespace USERS;
 
 user_i::user_i( int id ) : 
-	id_(id),
-	mr( SQL::TABLES::users() )
+	rs( SQL::TABLES::users() )
 {
-	this->init_common();
-	where_.set_value( id_ );
-	mr.get_values(where_);
-	std::string label("User ");
-	label += login_.string_get();
-	this->set_label( label );
+	this->set_id( id );
 }
+
 
 user_i::user_i() : 
 	id_( 0 ),
 	savable_i( "New User" ),
-	mr( SQL::TABLES::users() )
-
+	rs( SQL::TABLES::users() )
 {
-	this->init_common();
-	mr.set_sequence(sequence_);
-
-
+	rs.add_row();
+	this->read_values();
+	row->set_sequence(sequence_);
 }
 
 
 void
-user_i::init_common(){
-	mr.add_field( last_login_ );
-	mr.add_field( created_on_ );
-	mr.add_field( login_ );
-	mr.add_field( disabled_ );
-	mr.add_field( password_ );
+user_i::read_values(){
+	if ( ! rs.empty() ){
+		row 	    = * ( rs.begin() );
+
+		last_login_ = row->field<0>();
+		created_on_ = row->field<1>();
+		login_ 	    = row->field<2>();
+ 		disabled_   = row->field<3>();
+		password_   = row->field<4>();
+	} else {
+		(*LOG(LOG_ERR,"users::user")) << "Failed to read values" << std::endl;
+	}
 }
+
+
+void
+user_i::set_id(int value){
+	id_ = value;
+	where_.set( id_ );
+	rs.exec( &where_ );
+	this->read_values();
+	std::string label("User ");
+	label += login_->string_get();
+	this->set_label( label );
+}
+
 
 
 TYPES::date_obj_ptr
 user_i::last_login(){
 	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
-	last_login_.set_notify( ret_val );
+	last_login_->observe( ret_val );
 	return ret_val->_this();
 }
 
@@ -73,7 +85,7 @@ user_i::last_login(){
 TYPES::date_obj_ptr
 user_i::created_on(){
 	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
-	last_login_.set_notify( ret_val );
+	last_login_->observe( ret_val );
 	return ret_val->_this();
 }
 
@@ -82,7 +94,7 @@ TYPES::string_obj_ptr
 user_i::login(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
 	std::cout << ret_val->get() << std::endl;
-	login_.set_notify ( ret_val );
+	login_->observe ( ret_val );
 	ret_val->set_mandatory( true );
 	return ret_val->_this();
 }
@@ -92,7 +104,7 @@ user_i::login(){
 TYPES::string_obj_ptr
 user_i::password(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Password");
-	password_.set_notify( ret_val );
+	password_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );
 	}
@@ -107,7 +119,7 @@ user_i::password(){
 TYPES::boolean_obj_ptr
 user_i::disabled(){
 	TYPES::boolean_obj_i *ret_val = new TYPES::boolean_obj_i();
-	disabled_.set_notify( ret_val );
+	disabled_->observe( ret_val );
 	return ret_val->_this();
 }
 
@@ -126,16 +138,23 @@ user_i::groups(){
 
 CORBA::Boolean
 user_i::sync(){
-	return mr.write_values();
+	if ( id_ ) {
+		where_.set( id_ );
+		row->set_where( where_ );
+	}
+	bool ret_val =  row->write_values();
+	if ( ! id_ ){
+ 		id_ = sequence_.get();
+ 	}
+ 	return ret_val;
 }
 
 
 
 CORBA::Boolean
 user_i::has_perm(const char* mod, CORBA::Short perm) {
-	//	PERMISSIONS::cache *pcache = PERMISSIONS::cache::instance();
-	//	return pcache->has_perm( this, mod, perm );
-	return true;
+	permissions_cache *pcache = permissions_cache::instance();
+	return pcache->has_perm( this, mod, perm );
 }
 
 int
@@ -145,9 +164,7 @@ user_i::curval(){
 
 int
 user_i::operator=( int value ){
-	id_ = value;
-	where_.set_value( id_ );
-	mr.get_values(where_);
+	this->set_id ( value );
 	return value;
 }
 

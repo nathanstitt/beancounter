@@ -21,7 +21,7 @@
 #include "bc-server/users/permissions_cache.h"
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
-#include "bc-server/sql/row_container.h"
+#include "bc-server/sql/recordset.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/sql/recordset.h"
 #include "bc-server/sql/tables/user_groups.h"
@@ -68,41 +68,24 @@ permissions_cache::read_perms(){
 
 
 	std::vector<perm_st*> v_perms;
-	
-	SQL::row_container rc;
-	{
-		SQL::TABLES::permissions::id<> id;
-		rc.add_field( id );
+	typedef UTILS::tuple<
+		SQL::TABLES::permissions::id<>,
+		SQL::TABLES::permissions::parent<>,
+		SQL::TABLES::permissions::code<>,
+		SQL::field<UTILS::str_t > > tuple_type;
 
-		SQL::TABLES::permissions::parent<> parent;
-		rc.add_field( parent );
-
-		SQL::TABLES::permissions::code<> code;
-		rc.add_field( code );
-
-		SQL::field<UTILS::str_t > str_code;
-		str_code.set_select_as( "(select code from modules where id=module)" );
-		rc.add_field( str_code );
-	}
 
 	SQL::TABLES::permissions table;
+	SQL::recordset< tuple_type > rs( table );
 	
-	SQL::recordset rs( table , rc );
+	rs.field<3>()->set_select_as( "(select code from modules where id=module)" );
 
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-
-		SQL::TABLES::permissions::id<> *id = 
-			(*it)->get_field<SQL::TABLES::permissions::id<> >(0);
-
-		SQL::TABLES::permissions::parent<> *parent =
-			(*it)->get_field<SQL::TABLES::permissions::parent<> >(1);
-
-		SQL::TABLES::permissions::code<> *code =
-			(*it)->get_field<SQL::TABLES::permissions::code<> >(2);
-
-		SQL::field<UTILS::str_t > *str_code =
-			(*it)->get_field<SQL::field<UTILS::str_t > >(3);
-
+	rs.exec();
+	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		SQL::TABLES::permissions::id<> *id = (*row)->field<0>();
+		SQL::TABLES::permissions::parent<> *parent = (*row)->field<1>();
+		SQL::TABLES::permissions::code<> *code = (*row)->field<2>();
+		SQL::field<UTILS::str_t > *str_code = (*row)->field<3>();
 
 		assert( id );
 		assert( parent );
@@ -229,21 +212,17 @@ permissions_cache::map_groups(){
 	// make sure we wern't called twice
 	assert ( groups_hash_.empty() );
 
+	typedef UTILS::tuple<
+		SQL::TABLES::perm_mappings::grp<>,
+		SQL::TABLES::perm_mappings::perm<> > tuple_type;
 
-	SQL::row_container rc;
-	{
-		SQL::TABLES::perm_mappings::grp<> group;
-		rc.add_field( group );
-		SQL::TABLES::perm_mappings::perm<> perm;
-		rc.add_field( perm );
-	}
 	SQL::TABLES::perm_mappings table;
+	SQL::recordset< tuple_type > rs( table );
+	rs.exec();
+	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 
-	SQL::recordset rs( table , rc );
-
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-		SQL::TABLES::perm_mappings::grp<> *group = (*it)->get_field<SQL::TABLES::perm_mappings::grp<> >(0);
-		SQL::TABLES::perm_mappings::perm<> *perm = (*it)->get_field<SQL::TABLES::perm_mappings::perm<> >(1);
+		SQL::TABLES::perm_mappings::grp<> *group = (*row)->field<0>();
+		SQL::TABLES::perm_mappings::perm<> *perm = (*row)->field<1>();
 
 		assert( group );
 		assert( perm );

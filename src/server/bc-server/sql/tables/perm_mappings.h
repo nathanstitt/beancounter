@@ -31,7 +31,7 @@ namespace SQL {
 		    perm_mappings() : table("perm_mappings") { }
 
                         //! field id
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct id : public field<UTILS::int_t,T> {
                                 //! ctor
                                 id() : field<UTILS::int_t, T >( "id","perm_mappings" ) {
@@ -47,7 +47,7 @@ namespace SQL {
 
 
                         //! field perm_mappings_seq
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct perm_mappings_seq : public field<UTILS::int_t,T> {
                                 //! ctor
                                 perm_mappings_seq() : field<UTILS::int_t, T >( "perm_mappings_seq","perm_mappings" ) {
@@ -63,7 +63,7 @@ namespace SQL {
 
 
                         //! field grp
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct grp : public field<UTILS::int_t,T> {
                                 //! ctor
                                 grp() : field<UTILS::int_t, T >( "grp","perm_mappings" ) {
@@ -79,7 +79,7 @@ namespace SQL {
 
 
                         //! field perm
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct perm : public field<UTILS::int_t,T> {
                                 //! ctor
                                 perm() : field<UTILS::int_t, T >( "perm","perm_mappings" ) {

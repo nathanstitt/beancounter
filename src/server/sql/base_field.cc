@@ -37,6 +37,17 @@ SQL::base_field::base_field() :
 
 }
 
+SQL::base_field*
+SQL::base_field::clone() const {
+	return new base_field( *this );
+}
+
+SQL::base_field*
+SQL::base_field::create() const {
+	return new base_field( *this );
+}
+
+
 SQL::base_field::base_field( const SQL::base_field &ptr ) : 
 	name_(ptr.name_),
 	table_name_(ptr.table_name_),
@@ -44,8 +55,17 @@ SQL::base_field::base_field( const SQL::base_field &ptr ) :
 	select_as_ ( ptr.select_as_)
 {
 
-};
+}
 
+
+const SQL::base_field&
+SQL::base_field::operator=(const SQL::base_field& ptr){
+	name_ = ptr.name_;
+	table_name_ = ptr.table_name_;
+	is_set_ = ptr.is_set_;
+	select_as_ = ptr.select_as_;
+	return ptr;
+}
 
 void
 SQL::base_field::lock(){
@@ -115,6 +135,7 @@ SQL::base_field::operator=(const std::string& value){
 	return value;
 }
 
+
 std::string
 SQL::base_field::select_as(){
 	if ( select_as_.empty() ) {
@@ -131,8 +152,8 @@ SQL::base_field::set_select_as( const std::string& value ){
 }
 
 void
-SQL::base_field::unset_notify(){
-	this->unset_notifying_field();
+SQL::base_field::unset_observe() {
+	this->unset_observeing_field();
 }
 
 SQL::base_field::~base_field(){
@@ -143,4 +164,19 @@ std::ostream &
 operator << ( std::ostream& out_stream, SQL::base_field& f ){
         out_stream << f.string_get();
         return out_stream;
+}
+
+void
+SQL::base_field::unset_observeing_field(){
+	assert ( false );
+}
+
+void
+SQL::base_field::set_string_value( const std::string& value ){
+	assert ( false );
+}
+
+std::string
+SQL::base_field::string_curval() const {
+	assert ( false );
 }

@@ -23,40 +23,125 @@
 
 #include "bc-server/sql/field.h"
 #include "bc-server/sql/table.h"
-#include "bc-server/sql/row_container.h"
-
+#include "bc-server/sql/row.h"
+#include "bc-server/sql/sql.h"
+#include "bc-server/sql/selector.h"
+#include "bc-server/utils/tuples.h"
 #include <list>
 
+
 namespace SQL {
-	//! simple container class that is smart enough to call clone rather than 
-	//! copying the class for holding fields
+	template<class Tuple>
 	class recordset {
+		friend class sql;
 	public:
+		typedef typename Tuple::head_type head_type;
+		typedef typename Tuple::tail_type tail_type;
+
 		//! iterator
-		typedef std::list<row_container*>::iterator iterator;
+		typedef typename std::list<row<Tuple>* >::iterator iterator;
 		//! const iterator
-		typedef std::list<row_container*>::const_iterator const_iterator;
-		/** 
-		 * @param table table name
-		 * @param row example row to use for query
-		 * @param where where clause
-		 */
-		recordset( const SQL::table& table, 
-			   SQL::row_container &row, 
-			   const SQL::base_field *where = 0 );
+		typedef typename std::list<row<Tuple>* >::const_iterator const_iterator;
+
+		recordset( const SQL::table& table) :
+			table_(table)
+		{
+
+		}
+
+
+		template<int Index>
+		typename UTILS::tuples::element<Index,Tuple>::type*
+		field(){
+			return  &UTILS::tuples::get<Index>(tuple_);
+		}
+
+		inline bool empty(){
+			return container_.empty();
+		}
+		bool exec( SQL::base_field *where = 0 ){
+			this->free_container();
+
+			std::list<std::string> fields;
+			std::insert_iterator<std::list<std::string> > ii( fields, fields.begin());
+			select_as_into_container< head_type, tail_type, std::insert_iterator<std::list<std::string> >  >( tuple_ , ii );
+
+			SQL::sql_ptr sql;
+			SQL::commas comma;
+			(*sql) << "select ";
+			for ( std::list<std::string>::iterator it = fields.begin(); fields.end() != it; it++ ) {
+				(*sql) << comma  << (*it);
+			}
+
+			(*sql) << " from " << table_.table_name();
+
+			if ( where )
+				(*sql) << " where " << where->name() << " = " << SQL::sql::quote( where->string_get() );
+
+			container<Tuple> insertor(this);
+			sql::selector<container<Tuple> > selecter( sql );
+			selecter.exec( insertor );
+		}
+
+		SQL::row<Tuple>*
+		add_row(){
+			SQL::row<Tuple>* ret_val = new SQL::row<Tuple>( tuple_,table_ );
+			container_.push_back(ret_val);
+			return ret_val;
+		}
+
 		//! const begin of results
-		const_iterator begin() const;
+		const_iterator begin() const{
+			return container_.begin();
+		}
 		//! const end of results
-		const_iterator  end() const;
+		const_iterator  end() const {
+			return container_.end();
+		}
 		//! begin of results
-		iterator begin();
+		iterator begin() {
+			return container_.begin();
+		}
 		//! end of results
-		iterator end();
+		iterator end(){
+			return container_.end();
+		}
 		//! dtor
-		~recordset();
+		~recordset(){
+			this->free_container();
+		}
+
+
 	private:
-		SQL::recordset::recordset(const SQL::recordset&);
-		std::list<SQL::row_container*> container_;
+		Tuple tuple_;
+		// disallow copies, as don't wish to fight over
+		// ownsership of pointers in container_
+		recordset( const SQL::recordset<Tuple>& ); 
+		std::list<SQL::row<Tuple>* > container_;
+		SQL::table table_;
+
+
+		template<typename T>
+		struct container {
+			typedef std::list<std::string> value_type;
+			container( SQL::recordset<T> *parent ) :
+				parent_(parent) { }
+			inline void push_back ( std::list<std::string> *values ){
+				SQL::row<T> *row = new SQL::row<T>(parent_->tuple_,parent_->table_);
+				row->assign( *values );
+				parent_->container_.push_back( row );
+				delete values;
+			}
+			recordset<T> *parent_;
+		};
+
+		void free_container(){
+			for ( iterator it = this->begin(); it != this->end(); it++ ){
+				delete ( (*it) );
+			}
+			container_.clear();
+		}
+
 	};
 
 }

@@ -80,7 +80,7 @@ sub print_table {
     print <<EOT;
 
                         //! field $field
-                        template< typename T = null_notify<UTILS::$conv> >
+                        template< typename T = null_observer<UTILS::$conv> >
                         struct $field : public field<UTILS::$conv,T> {
                                 //! ctor
                                 $field() : field<UTILS::$conv, T >( "$field","$table" ) {

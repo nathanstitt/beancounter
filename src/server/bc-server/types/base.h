@@ -56,13 +56,13 @@ namespace TYPES {
 		bool set_label( const std::string& label );
 		//! get label
 		char* label();
-		//! set field that is notifying this object of
+		//! set field that is observeing this object of
 		//! it's value.  When object is destroyed, it
-		//! will call field->unset_notify() to inform
+		//! will call field->unset_observe() to inform
 		//! it not to call us any longer
 		void set_field( SQL::base_field *field );
 		//! field has went away, therefore it's not safe to
-		//! call field->unset_notify() any longer
+		//! call field->unset_observe() any longer
 		void unset_field();
 		//! dtor
 		virtual ~base_i();

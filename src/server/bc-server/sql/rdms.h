@@ -20,7 +20,7 @@
 #ifndef SQL_H_FLAG
 #define SQL_H_FLAG
 
-#include "bc-server/sql/sql_ptr.h"
+
 #include "bc-server/utils/misc_functors.h"
 #include <string>
 #include "bc-server/utils/log.h"
@@ -36,14 +36,12 @@ extern "C" {
 #include <omniORB4/CORBA.h>
 #include <omniORB4/omniORB.h>
 
-
-
 //!  The SQL namespace
 /*!
   Holds all resources associated with accessing a RDMS
 */
 namespace SQL {
-
+	
 	//!  The base sql class.
 	/*!
 	  the sql class is a singleton, meaning that only
@@ -133,75 +131,8 @@ namespace SQL {
 		 @param sequence sequence to be checked
 		 @return value of sequence
 		*/
-		template <class T>
-		bool insert( const std::string& sequence , T &container){
-			bool ret_val = this->exec();
-			if ( ret_val && ( ! sequence.empty() ) ) {
-				(*this) << "select currval(" << this->quote( sequence ) << ")";
-				container = this->single_value();
-			}
-			return ret_val;
-		}
+		std::string insert( const std::string& sequence );
 
-
-		//! place values from first row selected by sqlstmt into container
-		template <class T>
-		int select_one( T &container ) {
-			std::string sqlstmt = buffer_.flush();
-			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
-			int num_vals = 0;
-			PGresult *res = PQexec( conn, sqlstmt.c_str() );
-			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
-				if ( PQntuples(res) ) {
-					for ( ; num_vals < PQnfields(res); num_vals++){
-						(*container) =  PQgetvalue(res, 0, num_vals );
-						container++;
-					}
-				}
-			}  else {
-				this->log_error( sqlstmt,res );
-			}
-			PQclear(res);
-			return num_vals;
-		}
-
-		//! place values from all rows selected by sqlstmt into containers
-		template <class CONTAINER, class ROW >
-		std::pair<int,int> select( CONTAINER &container, const ROW &example_row ) {
-			typedef ROW row_container;
-			typedef typename row_container::iterator iterator;
-			typedef typename iterator::value_type it_t;
-			int num_vals = 0;
-			std::string sqlstmt = buffer_.flush();
-			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
-
-			PGresult *res = PQexec( conn, sqlstmt.c_str() );
-			int x = 0;
-			int y = 0;
-
-			if ( PQresultStatus(res) == PGRES_TUPLES_OK ) {
-				int num_fields = PQnfields(res);
-				for ( ; x < PQntuples(res); x++ ) {
-					row_container *row = new row_container(example_row);
-				
-					y = 0;
-					for ( iterator it = row->begin(); it != row->end(); it++ ){
-						// FIXME, this is broken at present
-						if ( UTILS::is_pointer< it_t >::value ) {
-
-							(*(*it)) = PQgetvalue(res, x,y++ );
-						} else {
-							(*(*it)) = PQgetvalue(res, x,y++ );
-						}
-					}
-					container.push_back( row );
-				}
-			} else {
-				this->log_error( sqlstmt,res );
-			}
-			PQclear(res);
-			return std::pair<int,int>(x,y);
-		}
 
 		//! return only the first field from the first row of a sql select statement
 		std::string single_value();
@@ -210,6 +141,48 @@ namespace SQL {
 
 		//! destructor
 		~sql();
+
+		template <typename T>
+		class selector {
+		public:
+			selector( const sql_ptr &ptr ) :
+				ptr_( ptr )
+			{ }
+
+			//! place values from all rows selected by sqlstmt into containers
+			std::pair<int,int> exec( T &con) {
+				typedef typename UTILS::remove_pointer<typename T::value_type>::type row_container;
+				
+				int num_vals = 0;
+				std::string sqlstmt = (*ptr_).buffer_.flush();
+				(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
+				PGresult *res = PQexec( (*ptr_).conn, sqlstmt.c_str() );
+				int x = 0;
+				int y = 0;
+
+				if ( PQresultStatus(res) == PGRES_TUPLES_OK ) {
+					int num_fields = PQnfields(res);
+					for ( ; x < PQntuples(res); x++ ) {
+						//row_container row;
+						row_container *row = new row_container;
+						std::insert_iterator<row_container> fields( *row, row->begin() );
+						y = 0;
+						for ( ; y < num_fields; y++ ){
+							*fields++ = PQgetvalue(res, x,y );
+						}
+						con.push_back( row );
+					}
+				} else {
+					(*ptr_).log_error( sqlstmt,res );
+				}
+				PQclear(res);
+				return std::pair<int,int>(x,y);
+			}
+		private:
+			selector( selector& );
+			sql_ptr ptr_;
+
+		};
 	private:
 		std::string last_error_;
 		//! log error message

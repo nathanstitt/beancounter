@@ -27,7 +27,8 @@
 #include "bc-server/types/string_obj.h"
 #include "bc-server/types/boolean_obj.h"
 #include "bc-server/sql/tables/users.h"
-#include "bc-server/sql/managed_row.h"
+#include "bc-server/sql/recordset.h"
+#include "bc-server/utils/tuples.h"
 
 
 
@@ -69,22 +70,32 @@ namespace USERS {
 
 		virtual ~user_i();
 	private:
-
-		void init_common();
-
+		// utility method to initialize state
+		inline void read_values();
+		// utility method to call whenever id is set
+		inline void set_id( int new_value );
 		int id_;
+	
+		// various database fields used
+		typedef UTILS::tuple<
+			SQL::TABLES::users::last_login<TYPES::date_obj_i>,
+			SQL::TABLES::users::created_on<TYPES::date_obj_i>,
+			SQL::TABLES::users::login<TYPES::string_obj_i>,
+			SQL::TABLES::users::disabled<TYPES::boolean_obj_i>,
+			SQL::TABLES::users::password<TYPES::string_obj_i>
+		> tuple_type;
 
-		SQL::managed_row mr;
+		SQL::recordset<tuple_type> rs;
+		SQL::row<tuple_type> *row;
 
-		SQL::TABLES::users::id<> where_;
-		SQL::TABLES::users::users_seq<> sequence_;
-		SQL::TABLES::users::last_login<TYPES::date_obj_i> last_login_;
-		SQL::TABLES::users::created_on<TYPES::date_obj_i> created_on_;
-		SQL::TABLES::users::login<TYPES::string_obj_i> login_;
-		SQL::TABLES::users::disabled<TYPES::boolean_obj_i> disabled_;
-		SQL::TABLES::users::password<TYPES::string_obj_i> password_;
+ 		SQL::TABLES::users::id<> where_;
+ 		SQL::TABLES::users::users_seq<> sequence_;
 
-
+ 		SQL::TABLES::users::last_login<TYPES::date_obj_i> 	*last_login_;
+ 		SQL::TABLES::users::created_on<TYPES::date_obj_i> 	*created_on_;
+ 		SQL::TABLES::users::login<TYPES::string_obj_i> 		*login_;
+ 		SQL::TABLES::users::disabled<TYPES::boolean_obj_i> 	*disabled_;
+ 		SQL::TABLES::users::password<TYPES::string_obj_i> 	*password_;
 	};
 }
 

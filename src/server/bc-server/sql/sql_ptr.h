@@ -18,12 +18,11 @@
  */
 
 
-#ifndef __SQL_PTR_H_FLAG__
-#define __SQL_PTR_H_FLAG__
+#ifndef _SQL_PTR_H_
+#define _SQL_PTR_H_
 
 #include "bc-server/sql/sql.h"
 #include <omnithread.h>
-
 
 
 namespace SQL {
@@ -57,4 +56,4 @@ namespace SQL {
 	};
 }
 
-#endif // __SQL_PTR_H_FLAG__
+#endif // _SQL_PTR_H_

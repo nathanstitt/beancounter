@@ -30,40 +30,48 @@
 using namespace USERS;
 
 group_i::group_i( int id ) :
-	id_(id),
-	mr( SQL::TABLES::groups() )
+	rs( SQL::TABLES::groups() )
 {
-	this->init_common();
-	where_.set_value( id_ );
-	mr.get_values(where_);
-	std::string label("Group ");
-	label += name_.string_get();
-	this->set_label( label );
-
+	this->set_id( id );
 }
-
 
 group_i::group_i() :
 	id_( 0 ),
-	mr( SQL::TABLES::groups() )
+	rs( SQL::TABLES::groups() )
 {
-	this->init_common();
-	mr.set_sequence(sequence_);
+	rs.add_row();
+	this->read_values();
+	row->set_sequence(sequence_);
+}
+
+void
+group_i::read_values(){
+	if ( ! rs.empty() ){
+		row = * ( rs.begin() );
+		name_ 	      = row->field<0>();
+		description_  = row->field<1>();
+	} else {
+		(*LOG(LOG_ERR,"users::group")) << "Failed to read values" << std::endl;
+	}
 }
 
 
 void
-group_i::init_common(){
-	mr.add_field( name_ );
-	mr.add_field( description_ );
+group_i::set_id(int value){
+	id_ = value;
+	where_.set( id_ );
+	rs.exec( &where_ );
+	this->read_values();
+	std::string label("Module ");
+	label += name_->string_get();
+	this->set_label( label );
 }
-
 
 
 TYPES::string_obj_ptr
 group_i::name(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
-	name_.set_notify( ret_val );
+	name_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );
 	}
@@ -73,7 +81,7 @@ group_i::name(){
 TYPES::string_obj_ptr 
 group_i::description(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
-	description_.set_notify( ret_val );
+	description_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );
 	}
@@ -129,7 +137,15 @@ group_i::del_user(USERS::user_ptr user) {
 
 CORBA::Boolean
 group_i::sync(){
-	return mr.write_values();
+	if ( id_ ) {
+		where_.set( id_ );
+		row->set_where( where_ );
+	}
+	bool ret_val =  row->write_values();
+	if ( ! id_ ){
+ 		id_ = sequence_.get();
+ 	}
+ 	return ret_val;
 };
 
 
@@ -140,9 +156,7 @@ group_i::curval(){
 
 int
 group_i::operator=( int id ){
-	id_ = id;
-	where_.set_value( id_ );
-	mr.get_values(where_);
+	this->set_id( id );
 	return id;
 }
 

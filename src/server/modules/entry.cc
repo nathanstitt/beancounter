@@ -20,40 +20,50 @@
 
 
 #include "bc-server/modules/entry.h"
+#include "bc-server/utils/log.h"
 
 using namespace MODULES;
 
 entry_i::entry_i( int id ) :
 	savable_i ( "" ),
-	id_(id),
-	mr( SQL::TABLES::modules() )
+	rs( SQL::TABLES::modules() )
 {
-
-	where_.set_value( id_ );
-
-	mr.add_field(code_);
-	mr.add_field(name_);
-	mr.add_field(description_);
-
-	mr.get_values(where_);
-
-	this->set_label( name_.string_get() );
+	this->set_id( id );
 }
 
 entry_i::entry_i() :
 	savable_i ( "New Module Entry" ),
 	id_( 0 ),
-	mr( SQL::TABLES::modules() )
+	rs( SQL::TABLES::modules() )
 {
+	rs.add_row();
+	this->read_values();
+	row->set_sequence(sequence_);
+}
 
-	mr.add_field(code_);
-	mr.add_field(name_);
-	mr.add_field(description_);
-
-	mr.set_sequence(sequence_);
+void
+entry_i::read_values(){
+	if ( ! rs.empty() ){
+		row = * ( rs.begin() );
+		code_ 	      = row->field<0>();
+		name_ 	      = row->field<1>();
+		description_  = row->field<2>();
+	} else {
+		(*LOG(LOG_ERR,"modules::entry")) << "Failed to read values" << std::endl;
+	}
 }
 
 
+void
+entry_i::set_id(int value){
+	id_ = value;
+	where_.set( id_ );
+	rs.exec( &where_ );
+	this->read_values();
+	std::string label("Module ");
+	label += name_->string_get();
+	this->set_label( label );
+}
 
 CORBA::Boolean
 entry_i::is_active(){
@@ -68,37 +78,41 @@ entry_i::set_active( bool value ){
 
 CORBA::Boolean 
 entry_i::sync(){
-	bool ret_val =  mr.write_values();
-	if ( ! id_ ){
-		id_ = sequence_.get();
+	if ( id_ ) {
+		where_.set( id_ );
+		row->set_where( where_ );
 	}
-	return ret_val;
+	bool ret_val =  row->write_values();
+	if ( ! id_ ){
+ 		id_ = sequence_.get();
+ 	}
+ 	return ret_val;
 }
 
 MODULES::mcode
 entry_i::code(){
-	return CORBA::string_dup( code_.string_get().c_str() );
+	return CORBA::string_dup( code_->string_get().c_str() );
 }
 
 TYPES::string_obj_ptr
 entry_i::name(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
-	name_.set_notify( ret_val );
+	name_->observe( ret_val );
 	return ret_val->_this();
 }
 
 TYPES::string_obj_ptr
 entry_i::description(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Description");
-	description_.set_notify( ret_val );
+	description_->observe( ret_val );
 	return ret_val->_this();
 }
 
 int
 entry_i::operator = (int id){
 	id_=id;
-	mr.get_values(where_);
-	this->set_label( name_.get() );
+	where_.set( id_ );
+	this->read_values();
 	return id;
 }
 

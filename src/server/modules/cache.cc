@@ -20,7 +20,7 @@
 
 
 #include "bc-server/modules/cache.h"
-#include "bc-server/sql/row_container.h"
+
 #include "bc-server/sql/tables/modules.h"
 #include "bc-server/sql/recordset.h"
 #include <omnithread.h>
@@ -58,21 +58,13 @@ cache::shutdown(){
 }
 
 cache::cache(){
-	SQL::row_container rc;
-	SQL::TABLES::modules::id<> id_field;
-	rc.add_field( id_field );
-	SQL::TABLES::modules module;
-
-	SQL::recordset rs( module , rc );
-
-
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-		SQL::TABLES::modules::id<> *id = (*it)->get_field<SQL::TABLES::modules::id<> >(0);
-		if ( id ) {
-			MODULES::entry_i *entry = new MODULES::entry_i( id->get() );
-			entry->_add_ref();
-			entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
-		}
+	SQL::TABLES::modules table;
+	SQL::recordset< UTILS::tuple< SQL::TABLES::modules::id<> > > rs( table );
+	rs.exec();
+	for ( SQL::recordset< UTILS::tuple< SQL::TABLES::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		MODULES::entry_i *entry = new MODULES::entry_i(  (*row)->field<0>()->get() );
+		entry->_add_ref();
+		entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
 	}
 }
 

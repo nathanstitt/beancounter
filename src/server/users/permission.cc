@@ -19,59 +19,80 @@
 
 #include "bc-server/users/permission.h"
 
-#include <vector>
-
 using namespace USERS;
 
 permission_i::permission_i( int  id ) :
-	mr( SQL::TABLES::permissions() ),
-	id_( id ),
+	rs( SQL::TABLES::permissions() ),
 	node_( 0 )
 {
-	this->init_common();
-	where_.set_value( id );
-	mr.get_values(where_);
-
-	std::string label("Permission ");
-	label += name_.string_get();
-	this->set_label( label );
-
+	this->set_id( id );
 }
 
 
 permission_i::permission_i() :
 	id_ ( 0 ),
 	savable_i("New User"),
-	mr( SQL::TABLES::permissions() )
+	rs( SQL::TABLES::permissions() ),
+	node_( 0 )
 {
+	rs.add_row();
+	this->read_values();
+	row->set_sequence(sequence_);
+}
 
-	this->init_common();
-	mr.set_sequence( sequence_ );
+
+void
+permission_i::set_id(int value){
+	id_ = value;
+	where_.set( id_ );
+	rs.exec( &where_ );
+	this->read_values();
+	std::string label("Permission ");
+	label += name_->string_get();
+	this->set_label( label );
 }
 
 void
-permission_i::init_common(){
-	mr.add_field( code_ );
-	mr.add_field( name_ );
-	mr.add_field( description_ );
+permission_i::read_values(){
+	if ( ! rs.empty() ){
+		row = * ( rs.begin() );
+		code_ 	      = row->field<0>();
+		name_ 	      = row->field<1>();
+		description_  = row->field<2>();
+	} else {
+		(*LOG(LOG_ERR,"users::permission_i")) << "Failed to read values" << std::endl;
+	}
+
 }
 
+
+
+CORBA::Boolean
+permission_i::sync(){
+	if ( id_ ) {
+		where_.set( id_ );
+		row->set_where( where_ );
+	}
+	bool ret_val =  row->write_values();
+	if ( ! id_ ){
+ 		id_ = sequence_.get();
+ 	}
+ 	return ret_val;
+}
 
 TYPES::string_obj_ptr
 permission_i::name(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i;
-	name_.set_notify( ret_val );
+	name_->observe( ret_val );
 	return ret_val->_this();
 }
 
 TYPES::string_obj_ptr
 permission_i::description(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i;
-	description_.set_notify( ret_val );
+	description_->observe( ret_val );
 	return ret_val->_this();
 }
-
-
 
 MODULES::entry_ptr
 permission_i::module_defining(){
@@ -81,7 +102,7 @@ permission_i::module_defining(){
 
 PERMS::perm_code
 permission_i::perm_code(){
-	return  code_.get();
+	return  code_->get();
 }
 
 
@@ -223,9 +244,8 @@ permission_i::curval(){
 
 int
 permission_i::operator=( int value ){
-	id_ = value;
-	where_.set_value( id_ );
-	mr.get_values(where_);
+
+	this->set_id( value );
 	return value;
 }
 
@@ -267,8 +287,3 @@ permission_i::reparent( permission_ptr parent ){
 }
 
 
-
-CORBA::Boolean
-permission_i::sync(){
-	return mr.write_values();
-}

@@ -44,7 +44,7 @@ main (int argc, char **argv)
 
 		USERS::user_ptr user = login->attempt( "nas","test" );
 		if ( ! CORBA::is_nil( user ) ){
-			std::cout << "check perm: " << user->has_perm( PERMS::CORE::CODE,PERMS::CORE::PERMS::ID ) << std::endl;
+			std::cout << "check perm: " << user->has_perm( PERMS::CORE::CODE,PERMS::CORE::USERS::ADD::ID ) << std::endl;
 
 		}
 

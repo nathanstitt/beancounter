@@ -24,7 +24,7 @@
 #include "bc-server/types/savable.h"
 #include "bc-server/modules/entry.h"
 #include "bc-corba/beancounter.h"
-#include "bc-server/sql/managed_row.h"
+#include "bc-server/sql/recordset.h"
 #include "bc-server/sql/tables/permissions.h"
 #include "bc-server/utils/tree.h"
 #include <string>
@@ -79,15 +79,26 @@ namespace USERS {
 		// remove group from all children
 		void remove_group_from_children( permission_i *perm,const USERS::group_ptr& group );
 		// utility method to initialize state
-		void init_common();
-		// our managed row
-		SQL::managed_row mr;
+		inline void read_values();
+		// utility method to call whenever id is set
+		inline void set_id( int new_value );
+		
 		// various database fields used
+		typedef UTILS::tuple<
+			SQL::TABLES::permissions::code<>,
+			SQL::TABLES::permissions::name<TYPES::string_obj_i>,
+			SQL::TABLES::permissions::description<TYPES::string_obj_i> 
+		> tuple_type;
+
+		SQL::recordset<tuple_type> rs;
+		SQL::row<tuple_type> *row;
+
+		SQL::TABLES::permissions::code<> *code_;
+		SQL::TABLES::permissions::name<TYPES::string_obj_i> *name_;
+		SQL::TABLES::permissions::description<TYPES::string_obj_i> *description_;
+
 		SQL::TABLES::permissions::id<> where_;
 		SQL::TABLES::permissions::permissions_seq<> sequence_;
-		SQL::TABLES::permissions::code<> code_;
-		SQL::TABLES::permissions::name<TYPES::string_obj_i> name_;
-		SQL::TABLES::permissions::description<TYPES::string_obj_i> description_;
 		
 		int id_;
 

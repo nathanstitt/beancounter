@@ -19,39 +19,45 @@
  */
 
 #include <iostream>
-#include <sstream>
-#include <iomanip>
-#include <fstream>
 #include <fstream>
 
 #include "config.h"
 #include "bc-corba/beancounter.h"
 
-#include "bc-server/types/string_obj.h"
+#include "bc-server/modules/entries.h"
+#include "bc-server/utils/log.h"
+#include "bc-server/users/login.h"
+#include "bc-server/utils/user_cookie.h"
 
+#include <dlfcn.h>
 #include <omnithread.h>
-
 #include <pthread.h>
 #include <semaphore.h>
 #include <signal.h>
 
-#include <dlfcn.h>
-#include "bc-server/sql/field.h"
-#include "bc-server/modules/entry.h"
-#include "bc-server/modules/entries.h"
-#include "bc-server/modules/cache.h"
-#include "bc-server/utils/log.h"
-#include "bc-server/users/current_user.h"
-#include "bc-server/users/permissions_cache.h"
-#include "bc-server/users/login.h"
+
+bool init_logging();
+bool init_shutdown_thread();
+bool init_corba(int argc, char **argv);
 
 
 
-// Thread specific data
-#include <omnithread.h>
+int main(int argc, char **argv)
+{
+	bool status = true;
+	if ( init_logging() &&  init_shutdown_thread() ) {
+
+		(*LOG(LOG_NOTICE,"server")) << "begining operation - starting corba" << std::endl;
+		init_corba( argc,argv );
+	} else {
+		(*LOG(LOG_NOTICE,"server")) << "failed to start server" << std::endl;
+	}
 
 
-#include "bc-server/utils/user_cookie.h"
+	return ! status;
+
+	
+}
 
 std::string mem_use ();
 
@@ -63,9 +69,6 @@ static CosNaming::NamingContext_ptr get_context(CORBA::ORB_var orb);
 
 CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_ptr objref, CosNaming::Name& objectName );
 
-bool init_logging();
-bool init_shutdown_thread();
-bool init_corba(int argc, char **argv);
 
 static CORBA::ORB_var orb;
 PortableServer::POA_var poa;
@@ -87,36 +90,6 @@ typedef void
 ( *dynamic_module_func_type )
 	( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
 
-
-int main(int argc, char **argv)
-{
-
-	bool status = true;
-	if ( status ) {
-		status = init_logging();
-	}
-
-	if ( status ) {
-		status = init_shutdown_thread();
-	}
-
-
-	// 	MODULES::entries_i *en = new MODULES::entries_i;
-
-	// 	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
-//MODULES::entry_i *entry = new MODULES::entry_i(1);
-
-//	MODULES::cache *cache = MODULES::cache::instance();
-
-	if ( status ) {
-		status = init_corba( argc,argv );
-	}
-
-
-	return ! status;
-
-	
-}
 
 
 bool
@@ -145,10 +118,8 @@ init_shutdown_thread(){
 
 bool
 init_logging(){
-
 	//	std::ofstream out("log.of"); // Write
 	UTILS::initialize_logging( std::cout, LOG_DEBUG );
-
 
 	return true;
 }
@@ -173,20 +144,11 @@ bool init_corba(int argc, char **argv){
 			return 1;
 		}
 
-		// here we have to do something with our cache in order for the code for it to be compiled in
-		// that way it can be used by our modules later when they are loaded.
-		//		MODULES::cache* mcache =  MODULES::cache::instance();
-
-
-
-		//		USERS::login_i *login = new USERS::login_i();
-		//		TYPES::string_obj_i *login = new TYPES::string_obj_i();
-		USERS::login_i *login = new USERS::login_i;
-		login->_add_ref();
-
 		cookie_key = omni_thread::allocate_key();
 		omniORB::getInterceptors()->serverReceiveRequest.add(&cookie_interceptor);
 
+		USERS::login_i *login = new USERS::login_i;
+		login->_add_ref();
 		PortableServer::ObjectId_var login_id = poa->activate_object( login );
 		obj = login->_this();
 
@@ -200,9 +162,24 @@ bool init_corba(int argc, char **argv){
 			return 1;
 		}
 
-		CORBA::String_var sior(orb->object_to_string(obj));
+		MODULES::entries_i *entries = new MODULES::entries_i;
+		entries->_add_ref();
+		PortableServer::ObjectId_var entries_id = poa->activate_object( entries );
+		obj = entries->_this();
 
-		std::cerr << "'" << (char*)sior << "'" << std::endl;
+		obj_name[0].id   = (const char*) "ModuleEntries";       // string copied
+		obj_name[0].kind = (const char*) "bc-obj";              // string copied
+
+		if (! bind_object( our_context,obj,obj_name) ) {
+			std::cerr << "Unable to bind module entries object\n";
+			return 1;
+		}
+		
+
+
+		//		CORBA::String_var sior(orb->object_to_string(obj));
+
+		//		std::cerr << "'" << (char*)sior << "'" << std::endl;
 
 
 // 		dynamic_module_func_type dnamic_module_func = 0;
@@ -225,11 +202,7 @@ bool init_corba(int argc, char **argv){
 		// now that modules have all registered themselves, read perms into cache
 
 
-// 		PERMISSIONS::cache *perms = PERMISSIONS::cache::instance();
-// 		perms->read_perms();
-// 		std::string temp = PERMS::CORE::CODE;
-// 		temp.empty();
-
+		
 		//	login->_remove_ref();
 
 
@@ -260,7 +233,7 @@ bool init_corba(int argc, char **argv){
 	}
 
 	orb->destroy();
-	return 0;
+ 	return 0;
 }
 
 //////////////////////////////////////////////////////////////////////

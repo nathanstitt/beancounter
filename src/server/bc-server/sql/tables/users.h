@@ -31,7 +31,7 @@ namespace SQL {
 		    users() : table("users") { }
 
                         //! field id
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct id : public field<UTILS::int_t,T> {
                                 //! ctor
                                 id() : field<UTILS::int_t, T >( "id","users" ) {
@@ -47,7 +47,7 @@ namespace SQL {
 
 
                         //! field users_seq
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct users_seq : public field<UTILS::int_t,T> {
                                 //! ctor
                                 users_seq() : field<UTILS::int_t, T >( "users_seq","users" ) {
@@ -63,7 +63,7 @@ namespace SQL {
 
 
                         //! field login
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct login : public field<UTILS::str_t,T> {
                                 //! ctor
                                 login() : field<UTILS::str_t, T >( "login","users" ) {
@@ -79,7 +79,7 @@ namespace SQL {
 
 
                         //! field password
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct password : public field<UTILS::str_t,T> {
                                 //! ctor
                                 password() : field<UTILS::str_t, T >( "password","users" ) {
@@ -95,7 +95,7 @@ namespace SQL {
 
 
                         //! field last_login
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct last_login : public field<UTILS::int_t,T> {
                                 //! ctor
                                 last_login() : field<UTILS::int_t, T >( "last_login","users" ) {
@@ -112,7 +112,7 @@ namespace SQL {
 
 
                         //! field created_on
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct created_on : public field<UTILS::int_t,T> {
                                 //! ctor
                                 created_on() : field<UTILS::int_t, T >( "created_on","users" ) {
@@ -129,7 +129,7 @@ namespace SQL {
 
 
                         //! field disabled
-                        template< typename T = null_notify<UTILS::bool_t> >
+                        template< typename T = null_observer<UTILS::bool_t> >
                         struct disabled : public field<UTILS::bool_t,T> {
                                 //! ctor
                                 disabled() : field<UTILS::bool_t, T >( "disabled","users" ) {

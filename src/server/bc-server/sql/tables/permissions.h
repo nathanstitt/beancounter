@@ -31,7 +31,7 @@ namespace SQL {
 		    permissions() : table("permissions") { }
 
                         //! field id
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct id : public field<UTILS::int_t,T> {
                                 //! ctor
                                 id() : field<UTILS::int_t, T >( "id","permissions" ) {
@@ -47,7 +47,7 @@ namespace SQL {
 
 
                         //! field permissions_seq
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct permissions_seq : public field<UTILS::int_t,T> {
                                 //! ctor
                                 permissions_seq() : field<UTILS::int_t, T >( "permissions_seq","permissions" ) {
@@ -63,7 +63,7 @@ namespace SQL {
 
 
                         //! field parent
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct parent : public field<UTILS::int_t,T> {
                                 //! ctor
                                 parent() : field<UTILS::int_t, T >( "parent","permissions" ) {
@@ -79,7 +79,7 @@ namespace SQL {
 
 
                         //! field code
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct code : public field<UTILS::int_t,T> {
                                 //! ctor
                                 code() : field<UTILS::int_t, T >( "code","permissions" ) {
@@ -95,7 +95,7 @@ namespace SQL {
 
 
                         //! field module
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct module : public field<UTILS::int_t,T> {
                                 //! ctor
                                 module() : field<UTILS::int_t, T >( "module","permissions" ) {
@@ -111,7 +111,7 @@ namespace SQL {
 
 
                         //! field name
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct name : public field<UTILS::str_t,T> {
                                 //! ctor
                                 name() : field<UTILS::str_t, T >( "name","permissions" ) {
@@ -127,7 +127,7 @@ namespace SQL {
 
 
                         //! field description
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct description : public field<UTILS::str_t,T> {
                                 //! ctor
                                 description() : field<UTILS::str_t, T >( "description","permissions" ) {

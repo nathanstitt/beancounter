@@ -118,6 +118,6 @@ base_i::unset_field(){
 
 base_i::~base_i(){
 	if ( field_ ){
-		field_->unset_notify();
+		field_->unset_observe();
 	}
 }

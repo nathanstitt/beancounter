@@ -163,6 +163,18 @@ sql::single_value () {
 	return ret_val;
 }
 
+std::string
+sql::insert( const std::string& sequence ){
+	std::string ret_val;
+	if ( this->exec() && ( ! sequence.empty() ) ) {
+		(*this) << "select currval(" << this->quote( sequence ) << ")";
+		ret_val = this->single_value();
+	}
+	return ret_val;
+}
+
+
+
 sql::~sql() {
 	PQfinish(conn);
 }

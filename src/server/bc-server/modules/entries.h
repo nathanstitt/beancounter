@@ -25,7 +25,6 @@
 #include "bc-server/types/string_obj.h"
 #include "bc-server/sql/tables/modules.h"
 #include "bc-server/sql/table.h"
-#include "bc-server/sql/managed_row.h"
 #include <vector>
 
 namespace MODULES {

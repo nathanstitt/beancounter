@@ -21,7 +21,7 @@
 #include "bc-server/users/group_cache.h"
 #include "bc-server/users/current_user.h"
 #include "bc-server/sql/sql.h"
-#include "bc-server/sql/row_container.h"
+#include "bc-server/sql/recordset.h"
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/sql/tables/user_groups.h"
 #include "bc-server/sql/recordset.h"
@@ -42,6 +42,12 @@ group_cache::instance(){
 	return pinstance;
 }
 
+
+group_cache::group_cache(){
+	this->load_groups();
+	this->load_user_group_mappings();
+}
+
 group_i*
 group_cache::get_group( const int id ){
 	group_i *ret_val = 0;
@@ -56,55 +62,40 @@ void
 group_cache::load_groups(){
 	group_hash_.clear();
 
-	SQL::row_container rc;
-	SQL::TABLES::groups::id<> id_field;
-	rc.add_field( id_field );
-	SQL::TABLES::groups groups;
-
-	SQL::recordset rs( groups , rc );
-
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-		SQL::TABLES::groups::id<> *id = (*it)->get_field<SQL::TABLES::groups::id<> >(0);
-		
-		assert( id );
-		assert( ! group_hash_.count( id->get() ) );
-
-		USERS::group_i *entry = new USERS::group_i( id->get() );
+	SQL::TABLES::groups table;
+	SQL::recordset< UTILS::tuple< SQL::TABLES::groups::id<> > > rs( table );
+	rs.exec();
+	for ( SQL::recordset< UTILS::tuple< SQL::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		USERS::group_i *entry = new USERS::group_i( (*row)->field<0>()->get() );
 		entry->_add_ref();
-		group_hash_.insert( std::pair<int,group_i*>( id->get() , entry ) );
+		group_hash_.insert( std::pair<int,group_i*>( entry->curval() , entry ) );
 	}
 }
 
 void
 group_cache::load_user_group_mappings(){
-	SQL::row_container rc;
-	SQL::TABLES::user_groups::usr<> user_field;
-	SQL::TABLES::user_groups::grp<> group_field;
-	rc.add_field( user_field );
-	rc.add_field( group_field );
-	SQL::TABLES::user_groups user_groups;
 
-	SQL::recordset rs( user_groups , rc );
+	typedef UTILS::tuple<
+		SQL::TABLES::user_groups::grp<>,
+		SQL::TABLES::user_groups::usr<>	> tuple_type;
 
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
-		SQL::TABLES::user_groups::usr<> *user = (*it)->get_field<SQL::TABLES::user_groups::usr<> >(0);
-		SQL::TABLES::user_groups::grp<> *group = (*it)->get_field<SQL::TABLES::user_groups::grp<> >(1);
+	SQL::TABLES::user_groups table;
+	SQL::recordset< tuple_type > rs( table );
 
-		assert( user );
-		assert( group );
+	rs.exec();
+	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 
-		group_i *group_obj = this->get_group( group->get() );
+		group_i *group_obj = this->get_group( (*row)->field<0>()->get() );
 		assert( group_obj );
 
-		this->add_group_to_user( user->get(), group_obj );
+		this->add_group_to_user( (*row)->field<1>()->get(), group_obj );
+
+
 
 	}
+
 }
 
-group_cache::group_cache(){
-	this->load_groups();
-	this->load_user_group_mappings();
-}
 
 bool
 group_cache::add_group_to_user( int user,group_i* group ){

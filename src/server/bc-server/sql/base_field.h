@@ -28,9 +28,9 @@ namespace SQL {
 	class base_field {
 	public:
 		//! return copy of ourselves
-		virtual base_field* clone() const = 0;
+		virtual base_field* clone() const;
 		//! return new version of ourselves
-		virtual base_field* create() const = 0;
+		virtual base_field* create() const;
 		//! lock value, do not allow modification,
 		//! eliminates race conditions between calling is_modified() and final()
 		void lock();
@@ -58,25 +58,26 @@ namespace SQL {
 		std::string select_as();
 		//! set what should be used for select
 		bool set_select_as( const std::string& value );
-		//! unset the field to notify, typicaly becouse it has been destroyed.
+		//! unset the field to observe, typicaly becouse it has been destroyed.
 		//! well behaved objects will call this before shuffling off this mortal coil
-		void unset_notify();
+		void unset_observe();
 
 		virtual ~base_field();
-	protected:
 		base_field( const char* name,
 			    const char* table );
 		base_field();
 		base_field( const base_field &ptr );
+		const base_field & operator=(const base_field& ptr);
+	protected:
 		void set_is_set( bool val );
 	private:
-		base_field & operator=(const base_field& ptr);
+
 		const char* name_;
 		const char* table_name_;
 		std::string select_as_;
-		virtual void unset_notifying_field()=0;
-		virtual void set_string_value( const std::string& value ) = 0;
-		virtual std::string string_curval() const = 0;
+		virtual void unset_observeing_field();
+		virtual void set_string_value( const std::string& value );
+		virtual std::string string_curval() const;
 
 		std::string orig_value_;
 		bool is_set_;

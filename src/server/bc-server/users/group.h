@@ -22,7 +22,7 @@
 #define _USERS_GROUP_H_
 
 #include "bc-corba/beancounter.h"
-#include "bc-server/sql/managed_row.h"
+#include "bc-server/sql/recordset.h"
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/types/string_obj.h"
 #include "bc-server/types/savable.h"
@@ -63,14 +63,26 @@ namespace USERS {
 		virtual ~group_i();
 	private:
 		// utility method to initialize state
-		void init_common();
+		inline void read_values();
+		// utility method to call whenever id is set
+		inline void set_id( int new_value );
+
 		int id_;
-		// sql database stuff
-		SQL::managed_row mr;
+	
+		// various database fields used
+		typedef UTILS::tuple<
+			SQL::TABLES::groups::name<TYPES::string_obj_i>,
+			SQL::TABLES::groups::description<TYPES::string_obj_i> 
+		> tuple_type;
+
+		SQL::recordset<tuple_type> rs;
+		SQL::row<tuple_type> *row;
+
 		SQL::TABLES::groups::groups_seq<> sequence_;
 		SQL::TABLES::groups::id<> where_;
-		SQL::TABLES::groups::name<TYPES::string_obj_i> name_;
-		SQL::TABLES::groups::description<TYPES::string_obj_i> description_;
+
+		SQL::TABLES::groups::name<TYPES::string_obj_i> *name_;
+		SQL::TABLES::groups::description<TYPES::string_obj_i> *description_;
 	};
 
 

@@ -20,12 +20,12 @@
 
 #ifndef _MODULES_ENTRY_H_
 #define _MODULES_ENTRY_H_
-
+#include "bc-server/utils/tuples.h"
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
 #include "bc-server/sql/tables/modules.h"
 #include "bc-server/sql/table.h"
-#include "bc-server/sql/managed_row.h"
+#include "bc-server/sql/recordset.h"
 #include <vector>
 
 namespace MODULES {
@@ -60,15 +60,29 @@ namespace MODULES {
 		//! dtor
 		virtual ~entry_i();
         private:
+		typedef UTILS::tuple<
+			SQL::TABLES::modules::code<>,
+			SQL::TABLES::modules::name<TYPES::string_obj_i>,
+			SQL::TABLES::modules::description<TYPES::string_obj_i> 
+		> tuple_type;
+
+		SQL::recordset<tuple_type> rs;
+		SQL::row<tuple_type> *row;
+
                 int id_;
 		bool is_active_;
-		SQL::managed_row mr;
-	
+
+		// utility method to initialize state
+		inline void read_values();
+		// utility method to call whenever id is set
+		inline void set_id( int new_value );
+
 		SQL::TABLES::modules::id<> where_;
 		SQL::TABLES::modules::modules_seq<> sequence_;
-		SQL::TABLES::modules::code<> code_;
-		SQL::TABLES::modules::name<TYPES::string_obj_i> name_;
-		SQL::TABLES::modules::description<TYPES::string_obj_i> description_;
+
+		SQL::TABLES::modules::code<> *code_;
+		SQL::TABLES::modules::name<TYPES::string_obj_i> *name_;
+		SQL::TABLES::modules::description<TYPES::string_obj_i> *description_;
 	};
 }
 

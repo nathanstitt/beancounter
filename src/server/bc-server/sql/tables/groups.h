@@ -31,7 +31,7 @@ namespace SQL {
 		    groups() : table("groups") { }
 
                         //! field id
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct id : public field<UTILS::int_t,T> {
                                 //! ctor
                                 id() : field<UTILS::int_t, T >( "id","groups" ) {
@@ -47,7 +47,7 @@ namespace SQL {
 
 
                         //! field groups_seq
-                        template< typename T = null_notify<UTILS::int_t> >
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct groups_seq : public field<UTILS::int_t,T> {
                                 //! ctor
                                 groups_seq() : field<UTILS::int_t, T >( "groups_seq","groups" ) {
@@ -63,7 +63,7 @@ namespace SQL {
 
 
                         //! field name
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct name : public field<UTILS::str_t,T> {
                                 //! ctor
                                 name() : field<UTILS::str_t, T >( "name","groups" ) {
@@ -79,7 +79,7 @@ namespace SQL {
 
 
                         //! field description
-                        template< typename T = null_notify<UTILS::str_t> >
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct description : public field<UTILS::str_t,T> {
                                 //! ctor
                                 description() : field<UTILS::str_t, T >( "description","groups" ) {

@@ -16,69 +16,95 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_TABLES_H_
-#define _SQL_TABLES_H_
+#ifndef _SQL_TABLES_MODULES_H_
+#define _SQL_TABLES_MODULES_H_
 
-#include "bc-server/sql/table.h"
+#include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
 
 namespace SQL {
         namespace TABLES {
+                //! table modules
                 struct modules : public table {
 		    modules() : table("modules") { }
 
-                        // id
-                        template< typename T = null_notify<UTILS::int_t> >
+                        //! field id
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct id : public field<UTILS::int_t,T> {
-                                id() : field<UTILS::int_t, T >( "id","modules" ) { }
+                                //! ctor
+                                id() : field<UTILS::int_t, T >( "id","modules" ) {
+                                }
+                                //! copy ctor
                                 id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                //! clone field instance
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
+                                //! create new instance
                                 virtual id<T>* create() const { return new id<T>(); }
 
                         };
 
 
-                        // modules_seq
-                        template< typename T = null_notify<UTILS::int_t> >
+                        //! field modules_seq
+                        template< typename T = null_observer<UTILS::int_t> >
                         struct modules_seq : public field<UTILS::int_t,T> {
-                                modules_seq() : field<UTILS::int_t, T >( "modules_seq","modules" ) { }
+                                //! ctor
+                                modules_seq() : field<UTILS::int_t, T >( "modules_seq","modules" ) {
+                                }
+                                //! copy ctor
                                 modules_seq( const modules_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                //! clone field instance
                                 virtual modules_seq<T>* clone() const { return new modules_seq<T>( *this );  }
+                                //! create new instance
                                 virtual modules_seq<T>* create() const { return new modules_seq<T>(); }
 
                         };
 
 
-                        // code
-                        template< typename T = null_notify<UTILS::str_t> >
+                        //! field code
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct code : public field<UTILS::str_t,T> {
-                                code() : field<UTILS::str_t, T >( "code","modules" ) { }
+                                //! ctor
+                                code() : field<UTILS::str_t, T >( "code","modules" ) {
+                                }
+                                //! copy ctor
                                 code( const code& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                //! clone field instance
                                 virtual code<T>* clone() const { return new code<T>( *this );  }
+                                //! create new instance
                                 virtual code<T>* create() const { return new code<T>(); }
 
                         };
 
 
-                        // name
-                        template< typename T = null_notify<UTILS::str_t> >
+                        //! field name
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct name : public field<UTILS::str_t,T> {
-                                name() : field<UTILS::str_t, T >( "name","modules" ) { }
+                                //! ctor
+                                name() : field<UTILS::str_t, T >( "name","modules" ) {
+                                }
+                                //! copy ctor
                                 name( const name& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                //! clone field instance
                                 virtual name<T>* clone() const { return new name<T>( *this );  }
+                                //! create new instance
                                 virtual name<T>* create() const { return new name<T>(); }
 
                         };
 
 
-                        // description
-                        template< typename T = null_notify<UTILS::str_t> >
+                        //! field description
+                        template< typename T = null_observer<UTILS::str_t> >
                         struct description : public field<UTILS::str_t,T> {
-                                description() : field<UTILS::str_t, T >( "description","modules" ) { }
+                                //! ctor
+                                description() : field<UTILS::str_t, T >( "description","modules" ) {
+                                }
+                                //! copy ctor
                                 description( const description& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                //! clone field instance
                                 virtual description<T>* clone() const { return new description<T>( *this );  }
+                                //! create new instance
                                 virtual description<T>* create() const { return new description<T>(); }
 
                         };
@@ -89,4 +115,4 @@ namespace SQL {
 
 } // namespace SQL 
 
-#endif // _SQL_TABLES_H_
+#endif //  _SQL_TABLES_MODULES_H_
