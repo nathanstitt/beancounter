@@ -24,7 +24,6 @@
 #ifndef _UTILS_CRYPT_PASS_H_
 #define _UTILS_CRYPT_PASS_H_
 
-#include <vector>
 #include <string>
 
 namespace utils {

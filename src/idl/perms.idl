@@ -2,8 +2,8 @@
 
 #pragma prefix "omniturtle.com"
 
-#ifndef _perms_IDL_
-#define _perms_IDL_
+#ifndef _PERMS_IDL_
+#define _PERMS_IDL_
 
 #include "beancounter.idl"
 
@@ -11,31 +11,31 @@
 module perms { // The root of the Permission Tree
 
 
-	const perm_code ID = 1;
+	const perm_code id = 1;
 	
-	module CORE {
-		const modules::mcode CODE="CORE"; // Core Module : Holds core functionality for the application
+	module core {
+		const modules::mcode code="CORE"; // Core Module : Holds core functionality for the application
 
-		const perm_code ID = 5; // Core Module Master : Core Module Master
+		const perm_code id = 5; // Core Module Master : Core Module Master
 
 		module perms {
-			const perm_code ID = 8; // May Modify Permissions Tree : User Modify Permissions Tree
+			const perm_code id = 8; // May Modify Permissions Tree : User Modify Permissions Tree
 		};
 
-		module LOGIN {
-			const perm_code ID = 10;	 // May Login : User may login
+		module login {
+			const perm_code id = 10;	 // May Login : User may login
 		};
 
 
 		module users {
-			const perm_code ID = 15;	 // User Accounts Master : Perform anything related to user accounts
+			const perm_code id = 15;	 // User Accounts Master : Perform anything related to user accounts
 
-			module MODIFY {
-				const perm_code ID = 20; // Modify : Modify User Accounts
+			module modify {
+				const perm_code id = 20; // Modify : Modify User Accounts
 			};
 
-			module ADD {
-				const perm_code ID = 25; // Add: Add User Accounts
+			module add {
+				const perm_code id = 25; // Add: Add User Accounts
 			};
 		};
 
@@ -47,4 +47,4 @@ module perms { // The root of the Permission Tree
 };
 
 
-#endif // _perms_IDL_
+#endif // _PERMS_IDL_

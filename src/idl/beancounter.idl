@@ -244,6 +244,11 @@ module users {
 		permissions_seq child_permissions();
 	};
 
+	// stupid omg, reserving the word factory :)
+	interface manufacture {
+		user create_user();
+	};
+
 };
 
 
