@@ -30,7 +30,7 @@
 
 namespace MODULES {
 
-        class entry_i : 
+        class entry_i :
                 public virtual POA_MODULES::entry,
                 public TYPES::savable_i
         {
