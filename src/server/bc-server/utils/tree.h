@@ -32,10 +32,10 @@ namespace utils {
 	// in a tree.  It performs no balanceing or sorting.
 	template<class T>
 	class tree {
-		/* tree's iterator class to interator of it's children */
-		typedef typename std::list<tree*>::iterator child_iterator;
 	public:
-
+		/* tree's iterator class to interator of it's children */
+		typedef typename std::list<tree*>::iterator iterator;
+		typedef typename std::list<tree*>::iterator const_iterator;
 		//! ctor
 		tree(T value) : value_(value) {
 			parent_ = 0;
@@ -77,18 +77,27 @@ namespace utils {
 			
 		}
 		//! iterator to first child node
-		child_iterator begin(){
+		iterator begin(){
 			return children_.begin();
 		};
 		//! iterator to last child node (end)
-		child_iterator end(){
+		iterator end(){
+			return children_.end();
+		};
+
+		//! iterator to first child node
+		const_iterator begin() const {
+			return children_.begin();
+		};
+		//! iterator to last child node (end)
+		const_iterator end() const{
 			return children_.end();
 		};
 
 		//! are we a child of node?
 		bool is_child ( tree* node ){
 			bool ret_val = false;
-			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
+			for ( iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
 					if ( (*cur_child) == node || ( (*cur_child)->is_child( node ) )) {
 						ret_val = true;
 						break;
@@ -118,7 +127,7 @@ namespace utils {
 
 		//! dtor
 		~tree(){
-			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
+			for ( iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
 				delete (*cur_child);
 			}
 		}
@@ -140,7 +149,7 @@ namespace utils {
 		}
 		std::list<tree*> children_;
 		tree *parent_;
-		child_iterator iterator_;
+		iterator iterator_;
 		
 		tree( tree *parent,T value ) :
 			parent_(parent), value_(value) {

@@ -32,7 +32,6 @@
 #include "bc-server/users/permissions_cache.h"
 
 namespace users {
-	class cache;
 	class permission_i : public virtual POA_users::permission,
 			     public types::savable_i
 	{
@@ -42,6 +41,8 @@ namespace users {
  		permission_i( int id );
 		//! create blank record
 		permission_i();
+		//! unique id number
+		CORBA::Long id();
 		//! return module that holds this permission
 		modules::entry_ptr module_defining();
 		//! the permissions code
@@ -77,7 +78,7 @@ namespace users {
 		bool set_node( utils::tree<permission_i*> *node );
 	private:
 		// remove group from all children
-		void remove_group_from_children( permission_i *perm,const users::group_ptr& group );
+		bool remove_group_from_children( permission_i *perm,const users::group_ptr& group );
 		// utility method to initialize state
 		inline void read_values();
 		// utility method to call whenever id is set

@@ -43,25 +43,25 @@ namespace sql {
 		typedef typename Tuple::head_type head_type;
 		typedef typename Tuple::tail_type tail_type;
 
+		row( table table ):
+			where_ ( 0 ),
+			sequence_( 0 ),
+			table_( table )
+		{ }
+
 		row( Tuple tuple,table table ):
 			tuple_ (tuple),
 			where_ ( 0 ),
 			sequence_( 0 ),
 			table_( table )
-		{
-
-
-
-		}
+		{ }
 
 		row ( const row<Tuple>& ptr ) :
 			tuple_( ptr.tuple_ ),
 			where_( ptr.where_ ),
                         sequence_( ptr.sequence_ ),
                         table_( ptr.table_ )
-		{
-
-		}
+		{ }
 
 		bool set_where( const base_field &where ){
 			where_ = where.clone();
@@ -85,7 +85,22 @@ namespace sql {
 			return ret_val;
 		}
 
+
+		bool remove( const base_field &where ){
+			sql_ptr sql;
+			(*sql) << "delete from " << table_ << " where " << where.name() << " = " << sql->quote( where.string_get() );
+			return  sql->exec();
+		}
 		
+		bool remove () {
+			sql_ptr sql;
+			(*sql) << "delete from " << table_;
+			if ( where_ ) {
+				(*sql) << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
+			}
+			return  sql->exec();
+		}
+
 		template<int Index>
 		typename utils::tuples::element<Index,Tuple>::type*
 		field(){

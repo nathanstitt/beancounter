@@ -43,6 +43,7 @@ namespace users {
 		bool has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission );
 		utils::tree<permission_i*>* root_perm();
 
+		utils::tree<permission_i*>* get_perm( int perm_id );
 		utils::tree<permission_i*>* get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code );
 		bool remove_perm( const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code);
 		bool remove_perm( const int group_id, utils::tree<permission_i*>* perm );

@@ -252,16 +252,9 @@ permissions_cache::map_groups(){
 }
 
 utils::tree<permission_i*>*
-permissions_cache::find_perm( int perm ){
-	utils::tree<permission_i*> *ret_val = 0;
-
-	perms_hash_type::const_iterator it = perms_hash_.find( perm );
-	if ( it != perms_hash_.end() ){
-		ret_val = (*it).second;
-	}
-	return ret_val;
+permissions_cache::get_perm( int perm_id ) {
+	return this->find_perm( perm_id );
 }
-
 
 
 utils::tree<permission_i*>*
@@ -274,18 +267,6 @@ permissions_cache::get_perm( const modules::mcode& module_code, const perms::per
 	return ret_val;
 }
 
-utils::tree<permission_i*>*
-permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_code perm_code ){
-	utils::tree<permission_i*>* ret_val = 0;
-	if (module_hash){
-		perms_module_hash_type::const_iterator it = module_hash->find( perm_code );
-		
-		if ( it != module_hash->end() ){
-			ret_val = (*it).second;
-		}
-	}
-	return ret_val;
-}
 
 // find all perms hash map that is associated with the given module
 permissions_cache::perms_module_hash_type*
@@ -369,7 +350,6 @@ permissions_cache::groups_perms( const int group_id ){
 	return ret_val;
 }
 
-
 utils::tree<permission_i*>*
 permissions_cache::find_perm( const std::string& module,const perms::perm_code& permission ){
 	utils::tree<permission_i*>* ret_val = 0;
@@ -385,6 +365,31 @@ permissions_cache::find_perm( const std::string& module,const perms::perm_code& 
 	}
 	return ret_val;
 }
+
+utils::tree<permission_i*>*
+permissions_cache::find_perm(perms_module_hash_type* module_hash,perms::perm_code perm_code ){
+	utils::tree<permission_i*>* ret_val = 0;
+	if (module_hash){
+		perms_module_hash_type::const_iterator it = module_hash->find( perm_code );
+		
+		if ( it != module_hash->end() ){
+			ret_val = (*it).second;
+		}
+	}
+	return ret_val;
+}
+
+utils::tree<permission_i*>*
+permissions_cache::find_perm( int perm ){
+	utils::tree<permission_i*> *ret_val = 0;
+
+	perms_hash_type::const_iterator it = perms_hash_.find( perm );
+	if ( it != perms_hash_.end() ){
+		ret_val = (*it).second;
+	}
+	return ret_val;
+}
+
 
 bool
 permissions_cache::has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission ){

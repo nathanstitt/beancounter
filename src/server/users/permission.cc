@@ -18,6 +18,9 @@
  */
 
 #include "bc-server/users/permission.h"
+#include "bc-server/users/group_cache.h"
+#include "bc-server/sql/tables/perm_mappings.h"
+#include "bc-server/sql/row.h"
 
 using namespace users;
 
@@ -27,7 +30,6 @@ permission_i::permission_i( int  id ) :
 {
 	this->set_id( id );
 }
-
 
 permission_i::permission_i() :
 	id_ ( 0 ),
@@ -65,7 +67,11 @@ permission_i::read_values(){
 
 }
 
-
+//! unique id number
+CORBA::Long 
+permission_i::id(){
+	return id_;
+}
 
 CORBA::Boolean
 permission_i::sync(){
@@ -123,46 +129,59 @@ permission_i::set_node( utils::tree<permission_i*> *node ){
 users::groups_seq * 
 permission_i::groups_having() {
 	users::groups_seq *ret_val = new users::groups_seq;
-
-// 	std::string sqlstmt("select grp from perm_mappings where perm=");
-// 	// aquire a database handle
-// 	sql::sql *handle = ::sql::sql::handle();
-
-// 	users::group_cache *gcache = ::users::group_cache::instance();
-
-// 	sql::recordset rs=handle->select(sqlstmt+id_);
-// 	// loop through results
-// 	CORBA::ULong i = 0;
-// 	while ( !rs.eof() ){
-// 		sql::row row=rs.currow();
-// 		users::group_i *group = gcache->get_group( row.as_int(0) );
-// 		if ( group ){
-// 			ret_val->length( i+1 );
-// 			(*ret_val)[i] = group->_this();
-// 			i++;
-// 		}
-// 		rs.next();
-// 	}
-// 	handle->release();
+	group_cache *g_cache = group_cache::instance();
+	sql::tables::perm_mappings table;
+	sql::recordset< utils::tuple< sql::tables::perm_mappings::grp<> > > rs( table );
+	rs.exec();
+	int i = 0;
+	for ( sql::recordset< utils::tuple< sql::tables::perm_mappings::grp<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		group_i *grp = g_cache->get_group( (*row)->field<0>()->get() );
+		if ( grp ) {
+			ret_val->length( i+1 );
+			(*ret_val)[i++] = grp->_this();
+		}
+	}
 	return ret_val;
 }
+
+
+CORBA::Boolean
+permission_i::add_group(users::group_ptr group) {
+	bool ret_val = false;
+
+	sql::tables::perm_mappings table;
+	sql::row< utils::tuple< 
+		sql::tables::perm_mappings::grp<>,
+		sql::tables::perm_mappings::perm<> > > rw(table);
+	
+	rw.field<0>()->set( group->id() );
+	rw.field<1>()->set( id_ );
+
+	if ( rw.write_values() ) {
+		permissions_cache *pcache = permissions_cache::instance();
+		if (  pcache->add_perm_to_group( group->id(),node_ ) ) {
+			ret_val = this->remove_group_from_children( this,group );
+		}
+	}
+	if ( ! ret_val ) {
+		(*LOG(LOG_ERR,"users::permission")) << "failed to add group id: " << group->id() << " to permission id: " << id_ << "\n";
+	}
+	return ret_val;
+}
+
+
 
 permissions_seq*
 permission_i::child_permissions() {
 	permissions_seq *ret_val = new permissions_seq;
-//  	CORBA::ULong i = 0;
-//  	if ( node_){
-//  		ret_val->length( node_->num_children() );
-//  		for ( utils::tree<permission_i*>::child_iterator it = node_->first_child(); it != node_->last_child(); it++ ) {  
-// 			try {
-// 				(*ret_val)[ i ] =  (*it)->value()->_this();
-// 			}
-// 			catch ( CORBA::BAD_PARAM ){
-// 				std::cerr << "Caught!\n";
-// 			}
-//  			i++;
-//  		}
-//  	}
+  	CORBA::ULong i = 0;
+  	if ( node_){
+  		ret_val->length( node_->num_children() );
+  		for ( utils::tree<permission_i*>::iterator it = node_->begin(); node_->end() != it ; it++ ) {
+			(*ret_val)[ i ] =  (*it)->value()->_this();
+  			i++;
+  		}
+  	}
 	return ret_val;
 }
 
@@ -187,51 +206,33 @@ permission_i::users_having() {
 }
 
 
-CORBA::Boolean
-permission_i::add_group(users::group_ptr group) {
-	bool ret_val = false;
-// 	std::cout << "attempting to add group: " << group->name()->get() << "\n";
 
-// 	cache *pcache = cache::instance();
-
-// 	if ( pcache->add_perm_to_group( group->id(),node_ ) ){
-// 		std::string sqlstmt("insert into perm_mappings (grp,perm) values (");
-// 		sqlstmt += this->int_to_string( group->id() ) + "," + id_ + ")";
-// 		sql::sql *handle = sql::sql::handle();
-// 		if ( handle->exec( sqlstmt ) ) {
-// 			ret_val = true;
-// 		}
-// 		handle->release();
-// 		if ( ret_val ){
-// 			this->remove_group_from_children( this,group );
-// 		}
-		
-// 	}
-	
-	return ret_val;
-}
-
-void
+bool
 permission_i::remove_group_from_children( permission_i *perm,const users::group_ptr& group ){
-// 	for ( utils::tree<permission_i*>::child_iterator ci = perm->node_->first_child(); perm->node_->last_child() != ci; ci++ ){
-// 		(*ci)->value()->remove_group_from_children( (*ci)->value(), group );
-// 		(*ci)->value()->del_group(group);
-// 	}
+	bool ret_val = true;
+	for ( utils::tree<permission_i*>::iterator ci = perm->node_->begin(); 
+	      ( perm->node_->end() != ci) && ret_val;  ci++ ) {
+
+		ret_val = (*ci)->value()->remove_group_from_children( (*ci)->value(), group );
+		if ( ret_val )
+			ret_val = (*ci)->value()->del_group(group);
+	}
 }
 
 CORBA::Boolean
 permission_i::del_group( users::group_ptr group ) {
 	CORBA::Boolean ret_val = false;	
-// 	cache *pcache = cache::instance();
-// 	if (  pcache->remove_perm( group->id(),node_) ) {
-
-// 		std::string sqlstmt("delete from perm_mappings where grp = ");
-// 		sqlstmt += this->int_to_string( group->id() ) + " and perm = " + id_;
-
-// 		sql::sql *handle = ::sql::sql::handle();
-// 		ret_val = handle->exec(sqlstmt);
-// 		handle->release();
-// 	}
+	sql::tables::perm_mappings table;
+	sql::row< sql::null_field > rw(table);
+	sql::tables::perm_mappings::id<> where;
+	where.set( group->id() );
+	if  ( rw.remove( where ) ) {
+		permissions_cache *pcache = permissions_cache::instance();
+		ret_val = pcache->remove_perm( group->id(),node_);
+	}
+	if ( ! ret_val ) {
+		(*LOG(LOG_ERR,"users::permission")) << "failed to remove group id: " << group->id() << " from permission id: " << id_ << "\n";
+	}
 	return ret_val;
 }
 
@@ -244,7 +245,6 @@ permission_i::curval(){
 
 int
 permission_i::operator=( int value ){
-
 	this->set_id( value );
 	return value;
 }
@@ -255,34 +255,27 @@ permission_i::operator=( int value ){
 CORBA::Boolean
 permission_i::reparent( permission_ptr parent ){
 	bool ret_val = false;
-// 	cache *pcache = cache::instance();
 
-// 	utils::tree<permission_i*>* parent_perm = pcache->get_perm( parent->module_defining()->code(), parent->perm_code() );
+	permissions_cache *pcache = permissions_cache::instance();
 
-// 	if ( parent_perm ){
-// 		sql::tables::permissions ptable;
-// 		std::stringstream sqlstmt;
-// 		sqlstmt << "update " << ptable << " set " <<  ptable.parent().field_name() << " = " << parent_perm->value()->id() << " where id = " << id_;
-// 		sql::sql *handle = sql::sql::handle();
-// 		if ( handle->exec( sqlstmt.str() ) ) {
-// 			if ( node_->reparent( parent_perm ) ) {
-// 				ret_val = true;
-// 			} else {
-// 				LOG(LOG_ERR,__FILE__) << LOCATION << "Failed to reparent in memory tree module: "
-// 						      << parent->module_defining()->code()
-// 						      << " ID: " << parent_perm->value()->id() << std::endl;
-// 			}
-// 		} else {
-// 			LOG(LOG_ERR,__FILE__) << LOCATION << "sql statement: " << sqlstmt.str() << " Failed" << std::endl;
-// 		}
-		
-// 	} else {
-// 		LOG(LOG_ERR,__FILE__) << LOCATION << "Failed to retrieve MODULE: "
-// 				      << parent->module_defining()->code()
-// 				      << " ID: " << parent_perm->value()->id()
-// 				      << " from perm cache\n";
-// 	}
-// 	LOG(LOG_ERR,__FILE__) << LOCATION << "Reparent returning: " << ret_val << std::endl;
+	utils::tree<permission_i*>* parent_perm = pcache->get_perm( parent->id() );
+
+	if ( parent_perm ){
+		sql::tables::permissions table;
+
+		sql::row< utils::tuple< sql::tables::permissions::parent<> > > rw(table);
+		sql::tables::permissions::id<> where;
+
+		rw.field<0>()->set( parent->id() );
+		where.set( id_ );
+		if ( rw.write_values() ) {
+			ret_val = node_->reparent( parent_perm );
+		}
+	} else {
+		(*LOG(LOG_ERR,"users::permission"))  << "Failed to retrieve permission object for perm id: "
+						     << parent->id()
+						     << " from perm cache\n";
+	}
 	return ret_val;
 }
 

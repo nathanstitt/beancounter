@@ -52,4 +52,8 @@ namespace sql {
 
 
 
+	struct null_field {
+		typedef null_field head_type;
+		typedef null_field tail_type;
+	};
 };

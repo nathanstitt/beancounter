@@ -41,6 +41,8 @@ namespace users {
 		group_i( int id );
 		//! create blank object
 		group_i();
+		//! groups unique id number
+		CORBA::Long id();
 		//! return name of group
 		types::string_obj_ptr name();
 		//! return description of group

@@ -21,7 +21,7 @@
 #include "bc-server/users/group.h"
 #include "bc-server/utils/log.h"
 
-//#include "bc-server/permissions/cache.h"
+#include "bc-server/sql/tables/user_groups.h"
 
 
 
@@ -68,6 +68,11 @@ group_i::set_id(int value){
 }
 
 
+CORBA::Long
+group_i::id(){
+	return id_;
+}
+
 types::string_obj_ptr
 group_i::name(){
 	types::string_obj_i *ret_val = new types::string_obj_i("Name");
@@ -93,23 +98,17 @@ users::users_seq*
 group_i::users_belonging(){
 	users::users_seq *ret_val = new users::users_seq;
 
-// 	// aquire a database handle
-// 	sql::sql *handle = ::sql::sql::handle();
 
-// 	// perform our select
-// 	sql::recordset rs=handle->select("select usr from user_groups where grp = "+id_);
-// 	CORBA::ULong i = 0;
-// 	// loop through results
-// 	while ( !rs.eof() ){
-// 		sql::row row=rs.currow();
-
-// 		user_i *user = new user_i( row[0] );
-// 		ret_val->length( i+1 );
-// 		(*ret_val)[i]=user->_this();
-// 		i++;
-// 		rs.next();
-// 	}
-// 	handle->release();
+	sql::tables::user_groups table;
+	sql::recordset< utils::tuple< sql::tables::user_groups::usr<> > > rs( table );
+	rs.exec();
+	int i = 0;
+	for ( sql::recordset< utils::tuple< sql::tables::user_groups::usr<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		user_i *user = new user_i( (*row)->field<0>()->get() );
+		ret_val->length( i+1 );
+ 		(*ret_val)[i]=user->_this();
+ 		i++;
+	}
 	return ret_val;
 }
 

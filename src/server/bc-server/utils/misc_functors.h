@@ -29,17 +29,12 @@ namespace utils {
 	//! string hashing functor
 	struct str_hash {
 		std::size_t inline operator()(const std::string& key) const {
-
 			const char* __s = key.c_str();
-
 			unsigned long __h = 0; 
-			for ( ; *__s; ++__s)
+			for ( ; *__s; ++__s) {
 				__h = 5*__h + *__s;
-			
+			}
 			return size_t(__h);
-
-
-			//			return gnu::hash<const char*>()( key.c_str());
 		}
 	};
 
