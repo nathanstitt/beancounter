@@ -34,7 +34,11 @@
 using namespace users;
 
 static groups_cache* pinstance = 0;
-static omni_mutex groups_mutex;
+
+static omni_mutex user_hash_mutex;
+static omni_mutex user_admin_hash_mutex;
+static omni_mutex group_admin_hash_mutex;
+static omni_mutex group_hash_mutex;
 
 groups_cache*
 groups_cache::instance(){
@@ -73,21 +77,34 @@ groups_cache::callback::name() const {
 groups_cache::groups_cache(){
 	this->load_groups();
 	this->load_user_group_mappings();
-	this->load_manager_mappings();
+	this->load_admin_mappings();
 }
 
 group_i*
-groups_cache::get_group( const int id ){
+groups_cache::get_group( int group_id ){
 	group_i *ret_val = 0;
-	group_hash_type::iterator it = group_hash_.find( id );
+	omni_mutex_lock l( group_hash_mutex );
+
+	group_hash_type::iterator it = group_hash_.find( group_id );
 	if ( group_hash_.end() != it ){
 		ret_val = (*it).second;
 	}
 	return ret_val;
 }
 
+groups_cache::user_container
+groups_cache::user_admins( int group_id ) {
+	user_container ret_val;
+	omni_mutex_lock l( group_admin_hash_mutex );
+	for  (group_admin_hash_type::iterator it = group_admin_hash_.find( group_id );  group_admin_hash_.end() != it; it++ ){
+		ret_val.push_back( (*it).second );
+	}
+	return ret_val;
+}
+
 void
 groups_cache::load_groups(){
+
 	group_hash_.clear();
 	sql::tables::groups table;
 
@@ -107,7 +124,9 @@ groups_cache::load_groups(){
 				if ( (*row)->field<0>()->get() == (*row)->field<1>()->get() ) {
 					root_group_ = new users::group_i( (*row)->field<0>()->get() );
 					root_group_->_add_ref();
-					group_hash_.insert( std::pair<int,group_i*>( (*row)->field<0>()->get(), root_group_ ) );
+					group_hash_mutex.lock();
+					group_hash_.insert( group_hash_type::value_type( (*row)->field<0>()->get(), root_group_ ) );
+					group_hash_mutex.unlock();
 					inserted = true;
 					keys.insert( (*row)->field<0>()->get() );
 				} else {
@@ -116,7 +135,9 @@ groups_cache::load_groups(){
 						group_i * new_group = new users::group_i( (*row)->field<0>()->get() );
 						new_group->_add_ref();
 						new_group->set_parent( grp );
-						group_hash_.insert( std::pair<int,group_i*>( (*row)->field<0>()->get() , new_group ) );
+						group_hash_mutex.lock();
+						group_hash_.insert( group_hash_type::value_type( (*row)->field<0>()->get() , new_group ) );
+						group_hash_mutex.unlock();
 						inserted = true;
 						keys.insert( (*row)->field<0>()->get() );
 					}
@@ -142,7 +163,7 @@ groups_cache::load_groups(){
 }
 
 void
-groups_cache::load_manager_mappings(){
+groups_cache::load_admin_mappings(){
 	typedef utils::tuple<
 		sql::tables::group_admins::grp<>,
 		sql::tables::group_admins::usr<> > tuple_type;
@@ -153,12 +174,17 @@ groups_cache::load_manager_mappings(){
 	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 		group_i *group = this->get_group( (*row)->field<0>()->get() );
 		if ( group ) {
-			user_manager_hash_.insert( user_manager_hash_type::value_type( (*row)->field<0>()->get(), group ) );
+			user_admin_hash_mutex.lock();
+			user_admin_hash_.insert( user_admin_hash_type::value_type( (*row)->field<0>()->get(), group ) );
+			user_admin_hash_mutex.unlock();
+			group_admin_hash_mutex.lock();
+			group_admin_hash_.insert( group_admin_hash_type::value_type( (*row)->field<0>()->get(),(*row)->field<1>()->get() ) );
+			group_admin_hash_mutex.unlock();
 		} else {
 			(*LOG(LOG_ERR,"grps_cache"))  
 				<< "Could not find group id " 
 				<< (*row)->field<0>()->get() 
-				<< " for manager id " 
+				<< " for admin id " 
 				<<  (*row)->field<1>()->get() 
 				<< std::endl;
 		}
@@ -195,16 +221,17 @@ groups_cache::load_user_group_mappings(){
 
 bool
 groups_cache::add_group_to_user( int user,group_i* group ){
+	omni_mutex_lock l( user_hash_mutex );
+	std::pair<user_hash_type::iterator,user_hash_type::iterator> uit = user_hash_.equal_range( user );
 
-	user_hash_type::iterator it = user_hash_.find( user );
-
-	if ( user_hash_.end() != it ){
-		(*it).second->push_back( group );
-	} else {
-		group_container *uv = new group_container;
-		uv->push_back(group);
-		user_hash_[ user ] = uv;
+	for ( user_hash_type::iterator it = uit.first; it != uit.second; it++ ){
+		if ( (*it).second == group ) {
+			return false;
+		}
 	}
+
+	user_hash_.insert( user_hash_type::value_type( user,group ) );
+	
 	return true;
 }
 
@@ -212,10 +239,11 @@ groups_cache::add_group_to_user( int user,group_i* group ){
 groups_cache::group_container
 groups_cache::users_groups( user_i *user ){
 	group_container ret_val;
-	omni_mutex_lock l( groups_mutex );
-	user_hash_type::iterator it = user_hash_.find( user->curval() );
-	if ( user_hash_.end() != it ){
-		ret_val = *(*it).second;
+	omni_mutex_lock l( user_hash_mutex );
+	std::pair<user_hash_type::iterator,user_hash_type::iterator> uit = user_hash_.equal_range( user->id() );
+
+	for ( user_hash_type::iterator it = uit.first; it != uit.second; it++ ){
+		ret_val.push_back ( (*it).second );
 	}
  	
 	return ret_val;
@@ -224,8 +252,31 @@ groups_cache::users_groups( user_i *user ){
 groups_cache::group_container
 groups_cache::all_groups(){
 	group_container ret_val;
+	omni_mutex_lock l( group_hash_mutex );
 	for ( group_hash_type::iterator it = group_hash_.begin(); group_hash_.end() != it; it++){
 		ret_val.push_back( (*it).second );
 	}
 	return ret_val;
+}
+
+
+
+
+
+bool
+groups_cache::add_group( group_i *group ){
+	group->id();
+
+	if ( ! this->get_group( group->id() ) ){
+		group_hash_mutex.lock();
+		group_hash_.insert( group_hash_type::value_type( group->id(),group ) );
+		group_hash_mutex.unlock();
+	}
+ 
+	return true;
+}
+
+
+groups_cache::~groups_cache(){
+	delete root_group_;
 }

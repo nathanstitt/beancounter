@@ -38,12 +38,14 @@ namespace users {
 	class permissions_cache {
 		friend class ::utils::initialize_objects;
 	public:
+		typedef std::list< permission_i* > perms_container;
+		perms_container* groups_perms( int group_id );
+
 		// instance to our singleton class
 		static permissions_cache* instance();
 
 		bool has_perm( users::user_i *user, const std::string& module,const perms::perm_code& permission );
 		permission_i* root_perm();
-
 		permission_i* get_perm( int perm_id );
 		permission_i* get_perm( const modules::mcode& module_code, const perms::perm_code& perm_code );
 		bool remove_perm( const int group_id,const modules::mcode& module_code,const perms::perm_code& perm_code);
@@ -68,10 +70,10 @@ namespace users {
 			std::string code;
 			permission_i * p;
 		};
-		typedef std::vector< permission_i* > group_perms_type;
+	
 
-		// type of hash map that holds our group ids -> vector of permissions they have
-		typedef gnu::hash_map<int,group_perms_type*, gnu::hash<int>, gnu::equal_to<int> > groups_hash_type;
+		// type of hash map that holds our group ids -> list of permissions they have
+		typedef gnu::hash_map<int,perms_container*, gnu::hash<int>, gnu::equal_to<int> > groups_hash_type;
 		groups_hash_type     	groups_hash_;
 
 		// type of hash map that holds our absolute perm id -> their location in our perm tree
@@ -85,7 +87,6 @@ namespace users {
 		typedef gnu::hash_map<std::string, perms_module_hash_type*, utils::str_hash > modules_hash_type;
 		modules_hash_type   	modules_hash_;
 
-		group_perms_type* groups_perms( const int group_id );
 
 		// the root of the permission tree
 		permission_i *root_;
@@ -105,7 +106,7 @@ namespace users {
 		bool check_perm( users::group_i *group,permission_i *perm );
 		bool check_perm( permission_i *perm);
 		bool check_perm( users::user_i *user,permission_i *perm);
-		bool remove_perm(group_perms_type* group_perms,permission_i* perm);
+		bool remove_perm(perms_container* group_perms,permission_i* perm);
 	
 		permissions_cache();
 	};

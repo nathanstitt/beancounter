@@ -58,6 +58,10 @@ group_i::read_values(){
 
 void
 group_i::set_id(int value){
+	if ( id_ ){
+		groups_cache *gc = groups_cache::instance();
+		gc->add_group( this );
+	}
 	id_ = value;
 	where_.set( id_ );
 	rs.exec( &where_ );
@@ -97,8 +101,6 @@ group_i::description(){
 users::users_seq* 
 group_i::users_belonging(){
 	users::users_seq *ret_val = new users::users_seq;
-
-
 	sql::tables::user_groups table;
 	sql::recordset< utils::tuple< sql::tables::user_groups::usr<> > > rs( table );
 	rs.exec();
@@ -116,10 +118,41 @@ group_i::users_belonging(){
 permissions_seq* 
 group_i::permissions_granted(){
 	permissions_seq *ret_val = new permissions_seq;
+	if ( id_ ) {
+		permissions_cache *permc = permissions_cache::instance();
+		permissions_cache::perms_container *pc = permc->groups_perms( id_ );
+		ret_val->length( pc->size() );
+		int i = 0;
+		for ( permissions_cache::perms_container::iterator it = pc->begin(); pc->end() != it; it++ ){
+			(*ret_val)[i++]= (*it)->_this();
+		}
+	}
 	return ret_val;
 }
 
 
+user_ptr
+group_i::create_user(){
+	user_i *new_user = new user_i;
+	return new_user->_this();
+}
+
+//! sequence of users who are admins for this group
+users::users_seq*
+group_i::administrators(){
+	users_seq *ret_val = new users_seq;
+	if ( id_ ) {
+		groups_cache *gc = groups_cache::instance();
+		groups_cache::user_container uc = gc->user_admins( id_ );
+		ret_val->length( uc.size() );
+		int i = 0;
+		for ( groups_cache::user_container::iterator it = uc.begin(); uc.end() != it; it++ ){
+			user_i *usr = new user_i( *it );
+			(*ret_val)[i++]= usr->_this();
+		}
+	}
+	return ret_val;
+}
 
 
 CORBA::Boolean
@@ -130,8 +163,8 @@ group_i::add_user(users::user_ptr user) {
 CORBA::Boolean
 group_i::del_user(users::user_ptr user) {
 	return false;
-
 }
+
 
 
 CORBA::Boolean

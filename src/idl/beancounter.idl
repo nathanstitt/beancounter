@@ -200,11 +200,16 @@ module users {
                 types::string_obj description();
 		//! sequence of users who belong to group
                 users::users_seq users_belonging();
-                //! list of permissions this group holds 
+		//! sequence of users who are admins for this group
+		users::users_seq administrators();
+		//! list of permissions this group holds 
                 permissions_seq permissions_granted();
+		//! add a user to this group
                 boolean add_user(in users::user user);
+		//! remove a user from this group
                 boolean del_user(in users::user user);
-
+		//! create a new user in this group
+		user create_user();
         };
 
 	//! Login, performs an interactive login of an user.

@@ -41,7 +41,8 @@ namespace users {
 	public:
 		user_i( int id );
 		user_i();
-
+		//! unique id for the user
+		int id();
 		//! Date user last logged in
 		virtual types::date_obj_ptr last_login();
 		//! Date account was created.

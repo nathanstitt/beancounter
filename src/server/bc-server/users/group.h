@@ -50,12 +50,16 @@ namespace users {
 		types::string_obj_ptr description();
 		//! return users belonging to group
 		users::users_seq* users_belonging();
+		//! sequence of users who are admins for this group
+		users::users_seq* administrators();
 		//! list of permissions this group holds 
 		permissions_seq* permissions_granted();
 		//! add user to group
 		CORBA::Boolean add_user(users::user_ptr user);
 		//! remove user from group
 		CORBA::Boolean del_user(users::user_ptr user);
+		//! create a new user in this group
+		user_ptr create_user();
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! return current value of database id

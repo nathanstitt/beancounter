@@ -72,7 +72,10 @@ user_i::set_id(int value){
 	this->set_label( label );
 }
 
-
+int
+user_i::id(){
+	return id_;
+}
 
 types::date_obj_ptr
 user_i::last_login(){

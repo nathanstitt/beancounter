@@ -36,18 +36,29 @@ namespace users{
 
 	public:
 		typedef std::list<group_i*> group_container; //users_groups_type;
+		typedef std::list<int> user_container;
 
 		//! return single instance of singleton
 		static groups_cache* instance();
 
 		//! get all groups user belongs to
-		std::list<group_i*> users_groups( user_i *user );
+		group_container users_groups( user_i *user );
 
 		//! get group represented by database id
-		group_i* get_group( int id );
+		group_i* get_group( int group_id );
+
+		//! get users who are admins on group
+		user_container user_admins( int group_id );
 
 		//! return all groups known to system
-		std::list<group_i*> all_groups();
+		group_container all_groups();
+
+		// add group to user
+		bool add_group_to_user( int user,group_i* group );
+
+		//! add a group
+		bool add_group( group_i *group );
+		~groups_cache();
 	private:
 		struct callback : ::utils::callback {
 			bool shutdown();
@@ -59,12 +70,16 @@ namespace users{
 		static bool initialize();
 
 		// hash to hold mapping of user id -> groups they belong to
-		typedef gnu::hash_map<int,group_container*, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
+		typedef gnu::hash_multimap<int,group_i*, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
 		user_hash_type user_hash_;
 
-		// hash to hold mappings of user id -> groups they are managers of
-		typedef gnu::hash_multimap<int,group_i*, gnu::hash<int>, gnu::equal_to<int> > user_manager_hash_type;
-		user_manager_hash_type user_manager_hash_;
+		// hash to hold mappings of user id -> groups they are admins of
+		typedef gnu::hash_multimap<int,group_i*, gnu::hash<int>, gnu::equal_to<int> > user_admin_hash_type;
+		user_admin_hash_type user_admin_hash_;
+
+		// hash to hold mappings of group id -> users who manage them
+		typedef gnu::hash_multimap<int,int, gnu::hash<int>, gnu::equal_to<int> > group_admin_hash_type;
+		group_admin_hash_type group_admin_hash_;
 
 		// hash to hold mapping of database id -> group
 		typedef gnu::hash_map<int,group_i*, gnu::hash<int>,gnu::equal_to<int> > group_hash_type;
@@ -76,10 +91,9 @@ namespace users{
 		void load_groups();
 		// load user to group mappings
 		void load_user_group_mappings();
-		// load manager to group mappings
-		void load_manager_mappings();
-		// add group to user
-		bool add_group_to_user( int user,group_i* group );
+		// load admin to group mappings
+		void load_admin_mappings();
+
 		// hashes
 
 		// ctor

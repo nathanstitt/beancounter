@@ -255,7 +255,7 @@ permissions_cache::map_groups(){
 		assert( group );
 		assert( perm );
 
-		group_perms_type *v;
+		perms_container *v;
 
 		permission_i *perm_obj =this->find_perm ( perm->get() );
 
@@ -263,7 +263,7 @@ permissions_cache::map_groups(){
 
 		if ( it == groups_hash_.end() ){
 			if ( perm_obj ) {
-				v = new group_perms_type;
+				v = new perms_container;
 				groups_hash_[ group->get() ] = v;
 			}
 		} else {
@@ -311,10 +311,10 @@ permissions_cache::find_module(const std::string& module){
 };
 
 bool
-permissions_cache::remove_perm(group_perms_type* group_perms, permission_i* perm){
+permissions_cache::remove_perm(perms_container* group_perms, permission_i* perm){
 	bool ret_val = false;
 	if ( perm ){
-		group_perms_type::iterator result = std::find(group_perms->begin(), group_perms->end(), perm);
+		perms_container::iterator result = std::find(group_perms->begin(), group_perms->end(), perm);
 		if ( result != group_perms->end() ){
 			group_perms->erase( result );
 			ret_val = true;
@@ -344,7 +344,7 @@ bool
 permissions_cache::add_perm_to_group( const int group_id, permission_i *perm ){
 	bool ret_val = false;
 	std::cout << __LINE__ << " " << group_id << "\n";
-	group_perms_type* group_perms = this->groups_perms( group_id );
+	perms_container* group_perms = this->groups_perms( group_id );
 	if ( group_perms ){
 
 		std::cout << __LINE__ << "\n";
@@ -361,9 +361,9 @@ permissions_cache::add_perm_to_group( const int group_id, permission_i *perm ){
 	return ret_val;
 }
 
-permissions_cache::group_perms_type*
-permissions_cache::groups_perms( const int group_id ){
-	group_perms_type* ret_val = 0;
+permissions_cache::perms_container*
+permissions_cache::groups_perms( int group_id ){
+	perms_container* ret_val = 0;
 	groups_hash_type::iterator it = groups_hash_.find( group_id );
 	if ( groups_hash_.end() != it ){
 		ret_val = (*it).second;
@@ -371,7 +371,7 @@ permissions_cache::groups_perms( const int group_id ){
 		users::groups_cache *g_cache = users::groups_cache::instance();
 		users::group_i* group = g_cache->get_group( group_id );
 		if (group){
-			ret_val = new group_perms_type;
+			ret_val = new perms_container;
 			groups_hash_[ group_id ] = ret_val;
 		}
 	}
@@ -470,11 +470,11 @@ permissions_cache::check_perm( users::group_i *group,permission_i *perm ){
 	groups_hash_type::const_iterator it = groups_hash_.find( group->curval() );
 	if ( it != groups_hash_.end() ){
 
-		group_perms_type *groups_permissions = (*it).second;
+		perms_container *groups_permissions = (*it).second;
 		
 		(*LOG(LOG_DEBUG,"perm_cache")) << "Group: " << group->curval() << " has " << groups_permissions->size() << " Perms\n";
 	
-		for ( group_perms_type::const_iterator group_perm = groups_permissions->begin();
+		for ( perms_container::const_iterator group_perm = groups_permissions->begin();
 		      group_perm != groups_permissions->end(); group_perm++ ){
 
 			if ( (*group_perm) == perm || perm->is_parent( (*group_perm) ) ){
