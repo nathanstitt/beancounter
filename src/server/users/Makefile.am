@@ -3,6 +3,7 @@ noinst_LIBRARIES = libusers.a
 libusers_a_SOURCES =  \
 user.cc \
 group.cc \
-group_cache.cc
+group_cache.cc \
+current_user.cc
 
 INCLUDES = -I../../ -I../../bc-corba -I@top_srcdir@/src/server

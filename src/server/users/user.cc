@@ -48,6 +48,7 @@ user_i::user_i() :
 
 }
 
+
 void
 user_i::init_common(){
 	mr.add_field( last_login_ );
@@ -55,6 +56,11 @@ user_i::init_common(){
 	mr.add_field( login_ );
 	mr.add_field( disabled_ );
 	mr.add_field( password_ );
+}
+
+int
+user_i::id(){
+	return id_;
 }
 
 TYPES::date_obj_ptr

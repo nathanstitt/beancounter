@@ -40,7 +40,8 @@ namespace USERS {
 	public:
 		user_i( int id );
 		user_i();
-
+		//! id of database row user represents
+		int id();
 		//! Date user last logged in
 		virtual TYPES::date_obj_ptr last_login();
 		//! Date account was created.

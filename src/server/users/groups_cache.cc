@@ -19,19 +19,20 @@
 
 #include "bc-server/utils/log.h"
 #include "bc-server/users/group_cache.h"
-
+#include "bc-server/users/current_user.h"
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/row_container.h"
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/sql/tables/user_groups.h"
 #include "bc-server/sql/recordset.h"
 
-
+#include <omnithread.h>
 #include <algorithm>
 
 using namespace USERS;
 
 static group_cache* pinstance = 0;
+static omni_mutex groups_mutex;
 
 group_cache*
 group_cache::instance(){
@@ -125,16 +126,17 @@ group_cache::users_groups_type
 group_cache::cug(){
 	users_groups_type ret_val;
 
-// 	USERS::current_user *u_cache = current_user::instance();
+ 	USERS::current_user *cur_user = USERS::current_user::instance();
 
-// 	USERS::user_i *user = u_cache->cur_user();
+ 	USERS::user_i *user = cur_user->user();
 
-// 	if ( user ) {
-// 		user_hash_type::iterator it = user_hash_.find( user->id() );
-// 		if ( user_hash_.end() != it ){
-// 			ret_val = (*it).second;
-// 		} 
-// 	}
+ 	if ( user ) {
+		omni_mutex_lock l( groups_mutex );
+ 		user_hash_type::iterator it = user_hash_.find( user->id() );
+ 		if ( user_hash_.end() != it ){
+ 			ret_val = (*it).second;
+ 		}
+ 	}
 	return ret_val;
 }
 

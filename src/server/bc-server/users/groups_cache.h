@@ -30,10 +30,10 @@
 
 namespace USERS{
 	class group_cache {
+	public:
 		typedef gnu::hash_map<int,group_i*, gnu::hash<int>,gnu::equal_to<int> > group_hash_type;
 		typedef std::vector<group_i*>* users_groups_type;
 		typedef gnu::hash_map<int,users_groups_type, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
-	public:
 		static group_cache* instance();
 		users_groups_type cug();
 		group_i* get_group( int id );
@@ -41,7 +41,6 @@ namespace USERS{
 	private:
 		void load_groups();
 		void load_user_group_mappings();
-
 
 		group_hash_type group_hash_;
 

@@ -37,6 +37,7 @@
 namespace USERS {
 	class current_user {
 		struct login_info {
+			login_info();
 			time_t login_time;
 			user_i *user;
 		};
@@ -48,10 +49,10 @@ namespace USERS {
 		bool login_user(user_i *user);
 		void reclaim_entries();
 	private:
+		hash_type::iterator cur_user();
 		current_user();
 		current_user( const current_user& );
-
-		hash_type user_current_user_;
+		hash_type users_hash_;
 	};
 }
 

@@ -21,14 +21,22 @@
 #include "bc-server/users/current_user.h"
 #include "bc-server/utils/log.h"
 #include "bc-server/utils/user_cookie.h"
-//#include <sys/types.h>
-//#include <unistd.h>
+#include <sys/types.h>
+#include <unistd.h>
 
-const int auto_logout = 86400;
+const time_t auto_logout_value = 86400;
 using namespace USERS;
 
 static current_user* pinstance = 0;
 static omni_mutex current_user_mutex;
+
+
+current_user::login_info::login_info() : 
+	login_time( 0 ),
+	user( 0 )
+{
+
+}
 
 current_user*
 current_user::instance(){
@@ -39,30 +47,69 @@ current_user::instance(){
 }
 
 
-current_user::current_user(){
 
+user_i*
+current_user::user(){
+	user_i *ret_val = 0;
+ 	hash_type::iterator it = this->cur_user();
+	if ( users_hash_.end() != it ) {
+		if ( (*it).second.login_time > ( time(NULL) - auto_logout_value ) ) {
+			ret_val = (*it).second.user;
+		}
+	}
+	return ret_val;
 }
 
 
-user_i*
-current_user::cur_user(){
-	user_i* ret_val = 0;
-	current_user_mutex.lock();
-	hash_type::iterator it = user_current_user_.find( get_cookie() );
-        if ( it != user_current_user_.end() ){
-		login_info li =(*it).second;
-		if ( li.login_time > 86400
-                ret_val = (*it).second;
-        }
-	current_user_mutex.unlock();
+bool
+current_user::logout(){
+	hash_type::iterator it = this->cur_user();
+	bool ret_val = false;
+	if ( users_hash_.end() != it ) {
+		omni_mutex_lock l( current_user_mutex );
+		(*it).second.user->_remove_ref();
+		users_hash_.erase( it );
+		ret_val = true;
+	}
 	return ret_val;
 }
 
 bool
-current_user::set_user(user_i *user){
-	current_user_mutex.lock();
-	bool ret_val = user_current_user_.count( getpid() );
-	user_current_user_ [ getpid() ] = user;
-	current_user_mutex.unlock();
+current_user::login_user(user_i *user){
+	omni_mutex_lock l( current_user_mutex );
+	bool ret_val = false;
+	hash_type::iterator it = this->cur_user();
+	if ( users_hash_.end() == it ) {
+		login_info li;
+		li.user = user;
+		li.login_time = time(NULL);
+		users_hash_ [  get_cookie() ] = li;
+		ret_val = true;
+	}
 	return ret_val;
+}
+
+void
+current_user::reclaim_entries() {
+	omni_mutex_lock l( current_user_mutex );
+	for ( hash_type::iterator it = users_hash_.begin(); users_hash_.end() != it; it++ ){
+		if ( (*it).second.login_time < ( time(NULL) - auto_logout_value ) ) {
+			(*it).second.user->_remove_ref();
+			users_hash_.erase( it );
+		}
+	}
+}
+
+current_user::hash_type::iterator
+current_user::cur_user(){
+	omni_mutex_lock l( current_user_mutex );
+	hash_type::iterator ret_val;
+	ret_val = users_hash_.find( get_cookie() );
+	return ret_val;
+}
+
+
+
+current_user::current_user(){
+	
 }

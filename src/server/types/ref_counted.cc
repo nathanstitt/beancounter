@@ -47,16 +47,12 @@ ref_counted_i::_remove_ref(){
 	bool done = ( --count_ > 0 );
 	count_mutex_.unlock();
 
-	if( done )  return;
+	if ( done )  return;
 
 	if( count_ < 0 ) {
 		(*LOG(LOG_ERR,"memory")) << this << " GREAT JUMPING JOLLY! I have an impossible negative ref count!" << std::endl;
 		return;
 	}
-	//	PortableServer::ObjectId_var oid = poa->servant_to_id(this);
-	//	if ( ! CORBA::is_nil( oid ) ) {
-	//poa->deactivate_object(oid);
-	
 	delete this;
 }
 

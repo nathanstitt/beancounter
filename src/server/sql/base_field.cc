@@ -116,7 +116,11 @@ SQL::base_field::operator=(const std::string& value){
 
 std::string
 SQL::base_field::select_as(){
-	return select_as_;
+	if ( select_as_.empty() ) {
+		return name_;
+	} else {
+		return select_as_;
+	}
 }
 
 bool
