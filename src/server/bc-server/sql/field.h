@@ -17,21 +17,21 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_FIELD_H_
-#define _SQL_FIELD_H_
+#ifndef _sql_FIELD_H_
+#define _sql_FIELD_H_
 
 #include "bc-server/sql/base_field.h"
 #include <omnithread.h>
 
 
-namespace SQL {
+namespace sql {
 
 	//! a 'dummy' struct to be given to the field class below, if the observeing features
 	//! are not desired
 	template<class T>
 	struct null_observer {
 		typedef typename T::value_type value_type;
-		void set_field( SQL::base_field *field ) { }
+		void set_field( sql::base_field *field ) { }
 		void unset_field() { }
 		value_type operator = (value_type val) {
 			value_type ret_val;
@@ -149,4 +149,4 @@ namespace SQL {
 	};
 }
 
-#endif // _SQL_FIELD_H_
+#endif // _sql_FIELD_H_

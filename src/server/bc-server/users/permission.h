@@ -85,20 +85,20 @@ namespace USERS {
 		
 		// various database fields used
 		typedef utils::tuple<
-			SQL::TABLES::permissions::code<>,
-			SQL::TABLES::permissions::name<TYPES::string_obj_i>,
-			SQL::TABLES::permissions::description<TYPES::string_obj_i> 
+			sql::TABLES::permissions::code<>,
+			sql::TABLES::permissions::name<TYPES::string_obj_i>,
+			sql::TABLES::permissions::description<TYPES::string_obj_i> 
 		> tuple_type;
 
-		SQL::recordset<tuple_type> rs;
-		SQL::row<tuple_type> *row;
+		sql::recordset<tuple_type> rs;
+		sql::row<tuple_type> *row;
 
-		SQL::TABLES::permissions::code<> *code_;
-		SQL::TABLES::permissions::name<TYPES::string_obj_i> *name_;
-		SQL::TABLES::permissions::description<TYPES::string_obj_i> *description_;
+		sql::TABLES::permissions::code<> *code_;
+		sql::TABLES::permissions::name<TYPES::string_obj_i> *name_;
+		sql::TABLES::permissions::description<TYPES::string_obj_i> *description_;
 
-		SQL::TABLES::permissions::id<> where_;
-		SQL::TABLES::permissions::permissions_seq<> sequence_;
+		sql::TABLES::permissions::id<> where_;
+		sql::TABLES::permissions::permissions_seq<> sequence_;
 		
 		int id_;
 

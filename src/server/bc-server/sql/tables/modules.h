@@ -16,15 +16,15 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_TABLES_modules_H_
-#define _SQL_TABLES_modules_H_
+#ifndef _sql_TABLES_modules_H_
+#define _sql_TABLES_modules_H_
 
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
 
-namespace SQL {
+namespace sql {
         namespace TABLES {
                 //! table modules
                 struct modules : public table {
@@ -113,6 +113,6 @@ namespace SQL {
 
         } // namspace TABLES 
 
-} // namespace SQL 
+} // namespace sql 
 
-#endif //  _SQL_TABLES_modules_H_
+#endif //  _sql_TABLES_modules_H_

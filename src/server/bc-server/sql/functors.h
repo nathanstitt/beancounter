@@ -19,7 +19,7 @@
 
 #include "bc-server/utils/tuples.h"
 #include <iostream>
-namespace SQL {
+namespace sql {
 
 
 	template <class C>

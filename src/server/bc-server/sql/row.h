@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _SQL_ROW_H_
-#define _SQL_ROW_H_
+#ifndef _sql_ROW_H_
+#define _sql_ROW_H_
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/recordset.h"
@@ -33,7 +33,7 @@
 #include <list>
 #include <iterator>
 
-namespace SQL {
+namespace sql {
 	//! a class to handle selecting, and then either inserting or updateing a record
 	//! if a where clause is specified, record will be updated,
 	//! otherwise an insert will be performed
@@ -105,22 +105,22 @@ namespace SQL {
 		Tuple tuple_;
 		base_field *where_;
 		base_field *sequence_;
-		SQL::table table_;
+		sql::table table_;
 		std::list<base_field*> fields_;
 
 		void inline fill_list(){
 			fields_.clear();
-			std::insert_iterator<std::list<SQL::base_field*> > ii( fields_, fields_.begin());
-			copy_ref_into_container< head_type, tail_type, std::insert_iterator<std::list<SQL::base_field*> >  >( tuple_ , ii );
+			std::insert_iterator<std::list<sql::base_field*> > ii( fields_, fields_.begin());
+			copy_ref_into_container< head_type, tail_type, std::insert_iterator<std::list<sql::base_field*> >  >( tuple_ , ii );
 		}
 
 		bool do_insert(){
 			bool ret_val = false;
-			SQL::sql_ptr sql;
-			SQL::commas comma;
+			sql::sql_ptr sql;
+			sql::commas comma;
 			
 			(*sql) << "insert into " << table_ << " (";
-			for ( std::list<SQL::base_field*>::const_iterator field = fields_.begin(); fields_.end() != field ; field++ ){
+			for ( std::list<sql::base_field*>::const_iterator field = fields_.begin(); fields_.end() != field ; field++ ){
 				(*field)->lock();
 				if ( (*field)->is_set() ) {
 					(*sql) << comma << (*field)->name();
@@ -130,7 +130,7 @@ namespace SQL {
 			if ( comma.times_called() ) {
 				comma.reset();
 				(*sql) << " ) values ( ";
-				for ( std::list<SQL::base_field*>::iterator field = fields_.begin(); fields_.end() != field ; field++ ){
+				for ( std::list<sql::base_field*>::iterator field = fields_.begin(); fields_.end() != field ; field++ ){
 					if ( (*field)->is_set() ) {
 						(*sql) << comma << (*field)->name();
 					}
@@ -145,7 +145,7 @@ namespace SQL {
 					ret_val = sql->exec();
 				}
 			} else {
-				for ( std::list<SQL::base_field*>::const_iterator field = fields_.begin(); fields_.end() != field ; field++ ){
+				for ( std::list<sql::base_field*>::const_iterator field = fields_.begin(); fields_.end() != field ; field++ ){
 					(*field)->unlock();
 				}
 			}
@@ -154,12 +154,12 @@ namespace SQL {
 
 		bool do_update(){
 			bool ret_val = false;
-			SQL::sql_ptr sql;
-			SQL::commas comma;
+			sql::sql_ptr sql;
+			sql::commas comma;
 
 			(*sql) << "update " << table_ << " set ";
 			int num_modified = 0;
-			for ( std::list<SQL::base_field*>::iterator field = fields_.begin(); fields_.end() != field ; field++ ){
+			for ( std::list<sql::base_field*>::iterator field = fields_.begin(); fields_.end() != field ; field++ ){
 				(*field)->lock();
 				if ( (*field)->is_modified() ){
 					num_modified++;
@@ -182,4 +182,4 @@ namespace SQL {
 }
 
 
-#endif // _SQL_ROW_H_
+#endif // _sql_ROW_H_

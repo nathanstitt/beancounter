@@ -60,7 +60,7 @@ namespace TYPES {
 		//! it's value.  When object is destroyed, it
 		//! will call field->unset_observe() to inform
 		//! it not to call us any longer
-		void set_field( SQL::base_field *field );
+		void set_field( sql::base_field *field );
 		//! field has went away, therefore it's not safe to
 		//! call field->unset_observe() any longer
 		void unset_field();
@@ -77,7 +77,7 @@ namespace TYPES {
 		bool linked_;
 		bool mandatory_;
 
-		SQL::base_field *field_;
+		sql::base_field *field_;
 		omni_mutex in_use_mutex_;
 		int number_in_use_;
 		ERRORS::type error_;

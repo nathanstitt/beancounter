@@ -13,7 +13,7 @@ typedef sequence<string> string_seq;
 module ERRORS {
 	enum type {
 		NULLUM,  // no error
-		SQL,     // sql database error
+		sql,     // sql database error
 		VAL_MOD, // value was changed behind our back
 		PERM     // permission conditions would be violated
 	};

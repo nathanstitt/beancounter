@@ -19,7 +19,7 @@
 
 #include "bc-server/sql/row_container.h"
 
-using namespace SQL;
+using namespace sql;
 
 row_container::row_container(){
 
@@ -33,7 +33,7 @@ row_container::row_container( const row_container &rc )
 }
 
 bool
-row_container::add_field( SQL::base_field &field ){
+row_container::add_field( sql::base_field &field ){
 	fields_.push_back( field.clone() );
 }
 

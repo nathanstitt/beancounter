@@ -30,14 +30,14 @@
 using namespace USERS;
 
 group_i::group_i( int id ) :
-	rs( SQL::TABLES::groups() )
+	rs( sql::TABLES::groups() )
 {
 	this->set_id( id );
 }
 
 group_i::group_i() :
 	id_( 0 ),
-	rs( SQL::TABLES::groups() )
+	rs( sql::TABLES::groups() )
 {
 	rs.add_row();
 	this->read_values();
@@ -94,14 +94,14 @@ group_i::users_belonging(){
 	USERS::users_seq *ret_val = new USERS::users_seq;
 
 // 	// aquire a database handle
-// 	SQL::sql *handle = ::SQL::sql::handle();
+// 	sql::sql *handle = ::sql::sql::handle();
 
 // 	// perform our select
-// 	SQL::recordset rs=handle->select("select usr from user_groups where grp = "+id_);
+// 	sql::recordset rs=handle->select("select usr from user_groups where grp = "+id_);
 // 	CORBA::ULong i = 0;
 // 	// loop through results
 // 	while ( !rs.eof() ){
-// 		SQL::row row=rs.currow();
+// 		sql::row row=rs.currow();
 
 // 		user_i *user = new user_i( row[0] );
 // 		ret_val->length( i+1 );

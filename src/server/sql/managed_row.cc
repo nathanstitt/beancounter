@@ -21,9 +21,9 @@
 #include "bc-server/sql/managed_row.h"
 #include "bc-server/sql/commas.h"
 
-using namespace SQL;
+using namespace sql;
 
-managed_row::managed_row( const SQL::table& table ) :
+managed_row::managed_row( const sql::table& table ) :
 	table_( table ),
 	where_( 0 ),
 	sequence_( 0 ),
@@ -32,7 +32,7 @@ managed_row::managed_row( const SQL::table& table ) :
 
 }
 bool
-managed_row::add_field( SQL::base_field &field ) {
+managed_row::add_field( sql::base_field &field ) {
 	iterator *field_s = new iterator;
 	iterator_mutex_.lock();
 	field_s->field = &field;
@@ -48,12 +48,12 @@ managed_row::add_field( SQL::base_field &field ) {
 
 
 bool
-managed_row::get_values( SQL::base_field &where ){
+managed_row::get_values( sql::base_field &where ){
 	bool ret_val = false;
 	if ( first_field_ ) {
 		where_=&where;
-		SQL::commas comma;
-		SQL::sql_ptr sql;
+		sql::commas comma;
+		sql::sql_ptr sql;
 		(*sql) << "select ";
 		for ( iterator *field = first_field_; field ; field=field->next ){
 			(*sql) << comma <<  field->field->select_as();
@@ -71,8 +71,8 @@ managed_row::get_values( SQL::base_field &where ){
 bool
 managed_row::write_values(){
 	bool ret_val = false;
-	SQL::sql_ptr sql;
-	SQL::commas comma;
+	sql::sql_ptr sql;
+	sql::commas comma;
 	if ( where_ ) {
 		(*sql) << "update " << table_ << " set ";
 		int num_modified = 0;
@@ -106,7 +106,7 @@ managed_row::write_values(){
 			
 			(*sql) << ")";
 			if (  sequence_ ) {
-				ret_val = sql->insert<SQL::base_field>( sequence_->name(), *sequence_ );
+				ret_val = sql->insert<sql::base_field>( sequence_->name(), *sequence_ );
 			} else {
 				ret_val = sql->exec();
 			}
@@ -118,7 +118,7 @@ managed_row::write_values(){
 
 
 void
-managed_row::set_sequence( SQL::base_field &sequence ){
+managed_row::set_sequence( sql::base_field &sequence ){
 	sequence_ = &sequence;
 }
 
@@ -148,7 +148,7 @@ managed_row::iterator::operator++(int){
 	return ret_val;
 }
 
-SQL::base_field&
+sql::base_field&
 managed_row::iterator::operator*() const{
 	return *field;
 }

@@ -21,25 +21,25 @@
 #include "bc-server/sql/table.h"
 
 
-SQL::table::table( const std::string& name) :
+sql::table::table( const std::string& name) :
 	name_(name)
 {
 
 }
 
 std::string
-SQL::table::table_name() const {
+sql::table::table_name() const {
         return name_;
 }
 
 
 
-SQL::table::~table() {
+sql::table::~table() {
 
 } 
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::table& tb ){
+operator << ( std::ostream& out_stream, sql::table& tb ){
         out_stream << tb.table_name();
         return out_stream;
 }

@@ -61,13 +61,13 @@ namespace modules {
 		virtual ~entry_i();
         private:
 		typedef utils::tuple<
-			SQL::TABLES::modules::code<>,
-			SQL::TABLES::modules::name<TYPES::string_obj_i>,
-			SQL::TABLES::modules::description<TYPES::string_obj_i> 
+			sql::TABLES::modules::code<>,
+			sql::TABLES::modules::name<TYPES::string_obj_i>,
+			sql::TABLES::modules::description<TYPES::string_obj_i> 
 		> tuple_type;
 
-		SQL::recordset<tuple_type> rs;
-		SQL::row<tuple_type> *row;
+		sql::recordset<tuple_type> rs;
+		sql::row<tuple_type> *row;
 
                 int id_;
 		bool is_active_;
@@ -77,12 +77,12 @@ namespace modules {
 		// utility method to call whenever id is set
 		inline void set_id( int new_value );
 
-		SQL::TABLES::modules::id<> where_;
-		SQL::TABLES::modules::modules_seq<> sequence_;
+		sql::TABLES::modules::id<> where_;
+		sql::TABLES::modules::modules_seq<> sequence_;
 
-		SQL::TABLES::modules::code<> *code_;
-		SQL::TABLES::modules::name<TYPES::string_obj_i> *name_;
-		SQL::TABLES::modules::description<TYPES::string_obj_i> *description_;
+		sql::TABLES::modules::code<> *code_;
+		sql::TABLES::modules::name<TYPES::string_obj_i> *name_;
+		sql::TABLES::modules::description<TYPES::string_obj_i> *description_;
 	};
 }
 

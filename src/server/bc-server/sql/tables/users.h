@@ -16,15 +16,15 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_TABLES_USERS_H_
-#define _SQL_TABLES_USERS_H_
+#ifndef _sql_TABLES_USERS_H_
+#define _sql_TABLES_USERS_H_
 
 #include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
 
-namespace SQL {
+namespace sql {
         namespace TABLES {
                 //! table users
                 struct users : public table {
@@ -99,7 +99,7 @@ namespace SQL {
                         struct last_login : public field<utils::int_t,T> {
                                 //! ctor
                                 last_login() : field<utils::int_t, T >( "last_login","users" ) {
-                                        this->set_select_as( SQL::sql::epoch_date("last_login") );
+                                        this->set_select_as( sql::sql::epoch_date("last_login") );
                                 }
                                 //! copy ctor
                                 last_login( const last_login& ptr) : field<utils::int_t,T >( ptr )  { }
@@ -116,7 +116,7 @@ namespace SQL {
                         struct created_on : public field<utils::int_t,T> {
                                 //! ctor
                                 created_on() : field<utils::int_t, T >( "created_on","users" ) {
-                                        this->set_select_as( SQL::sql::epoch_date("created_on") );
+                                        this->set_select_as( sql::sql::epoch_date("created_on") );
                                 }
                                 //! copy ctor
                                 created_on( const created_on& ptr) : field<utils::int_t,T >( ptr )  { }
@@ -147,6 +147,6 @@ namespace SQL {
 
         } // namspace TABLES 
 
-} // namespace SQL 
+} // namespace sql 
 
-#endif //  _SQL_TABLES_USERS_H_
+#endif //  _sql_TABLES_USERS_H_

@@ -17,12 +17,12 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_COMMAS_H_
-#define _SQL_COMMAS_H_
+#ifndef _sql_COMMAS_H_
+#define _sql_COMMAS_H_
 
 #include <string>
 #include <iostream>
-namespace SQL {
+namespace sql {
 	//! simple class to return commas every time except the first time it is used
 	class commas {
 	public:
@@ -39,7 +39,7 @@ namespace SQL {
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, SQL::commas& comma );
+std::ostream & operator << ( std::ostream& out_stream, sql::commas& comma );
 
-#endif // _SQL_COMMAS_H_
+#endif // _sql_COMMAS_H_
 

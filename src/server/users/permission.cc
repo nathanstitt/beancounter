@@ -22,7 +22,7 @@
 using namespace USERS;
 
 permission_i::permission_i( int  id ) :
-	rs( SQL::TABLES::permissions() ),
+	rs( sql::TABLES::permissions() ),
 	node_( 0 )
 {
 	this->set_id( id );
@@ -32,7 +32,7 @@ permission_i::permission_i( int  id ) :
 permission_i::permission_i() :
 	id_ ( 0 ),
 	savable_i("New User"),
-	rs( SQL::TABLES::permissions() ),
+	rs( sql::TABLES::permissions() ),
 	node_( 0 )
 {
 	rs.add_row();
@@ -126,15 +126,15 @@ permission_i::groups_having() {
 
 // 	std::string sqlstmt("select grp from perm_mappings where perm=");
 // 	// aquire a database handle
-// 	SQL::sql *handle = ::SQL::sql::handle();
+// 	sql::sql *handle = ::sql::sql::handle();
 
 // 	USERS::group_cache *gcache = ::USERS::group_cache::instance();
 
-// 	SQL::recordset rs=handle->select(sqlstmt+id_);
+// 	sql::recordset rs=handle->select(sqlstmt+id_);
 // 	// loop through results
 // 	CORBA::ULong i = 0;
 // 	while ( !rs.eof() ){
-// 		SQL::row row=rs.currow();
+// 		sql::row row=rs.currow();
 // 		USERS::group_i *group = gcache->get_group( row.as_int(0) );
 // 		if ( group ){
 // 			ret_val->length( i+1 );
@@ -197,7 +197,7 @@ permission_i::add_group(USERS::group_ptr group) {
 // 	if ( pcache->add_perm_to_group( group->id(),node_ ) ){
 // 		std::string sqlstmt("insert into perm_mappings (grp,perm) values (");
 // 		sqlstmt += this->int_to_string( group->id() ) + "," + id_ + ")";
-// 		SQL::sql *handle = SQL::sql::handle();
+// 		sql::sql *handle = sql::sql::handle();
 // 		if ( handle->exec( sqlstmt ) ) {
 // 			ret_val = true;
 // 		}
@@ -228,7 +228,7 @@ permission_i::del_group( USERS::group_ptr group ) {
 // 		std::string sqlstmt("delete from perm_mappings where grp = ");
 // 		sqlstmt += this->int_to_string( group->id() ) + " and perm = " + id_;
 
-// 		SQL::sql *handle = ::SQL::sql::handle();
+// 		sql::sql *handle = ::sql::sql::handle();
 // 		ret_val = handle->exec(sqlstmt);
 // 		handle->release();
 // 	}
@@ -260,10 +260,10 @@ permission_i::reparent( permission_ptr parent ){
 // 	utils::tree<permission_i*>* parent_perm = pcache->get_perm( parent->module_defining()->code(), parent->perm_code() );
 
 // 	if ( parent_perm ){
-// 		SQL::tables::permissions ptable;
+// 		sql::tables::permissions ptable;
 // 		std::stringstream sqlstmt;
 // 		sqlstmt << "update " << ptable << " set " <<  ptable.parent().field_name() << " = " << parent_perm->value()->id() << " where id = " << id_;
-// 		SQL::sql *handle = SQL::sql::handle();
+// 		sql::sql *handle = sql::sql::handle();
 // 		if ( handle->exec( sqlstmt.str() ) ) {
 // 			if ( node_->reparent( parent_perm ) ) {
 // 				ret_val = true;
@@ -273,7 +273,7 @@ permission_i::reparent( permission_ptr parent ){
 // 						      << " ID: " << parent_perm->value()->id() << std::endl;
 // 			}
 // 		} else {
-// 			LOG(LOG_ERR,__FILE__) << LOCATION << "SQL statement: " << sqlstmt.str() << " Failed" << std::endl;
+// 			LOG(LOG_ERR,__FILE__) << LOCATION << "sql statement: " << sqlstmt.str() << " Failed" << std::endl;
 // 		}
 		
 // 	} else {

@@ -19,10 +19,10 @@
 
 #include "bc-server/sql/sql_ptr.h"
 
-using namespace SQL;
+using namespace sql;
 
 sql_ptr::sql_ptr() :
-	handle_( SQL::sql::handle() ),
+	handle_( sql::sql::handle() ),
 	count_( new unsigned int(1) ),
 	count_mutex_( new omni_mutex )
 {

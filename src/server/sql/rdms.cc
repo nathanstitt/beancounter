@@ -26,10 +26,10 @@
 
 #include <omnithread.h>
 
-using namespace SQL;
+using namespace sql;
 
 
-typedef std::queue<SQL::sql*> queue_type;
+typedef std::queue<sql::sql*> queue_type;
 
 static queue_type bench_warmers;
 

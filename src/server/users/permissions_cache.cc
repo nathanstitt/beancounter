@@ -69,23 +69,23 @@ permissions_cache::read_perms(){
 
 	std::vector<perm_st*> v_perms;
 	typedef utils::tuple<
-		SQL::TABLES::permissions::id<>,
-		SQL::TABLES::permissions::parent<>,
-		SQL::TABLES::permissions::code<>,
-		SQL::field<utils::str_t > > tuple_type;
+		sql::TABLES::permissions::id<>,
+		sql::TABLES::permissions::parent<>,
+		sql::TABLES::permissions::code<>,
+		sql::field<utils::str_t > > tuple_type;
 
 
-	SQL::TABLES::permissions table;
-	SQL::recordset< tuple_type > rs( table );
+	sql::TABLES::permissions table;
+	sql::recordset< tuple_type > rs( table );
 	
 	rs.field<3>()->set_select_as( "(select code from modules where id=module)" );
 
 	rs.exec();
-	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		SQL::TABLES::permissions::id<> *id = (*row)->field<0>();
-		SQL::TABLES::permissions::parent<> *parent = (*row)->field<1>();
-		SQL::TABLES::permissions::code<> *code = (*row)->field<2>();
-		SQL::field<utils::str_t > *str_code = (*row)->field<3>();
+	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		sql::TABLES::permissions::id<> *id = (*row)->field<0>();
+		sql::TABLES::permissions::parent<> *parent = (*row)->field<1>();
+		sql::TABLES::permissions::code<> *code = (*row)->field<2>();
+		sql::field<utils::str_t > *str_code = (*row)->field<3>();
 
 		assert( id );
 		assert( parent );
@@ -213,16 +213,16 @@ permissions_cache::map_groups(){
 	assert ( groups_hash_.empty() );
 
 	typedef utils::tuple<
-		SQL::TABLES::perm_mappings::grp<>,
-		SQL::TABLES::perm_mappings::perm<> > tuple_type;
+		sql::TABLES::perm_mappings::grp<>,
+		sql::TABLES::perm_mappings::perm<> > tuple_type;
 
-	SQL::TABLES::perm_mappings table;
-	SQL::recordset< tuple_type > rs( table );
+	sql::TABLES::perm_mappings table;
+	sql::recordset< tuple_type > rs( table );
 	rs.exec();
-	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 
-		SQL::TABLES::perm_mappings::grp<> *group = (*row)->field<0>();
-		SQL::TABLES::perm_mappings::perm<> *perm = (*row)->field<1>();
+		sql::TABLES::perm_mappings::grp<> *group = (*row)->field<0>();
+		sql::TABLES::perm_mappings::perm<> *perm = (*row)->field<1>();
 
 		assert( group );
 		assert( perm );

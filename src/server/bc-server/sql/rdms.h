@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef SQL_H_FLAG
-#define SQL_H_FLAG
+#ifndef sql_H_FLAG
+#define sql_H_FLAG
 
 
 #include "bc-server/utils/misc_functors.h"
@@ -36,11 +36,11 @@ extern "C" {
 #include <omniORB4/CORBA.h>
 #include <omniORB4/omniORB.h>
 
-//!  The SQL namespace
+//!  The sql namespace
 /*!
   Holds all resources associated with accessing a RDMS
 */
-namespace SQL {
+namespace sql {
 	
 	//!  The base sql class.
 	/*!
@@ -50,7 +50,7 @@ namespace SQL {
 	  As a general rule the sql_ptr class should only be created on the stack, not heap, as a sql connection will be
 	  leaked if the sql_ptr is not destroyed.
 	  <pre><code>
-	  SQL::sql_ptr sql;
+	  sql::sql_ptr sql;
 	  sql->exec("DELETE from very_important_table");
 	  </pre></code>
 	  This class is meant to be written in a database generic method, so that we 
@@ -224,4 +224,4 @@ namespace SQL {
 
 
   
-#endif // SQL_H_FLAG
+#endif // sql_H_FLAG

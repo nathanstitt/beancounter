@@ -26,7 +26,7 @@ using namespace modules;
 
 entry_i::entry_i( int id ) :
 	savable_i ( "" ),
-	rs( SQL::TABLES::modules() )
+	rs( sql::TABLES::modules() )
 {
 	this->set_id( id );
 }
@@ -34,7 +34,7 @@ entry_i::entry_i( int id ) :
 entry_i::entry_i() :
 	savable_i ( "New Module Entry" ),
 	id_( 0 ),
-	rs( SQL::TABLES::modules() )
+	rs( sql::TABLES::modules() )
 {
 	rs.add_row();
 	this->read_values();

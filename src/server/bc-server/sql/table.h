@@ -18,13 +18,13 @@
  */
 
 
-#ifndef _SQL_TABLE_H_
-#define _SQL_TABLE_H_
+#ifndef _sql_TABLE_H_
+#define _sql_TABLE_H_
 
 #include <iostream>
 #include <string>
 
-namespace SQL {
+namespace sql {
 	//! table class, basically a wrapper around std::string at present
 	class table {
 	public:
@@ -39,6 +39,6 @@ namespace SQL {
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, SQL::table& tb );
+std::ostream & operator << ( std::ostream& out_stream, sql::table& tb );
 
-#endif // _SQL_TABLE_H_
+#endif // _sql_TABLE_H_

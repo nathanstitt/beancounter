@@ -28,7 +28,7 @@ extern omni_thread::key_t key;
 using namespace USERS;
 
 user_i::user_i( int id ) : 
-	rs( SQL::TABLES::users() )
+	rs( sql::TABLES::users() )
 {
 	this->set_id( id );
 }
@@ -37,7 +37,7 @@ user_i::user_i( int id ) :
 user_i::user_i() : 
 	id_( 0 ),
 	savable_i( "New User" ),
-	rs( SQL::TABLES::users() )
+	rs( sql::TABLES::users() )
 {
 	rs.add_row();
 	this->read_values();

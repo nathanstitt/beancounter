@@ -18,13 +18,13 @@
  */
 
 
-#ifndef _SQL_BASE_FIELD_H_
-#define _SQL_BASE_FIELD_H_
+#ifndef _sql_BASE_FIELD_H_
+#define _sql_BASE_FIELD_H_
 
 #include <string>
 #include <omnithread.h>
 
-namespace SQL {
+namespace sql {
 	class base_field {
 	public:
 		//! return copy of ourselves
@@ -86,6 +86,6 @@ namespace SQL {
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, SQL::base_field& f );
+std::ostream & operator << ( std::ostream& out_stream, sql::base_field& f );
 
-#endif // _SQL_BASE_FIELD_H_
+#endif // _sql_BASE_FIELD_H_

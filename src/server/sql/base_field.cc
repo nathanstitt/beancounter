@@ -20,7 +20,7 @@
 #include "bc-server/sql/base_field.h"
 #include "bc-server/utils/log.h"
 
-SQL::base_field::base_field(const char* name,
+sql::base_field::base_field(const char* name,
 			    const char* table ) :
 	name_(name),
 	table_name_(table),
@@ -29,7 +29,7 @@ SQL::base_field::base_field(const char* name,
 
 }
 
-SQL::base_field::base_field() :
+sql::base_field::base_field() :
 	name_(""),
 	table_name_(""),
 	is_set_( false )
@@ -37,18 +37,18 @@ SQL::base_field::base_field() :
 
 }
 
-SQL::base_field*
-SQL::base_field::clone() const {
+sql::base_field*
+sql::base_field::clone() const {
 	return new base_field( *this );
 }
 
-SQL::base_field*
-SQL::base_field::create() const {
+sql::base_field*
+sql::base_field::create() const {
 	return new base_field( *this );
 }
 
 
-SQL::base_field::base_field( const SQL::base_field &ptr ) : 
+sql::base_field::base_field( const sql::base_field &ptr ) : 
 	name_(ptr.name_),
 	table_name_(ptr.table_name_),
 	is_set_( ptr.is_set_ ),
@@ -58,8 +58,8 @@ SQL::base_field::base_field( const SQL::base_field &ptr ) :
 }
 
 
-const SQL::base_field&
-SQL::base_field::operator=(const SQL::base_field& ptr){
+const sql::base_field&
+sql::base_field::operator=(const sql::base_field& ptr){
 	name_ = ptr.name_;
 	table_name_ = ptr.table_name_;
 	is_set_ = ptr.is_set_;
@@ -68,30 +68,30 @@ SQL::base_field::operator=(const SQL::base_field& ptr){
 }
 
 void
-SQL::base_field::lock(){
+sql::base_field::lock(){
 	value_mutex_.lock();
 }
 
 
 void
-SQL::base_field::unlock(){
+sql::base_field::unlock(){
 	value_mutex_.unlock();
 }
 
 
 
 const char*
-SQL::base_field::name() const{
+sql::base_field::name() const{
 	return name_;
 }
 
 const char*
-SQL::base_field::table_name() const{
+sql::base_field::table_name() const{
 	return table_name_;
 }
 
 void
-SQL::base_field::string_set(const std::string& value ){
+sql::base_field::string_set(const std::string& value ){
 	value_mutex_.lock();
 	if ( ! is_set_ ) {
 		orig_value_ = value;
@@ -102,42 +102,42 @@ SQL::base_field::string_set(const std::string& value ){
 }
 
 std::string
-SQL::base_field::string_get() const {
+sql::base_field::string_get() const {
 	return this->string_curval();
 }
 
 bool
-SQL::base_field::is_set() const {
+sql::base_field::is_set() const {
 	return is_set_;
 }
 
 void
-SQL::base_field::set_is_set( bool val ){
+sql::base_field::set_is_set( bool val ){
 	is_set_ = val;
 }
 
 bool
-SQL::base_field::is_modified() const{
+sql::base_field::is_modified() const{
 	return	( this->string_curval() != orig_value_ );
 }
 
 
 std::string
-SQL::base_field::final(){
+sql::base_field::final(){
 	is_set_ = false;
 	orig_value_ = this->string_curval();
 	return orig_value_;
 }
 
 std::string
-SQL::base_field::operator=(const std::string& value){
+sql::base_field::operator=(const std::string& value){
 	this->string_set(value);
 	return value;
 }
 
 
 std::string
-SQL::base_field::select_as(){
+sql::base_field::select_as(){
 	if ( select_as_.empty() ) {
 		return  name_;
 	} else {
@@ -146,37 +146,37 @@ SQL::base_field::select_as(){
 }
 
 bool
-SQL::base_field::set_select_as( const std::string& value ){
+sql::base_field::set_select_as( const std::string& value ){
 	select_as_ = value;
 	return true;
 }
 
 void
-SQL::base_field::unset_observe() {
+sql::base_field::unset_observe() {
 	this->unset_observeing_field();
 }
 
-SQL::base_field::~base_field(){
+sql::base_field::~base_field(){
 
 }
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::base_field& f ){
+operator << ( std::ostream& out_stream, sql::base_field& f ){
         out_stream << f.string_get();
         return out_stream;
 }
 
 void
-SQL::base_field::unset_observeing_field(){
+sql::base_field::unset_observeing_field(){
 	assert ( false );
 }
 
 void
-SQL::base_field::set_string_value( const std::string& value ){
+sql::base_field::set_string_value( const std::string& value ){
 	assert ( false );
 }
 
 std::string
-SQL::base_field::string_curval() const {
+sql::base_field::string_curval() const {
 	assert ( false );
 }

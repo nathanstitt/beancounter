@@ -21,26 +21,26 @@
 #include "bc-server/sql/recordset.h"
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/commas.h"
-using namespace SQL;
+using namespace sql;
 
-recordset::recordset( const SQL::table& table, 
-		      SQL::row_container &row,
-		      const SQL::base_field *where )
+recordset::recordset( const sql::table& table, 
+		      sql::row_container &row,
+		      const sql::base_field *where )
 {
-	SQL::sql_ptr sql;
-	SQL::commas comma;
+	sql::sql_ptr sql;
+	sql::commas comma;
 	(*sql) << "select ";
-	for ( SQL::row_container::const_iterator it = row.begin(); row.end() != it; it++ ) {
+	for ( sql::row_container::const_iterator it = row.begin(); row.end() != it; it++ ) {
 		(*sql) << comma  << (*it)->select_as();
 	}
-	std::list<SQL::row_container*>::value_type ba;
+	std::list<sql::row_container*>::value_type ba;
 
 	(*sql) << " from " << table.table_name();
 
 	if ( where )
-		(*sql) << " where " << where->name() << " = " << SQL::sql::quote( where->string_get() );
+		(*sql) << " where " << where->name() << " = " << sql::sql::quote( where->string_get() );
 
-	sql->select<std::list<SQL::row_container*>, SQL::row_container > ( container_, row );
+	sql->select<std::list<sql::row_container*>, sql::row_container > ( container_, row );
 }
 
 

@@ -79,24 +79,24 @@ namespace USERS {
 	
 		// various database fields used
 		typedef utils::tuple<
-			SQL::TABLES::users::last_login<TYPES::date_obj_i>,
-			SQL::TABLES::users::created_on<TYPES::date_obj_i>,
-			SQL::TABLES::users::login<TYPES::string_obj_i>,
-			SQL::TABLES::users::disabled<TYPES::boolean_obj_i>,
-			SQL::TABLES::users::password<TYPES::string_obj_i>
+			sql::TABLES::users::last_login<TYPES::date_obj_i>,
+			sql::TABLES::users::created_on<TYPES::date_obj_i>,
+			sql::TABLES::users::login<TYPES::string_obj_i>,
+			sql::TABLES::users::disabled<TYPES::boolean_obj_i>,
+			sql::TABLES::users::password<TYPES::string_obj_i>
 		> tuple_type;
 
-		SQL::recordset<tuple_type> rs;
-		SQL::row<tuple_type> *row;
+		sql::recordset<tuple_type> rs;
+		sql::row<tuple_type> *row;
 
- 		SQL::TABLES::users::id<> where_;
- 		SQL::TABLES::users::users_seq<> sequence_;
+ 		sql::TABLES::users::id<> where_;
+ 		sql::TABLES::users::users_seq<> sequence_;
 
- 		SQL::TABLES::users::last_login<TYPES::date_obj_i> 	*last_login_;
- 		SQL::TABLES::users::created_on<TYPES::date_obj_i> 	*created_on_;
- 		SQL::TABLES::users::login<TYPES::string_obj_i> 		*login_;
- 		SQL::TABLES::users::disabled<TYPES::boolean_obj_i> 	*disabled_;
- 		SQL::TABLES::users::password<TYPES::string_obj_i> 	*password_;
+ 		sql::TABLES::users::last_login<TYPES::date_obj_i> 	*last_login_;
+ 		sql::TABLES::users::created_on<TYPES::date_obj_i> 	*created_on_;
+ 		sql::TABLES::users::login<TYPES::string_obj_i> 		*login_;
+ 		sql::TABLES::users::disabled<TYPES::boolean_obj_i> 	*disabled_;
+ 		sql::TABLES::users::password<TYPES::string_obj_i> 	*password_;
 	};
 }
 

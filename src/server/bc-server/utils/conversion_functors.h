@@ -18,7 +18,7 @@
  */
 
 /**
- * @brief  holds various conversion functors, primarily for use in the SQL::field class
+ * @brief  holds various conversion functors, primarily for use in the sql::field class
  */
 
 

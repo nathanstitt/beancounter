@@ -62,10 +62,10 @@ void
 group_cache::load_groups(){
 	group_hash_.clear();
 
-	SQL::TABLES::groups table;
-	SQL::recordset< utils::tuple< SQL::TABLES::groups::id<> > > rs( table );
+	sql::TABLES::groups table;
+	sql::recordset< utils::tuple< sql::TABLES::groups::id<> > > rs( table );
 	rs.exec();
-	for ( SQL::recordset< utils::tuple< SQL::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+	for ( sql::recordset< utils::tuple< sql::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
 		USERS::group_i *entry = new USERS::group_i( (*row)->field<0>()->get() );
 		entry->_add_ref();
 		group_hash_.insert( std::pair<int,group_i*>( entry->curval() , entry ) );
@@ -76,14 +76,14 @@ void
 group_cache::load_user_group_mappings(){
 
 	typedef utils::tuple<
-		SQL::TABLES::user_groups::grp<>,
-		SQL::TABLES::user_groups::usr<>	> tuple_type;
+		sql::TABLES::user_groups::grp<>,
+		sql::TABLES::user_groups::usr<>	> tuple_type;
 
-	SQL::TABLES::user_groups table;
-	SQL::recordset< tuple_type > rs( table );
+	sql::TABLES::user_groups table;
+	sql::recordset< tuple_type > rs( table );
 
 	rs.exec();
-	for ( SQL::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
+	for ( sql::recordset< tuple_type >::iterator row = rs.begin(); rs.end() != row; row++ ){
 
 		group_i *group_obj = this->get_group( (*row)->field<0>()->get() );
 		assert( group_obj );

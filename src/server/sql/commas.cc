@@ -22,7 +22,7 @@
 #include <string>
 #include "bc-server/sql/commas.h"
 
-using namespace SQL;
+using namespace sql;
 
 commas::commas(){
 	times_called_=0;
@@ -49,7 +49,7 @@ commas::reset(){
 }
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::commas &comma ){
+operator << ( std::ostream& out_stream, sql::commas &comma ){
 	out_stream << comma.get();
         return out_stream;
 }
