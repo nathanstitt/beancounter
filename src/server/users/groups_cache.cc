@@ -25,7 +25,7 @@
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/sql/tables/user_groups.h"
 #include "bc-server/sql/recordset.h"
-
+#include "bc-server/users/group.h"
 #include <omnithread.h>
 #include <algorithm>
 
@@ -122,9 +122,9 @@ group_cache::add_group_to_user( int user,group_i* group ){
 }
 
 
-group_cache::users_groups_type
+group_cache::users_groups_type*
 group_cache::cug(){
-	users_groups_type ret_val;
+	users_groups_type *ret_val;
 
  	USERS::current_user *cur_user = USERS::current_user::instance();
 
@@ -132,7 +132,7 @@ group_cache::cug(){
 
  	if ( user ) {
 		omni_mutex_lock l( groups_mutex );
- 		user_hash_type::iterator it = user_hash_.find( user->id() );
+ 		user_hash_type::iterator it = user_hash_.find( user->curval() );
  		if ( user_hash_.end() != it ){
  			ret_val = (*it).second;
  		}

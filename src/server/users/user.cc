@@ -58,10 +58,6 @@ user_i::init_common(){
 	mr.add_field( password_ );
 }
 
-int
-user_i::id(){
-	return id_;
-}
 
 TYPES::date_obj_ptr
 user_i::last_login(){
@@ -129,6 +125,21 @@ CORBA::Boolean
 user_i::sync(){
 	return mr.write_values();
 }
+
+
+int
+user_i::curval(){
+	return id_;
+}
+
+int
+user_i::operator=( int value ){
+	id_ = value;
+	where_.set_value( id_ );
+	mr.get_values(where_);
+	return value;
+}
+
 
 user_i::~user_i(){
 

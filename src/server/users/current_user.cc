@@ -75,7 +75,7 @@ current_user::logout(){
 }
 
 bool
-current_user::login_user(user_i *user){
+current_user::login(user_i *user){
 	omni_mutex_lock l( current_user_mutex );
 	bool ret_val = false;
 	hash_type::iterator it = this->cur_user();

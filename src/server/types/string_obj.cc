@@ -48,9 +48,10 @@ string_obj_i::set (const char* val){
 }
 
 
-void
+std::string
 string_obj_i::operator=(const std::string &value){
 	value_=value;
+	return value;
 }
 
 std::string

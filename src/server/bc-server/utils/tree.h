@@ -20,7 +20,7 @@
 #ifndef _UTILS_TREE_H_
 #define _UTILS_TREE_H_
 
-#include <iostream>
+#include "bc-server/utils/log.h"
 #include "omnithread.h"
 #include <list>
 
@@ -36,14 +36,16 @@ namespace UTILS {
 		typedef typename std::list<tree*>::iterator child_iterator;
 	public:
 
+		//! ctor
 		tree(T value) : value_(value) {
 			parent_ = 0;
 		}
-
+		//! return parent of current node, or 
+		//! NULL if this node is root
 		tree* parent(){
 			return parent_;
 		}
-
+		//! change parent of node to new_parent
 		bool reparent(tree *new_parent){
 			bool ret_val = false;
 			if ( parent_->remove_child( this ) ){
@@ -57,13 +59,13 @@ namespace UTILS {
 			}
 			return ret_val;
 		}
-
+		//! is this node the root of our tree?
 		bool is_root(){
 			// here we rely on the fact that if we
 			// are parent, our parent_ ptr is set to 0
 		       return  ! parent_;
 		}
-
+		//! are we a parent of node?
 		bool is_parent( tree* node ){
 			bool ret_val = false;
 			if ( node == this ) {
@@ -74,17 +76,16 @@ namespace UTILS {
 			return ret_val;
 			
 		}
-
-
-		child_iterator first_child(){
+		//! iterator to first child node
+		child_iterator begin(){
 			return children_.begin();
 		};
-
-		child_iterator last_child(){
+		//! iterator to last child node (end)
+		child_iterator end(){
 			return children_.end();
 		};
 
-
+		//! are we a child of node?
 		bool is_child ( tree* node ){
 			bool ret_val = false;
 			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
@@ -96,11 +97,12 @@ namespace UTILS {
 			return ret_val;
 		}
 
+		//! get value associated with node
 		T value(){
 			return value_;
 		}
 
-	
+		//! add a child to node
 		tree* add_child(T value){
 			// create the child
 			tree<T>* ret_val = new tree<T>(this,value);
@@ -109,20 +111,19 @@ namespace UTILS {
 		}
 
 
-	
-
+		//! return number of children this node has
 		int num_children(){
 			return children_.size();
 		}
 
-
-
+		//! dtor
 		~tree(){
 			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
 				delete (*cur_child);
 			}
 		}
 	private:
+		// do the grunt work of adding child
 		bool add_child( tree* node ){
 			mutex_.lock();
 			children_.push_front(node);
@@ -130,7 +131,7 @@ namespace UTILS {
 			mutex_.unlock();
 			return true;
 		}
-
+		// do the grunt work of removeing a child
 		bool remove_child( tree* node ){
 			mutex_.lock();
 			children_.erase( node->iterator_ );

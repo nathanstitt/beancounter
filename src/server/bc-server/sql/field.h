@@ -118,7 +118,7 @@ namespace SQL {
 		}
 		//! copy ctor
 		field( const field<CONV_FUNC,NOTIFY_OBJ > &ptr ) :
-			base_field( ptr.name() , ptr.table_name() ),
+			base_field( ptr ),
 			notify_( 0 )
 		{
 		}

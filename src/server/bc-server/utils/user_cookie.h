@@ -33,11 +33,13 @@
 
 #include <string>
 
+//! get the users ( hopefully ) unique string identifiying them
 extern std::string get_cookie();
 
 extern bool cookie_interceptor(omni::omniInterceptors::serverReceiveRequest_T::info_T& info);
 
 namespace UTILS {
+	//! class to hold our per thread data for putting the cookie string into
 	struct user_cookie : public omni_thread::value_t {
 		user_cookie(const char * const client);
 		virtual ~user_cookie();

@@ -53,10 +53,6 @@ entry_i::entry_i() :
 	mr.set_sequence(sequence_);
 }
 
-int
-entry_i::id(){
-	return id_;
-}
 
 
 CORBA::Boolean
@@ -99,10 +95,16 @@ entry_i::description(){
 }
 
 int
-entry_i::operator = (int val){
-	id_=val;
+entry_i::operator = (int id){
+	id_=id;
 	mr.get_values(where_);
 	this->set_label( name_.get() );
+	return id;
+}
+
+int
+entry_i::curval(){
+	return id_;
 }
 
 entry_i::~entry_i(){

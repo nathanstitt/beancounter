@@ -37,33 +37,40 @@ namespace USERS {
 			public TYPES::savable_i
 	{
 	public:
+		//! create object with values taken from database key id
 		group_i( int id );
+		//! create blank object
 		group_i();
-
+		//! return name of group
 		TYPES::string_obj_ptr name();
+		//! return description of group
 		TYPES::string_obj_ptr description();
+		//! return users belonging to group
 		USERS::users_seq* users_belonging();
-
 		//! list of permissions this group holds 
 		PERMISSIONS::permissions_seq* permissions_granted();
-
+		//! add user to group
 		CORBA::Boolean add_user(USERS::user_ptr user);
-
+		//! remove user from group
 		CORBA::Boolean del_user(USERS::user_ptr user);
-
+		//! save object state to database
 		virtual CORBA::Boolean sync();
+		//! return current value of database id
 		virtual int curval();
-		int operator=( int value );
+		//! set object state to refer to database key id
+		int operator=( int id );
+		//! dtor
 		virtual ~group_i();
 	private:
+		// utility method to initialize state
 		void init_common();
 		int id_;
+		// sql database stuff
 		SQL::managed_row mr;
 		SQL::TABLES::groups::groups_seq<> sequence_;
 		SQL::TABLES::groups::id<> where_;
 		SQL::TABLES::groups::name<TYPES::string_obj_i> name_;
 		SQL::TABLES::groups::description<TYPES::string_obj_i> description_;
-
 	};
 
 

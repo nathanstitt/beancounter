@@ -139,11 +139,11 @@ group_i::curval(){
 }
 
 int
-group_i::operator=( int value ){
-	id_ = value;
+group_i::operator=( int id ){
+	id_ = id;
 	where_.set_value( id_ );
 	mr.get_values(where_);
-	return value;
+	return id;
 }
 
 

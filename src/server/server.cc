@@ -42,7 +42,8 @@
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
 #include "bc-server/users/user.h"
-
+#include "bc-server/users/current_user.h"
+#include "bc-server/permissions/cache.h"
 
 
 
@@ -100,18 +101,24 @@ int main(int argc, char **argv)
 		status = init_shutdown_thread();
 	}
 
-	
 
- 	MODULES::entries_i *en = new MODULES::entries_i;
+	// 	MODULES::entries_i *en = new MODULES::entries_i;
 
- 	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
+	// 	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
 //MODULES::entry_i *entry = new MODULES::entry_i(1);
 
-	MODULES::cache *cache = MODULES::cache::instance();
+//	MODULES::cache *cache = MODULES::cache::instance();
 
 	if ( status ) {
 		status = init_corba( argc,argv );
 	}
+
+
+	PERMISSIONS::cache *pc = PERMISSIONS::cache::instance();
+	USERS::user_i *user = new USERS::user_i(1);
+	user->_add_ref();
+	USERS::current_user *cu = USERS::current_user::instance();
+	cu->login( user );
 
 	return ! status;
 

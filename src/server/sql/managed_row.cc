@@ -50,19 +50,20 @@ managed_row::add_field( SQL::base_field &field ) {
 bool
 managed_row::get_values( SQL::base_field &where ){
 	bool ret_val = false;
-	where_=&where;
-	SQL::commas comma;
-	SQL::sql_ptr sql;
-	(*sql) << "select ";
-	for ( iterator *field = first_field_; field ; field=field->next ){
-		(*sql) << comma <<  field->field->select_as();
+	if ( first_field_ ) {
+		where_=&where;
+		SQL::commas comma;
+		SQL::sql_ptr sql;
+		(*sql) << "select ";
+		for ( iterator *field = first_field_; field ; field=field->next ){
+			(*sql) << comma <<  field->field->select_as();
+		}
+		
+		(*sql) << " from " << where_->table_name() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
+		
+		iterator it = *first_field_;
+		ret_val = sql->select_one< iterator >( it );
 	}
-
-	(*sql) << " from " << where_->table_name() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
-
-	iterator it = *first_field_;
-	ret_val = sql->select_one< iterator >( it );
-
 	return ret_val;
 }
 

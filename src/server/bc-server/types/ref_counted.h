@@ -31,18 +31,27 @@
 namespace TYPES {
 	class ref_counted_i :
 		public virtual POA_TYPES::ref_counted
-	//		public PortableServer::RefCountServantBase
 	{
 	public:
+		//! destroy instance 
+		//! ( remove from POA )
 		virtual void destroy();
+		//! dtor
 		virtual ~ref_counted_i();
+		//! increment reference count. 
+		//! Unlike the 'real' RefCountServantBase,
+		//! This needs  to be called if you wish
+		//! to retain a pointer to object, as
+		//! our reference count starts out a 0
 		void _add_ref();
+		//! remove reference, once count
+		//! drops to zero, will delete
 		void _remove_ref();
 	protected:
 		ref_counted_i();
 	private:
 		ref_counted_i( const ref_counted_i & );
-		ref_counted_i& operator=  (   const ref_counted_i & );
+		ref_counted_i& operator=( const ref_counted_i & );
 		int count_;
 		omni_mutex count_mutex_;
 	  };

@@ -29,10 +29,6 @@ namespace MODULES {
 	//! class cache, holds instances off all modules registered with the system
 	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
-		cache();
-		~cache();
-		entry_i* find_module(  const std::string& code );
-
 		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > entries_cache_t;
 		entries_cache_t entries_cache_;
 	public:
@@ -47,6 +43,7 @@ namespace MODULES {
 		//! needed to keep shoddy memory leak detectors happy
 		void shutdown();
 
+		//! insert all entries into container
 		template <class T>
 		bool all_entries( T &container ) {
 			for ( entries_cache_t::iterator it = entries_cache_.begin();
@@ -54,6 +51,15 @@ namespace MODULES {
 				*container++ =  (*it).second;
 			}
 		}
+	private:
+		cache();
+		~cache();
+		// find and return module represented by code,
+		// returns NULL if not found
+		entry_i* find_module(  const std::string& code );
+
+		
+
 	};
 }
 

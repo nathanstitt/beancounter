@@ -54,9 +54,10 @@ boolean_obj_i::set (CORBA::Boolean val){
 	return ret_val;
 }
 
-void
+CORBA::Boolean
 boolean_obj_i::operator=(const CORBA::Boolean value){
 	value_=value;
+	return value;
 }
 
 

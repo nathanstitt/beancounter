@@ -53,9 +53,10 @@ long_obj_i::get (){
 
 
 
-void
+CORBA::Long
 long_obj_i::operator=(const CORBA::Long value){
 	value_=value;
+	return value;
 }
 
 CORBA::Long

@@ -35,11 +35,13 @@ namespace TYPES {
 		boolean_obj_i( CORBA::Boolean val,
 			       const std::string& label="Yes/No" );
 		boolean_obj_i( const std::string& label="Yes/No" );
-
+		//! get value
 		CORBA::Boolean get();
+		//! set value
 		virtual bool set(CORBA::Boolean val);
-
-		void operator=(const CORBA::Boolean value);
+		//! assign value
+		CORBA::Boolean operator=(const CORBA::Boolean value);
+		
 		CORBA::Boolean curval();
 		virtual ~boolean_obj_i();
 	private:

@@ -18,45 +18,49 @@
  */
 
 
-#ifndef __USERS_GROUP_CACHE_H__
-#define __USERS_GROUP_CACHE_H__
+#ifndef _USERS_GROUP_CACHE_H_
+#define _USERS_GROUP_CACHE_H_
 
 #include <map>
 #include <vector>
-#include "bc-server/users/group.h"
+
 #include "bc-server/utils/hash_map.h"
 
 //#include "bc-server/users/current-user.hh"
 
 namespace USERS{
+	class group_i;
 	class group_cache {
 	public:
-		typedef gnu::hash_map<int,group_i*, gnu::hash<int>,gnu::equal_to<int> > group_hash_type;
-		typedef std::vector<group_i*>* users_groups_type;
-		typedef gnu::hash_map<int,users_groups_type, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
+		typedef std::vector<group_i*> users_groups_type;
+		//! return single instance of singleton
 		static group_cache* instance();
-		users_groups_type cug();
+		//! get all groups currently logged in user belongs to
+		users_groups_type* cug();
+		//! get group represented by database id
 		group_i* get_group( int id );
+		//! return all groups known to system
 		std::vector<group_i*> all_groups();
 	private:
+		// hash to hold mapping of user id -> groups they belong to
+		typedef gnu::hash_map<int,users_groups_type*, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
+		// has to hold mapping of database id -> group
+		typedef gnu::hash_map<int,group_i*, gnu::hash<int>,gnu::equal_to<int> > group_hash_type;
+		// load all groups from database
 		void load_groups();
+		// load user to group mappings
 		void load_user_group_mappings();
-
-		group_hash_type group_hash_;
-
-		user_hash_type user_hash_;
-
-		group_cache();
+		// add group to user
 		bool add_group_to_user( int user,group_i* group );
-
-
+		// hashes
+		group_hash_type group_hash_;
+		user_hash_type user_hash_;
+		// ctor
+		group_cache();
+		// disallow copies
+		group_cache( const group_cache& );
 	};
 }
 
 
-
-
-
-
-
-#endif //  __USERS_GROUP_CACHE_H__
+#endif //  _USERS_GROUP_CACHE_H_

@@ -30,13 +30,11 @@ recordset::recordset( const SQL::table& table,
 	SQL::sql_ptr sql;
 	SQL::commas comma;
 	(*sql) << "select ";
-	for ( SQL::row_container::const_iterator it = row.begin();
-	      it != row.end();
-	      it++ ) {
-		(*sql) << comma << (*it)->select_as();
+	for ( SQL::row_container::const_iterator it = row.begin(); row.end() != it; it++ ) {
+		(*sql) << comma  << (*it)->select_as();
 	}
 	std::list<SQL::row_container*>::value_type ba;
-	//	ba = 2342;
+
 	(*sql) << " from " << table.table_name();
 
 	if ( where )

@@ -29,7 +29,7 @@ namespace SQL {
 	public:
 		//! ctor, sets name
 		table( const std::string& name);
-		// return table name
+		//! return table name
 		std::string table_name() const;
 		//! ctor
 		virtual ~table();

@@ -29,15 +29,18 @@ namespace TYPES {
 	class short_obj_i : public virtual POA_TYPES::short_obj,
 			    public TYPES::base_i {
 	public:
+		
 		short_obj_i( CORBA::Short value,
 			     const std::string& label="Small Number" );
 
 		short_obj_i( const std::string& label="Small Number" );
-
+		//! set value
 		virtual bool set(const CORBA::Short val);
+		//! get value
 		virtual CORBA::Short get();	
- 
-		void operator=(const CORBA::Short value);
+		//! assign value to value
+		CORBA::Short operator=(const CORBA::Short value);
+		//! get current value
 		CORBA::Short curval();
 		virtual ~short_obj_i();
 	private:

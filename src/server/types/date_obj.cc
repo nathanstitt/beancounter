@@ -72,9 +72,10 @@ date_obj_i::default_format() {
 }
 
 
-void
+CORBA::Long
 date_obj_i::operator=(const CORBA::Long value){
 	value_=value;
+	return value;
 }
 
 

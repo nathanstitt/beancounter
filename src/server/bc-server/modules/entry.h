@@ -36,18 +36,10 @@ namespace MODULES {
         {
         public:
 		//! ctor, initialize from database id id
-		/** 
-		 * @param id database id value
-		 */
 		 entry_i( int id );
 
 		 //! ctor, will create new row unless set later with operator=
 		 entry_i();
-
-		/** 
-		* @return id column that object corresponds to
-		*/
-		int id();
 
 		//! return if module is active or not
 		CORBA::Boolean is_active();
@@ -62,19 +54,18 @@ namespace MODULES {
 		//! description of module
                 virtual TYPES::string_obj_ptr description();
 		//! set module to correspond to database id given by val
-		int operator = (int val);
-
+		int operator = (int id);
+		//! return current value of database id
+		int curval();
+		//! dtor
 		virtual ~entry_i();
-
         private:
                 int id_;
 		bool is_active_;
 		SQL::managed_row mr;
-
 	
 		SQL::TABLES::modules::id<> where_;
 		SQL::TABLES::modules::modules_seq<> sequence_;
-
 		SQL::TABLES::modules::code<> code_;
 		SQL::TABLES::modules::name<TYPES::string_obj_i> name_;
 		SQL::TABLES::modules::description<TYPES::string_obj_i> description_;

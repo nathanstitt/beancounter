@@ -33,11 +33,13 @@ namespace TYPES {
 			    const std::string& label="Large Number" );
 
 		long_obj_i( const std::string& label="Large Number" );
-
+		//! get value
 		virtual bool set(const CORBA::Long val);
+		//! set value
 		virtual CORBA::Long get();
-
-		void operator=(const CORBA::Long value);
+		//! assignment operator
+		CORBA::Long operator=(const CORBA::Long value);
+		//! return current value
 		CORBA::Long curval();
 		virtual ~long_obj_i();
 	private:

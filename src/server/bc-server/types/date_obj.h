@@ -48,8 +48,8 @@ namespace TYPES {
 
 		//! retrieve in default format YYYY-MM-DD
 		virtual char* default_format();
-
-		void operator=(const CORBA::Long value);
+		//! assignment operator
+		CORBA::Long operator=(const CORBA::Long value);
 		CORBA::Long curval();
 		virtual ~date_obj_i();
 	private:

@@ -40,8 +40,7 @@ namespace USERS {
 	public:
 		user_i( int id );
 		user_i();
-		//! id of database row user represents
-		int id();
+
 		//! Date user last logged in
 		virtual TYPES::date_obj_ptr last_login();
 		//! Date account was created.
@@ -61,6 +60,10 @@ namespace USERS {
 		virtual USERS::groups_seq* groups();
 		//! save object state to database
 		virtual CORBA::Boolean sync();
+
+		virtual int curval();
+		int operator=( int value );
+
 		virtual ~user_i();
 	private:
 

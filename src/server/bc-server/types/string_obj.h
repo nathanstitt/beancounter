@@ -39,7 +39,7 @@ namespace TYPES {
 		//! set string
 		virtual bool set( const char* val );
 		//! set string to value
-		void operator=(const std::string &value);
+		std::string operator=(const std::string &value);
 		//! return current value of string
 		std::string curval();
 		//! dtor

@@ -11,6 +11,7 @@ LDFLAGS = -export-dynamic
 
 LDADD = \
 modules/libmodules.a \
+permissions/libpermissions.a \
 users/libusers.a \
 types/libtypes.a \
 sql/libsql.a \

@@ -18,7 +18,7 @@
  */
 
 #include "bc-server/sql/base_field.h"
-
+#include "bc-server/utils/log.h"
 
 SQL::base_field::base_field(const char* name,
 			    const char* table ) :
@@ -40,7 +40,8 @@ SQL::base_field::base_field() :
 SQL::base_field::base_field( const SQL::base_field &ptr ) : 
 	name_(ptr.name_),
 	table_name_(ptr.table_name_),
-	is_set_( ptr.is_set_ )
+	is_set_( ptr.is_set_ ),
+	select_as_ ( ptr.select_as_)
 {
 
 };
@@ -117,7 +118,7 @@ SQL::base_field::operator=(const std::string& value){
 std::string
 SQL::base_field::select_as(){
 	if ( select_as_.empty() ) {
-		return name_;
+		return  name_;
 	} else {
 		return select_as_;
 	}

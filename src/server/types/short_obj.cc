@@ -58,9 +58,10 @@ short_obj_i::set(const CORBA::Short val){
 }
 
 
-void
+CORBA::Short
 short_obj_i::operator=(const CORBA::Short value){
 	value_=value;
+	return value;
 }
 
 CORBA::Short

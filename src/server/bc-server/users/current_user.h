@@ -36,23 +36,34 @@
 
 namespace USERS {
 	class current_user {
+	public:
+		//! return single instance of singlton class
+		static current_user* instance();
+		//! return user that is currently logged in
+		user_i* user();
+		//! logout user
+		bool logout();
+		//! login user
+		bool login(user_i *user);
+		//! reclaim lost entries from misbehaved clients that
+		//! fail to call logout before disconnecting
+		void reclaim_entries();
+	private:
+		// struct to hold info on user login time
 		struct login_info {
 			login_info();
 			time_t login_time;
 			user_i *user;
 		};
+		// has defintiion
 		typedef gnu::hash_map< std::string, login_info, UTILS::str_hash> hash_type;
-	public:
-		static current_user* instance();
-		user_i* user();
-		bool logout();
-		bool login_user(user_i *user);
-		void reclaim_entries();
-	private:
-		hash_type::iterator cur_user();
-		current_user();
-		current_user( const current_user& );
 		hash_type users_hash_;
+		// current user
+		hash_type::iterator cur_user();
+		// ctor
+		current_user();
+		// dissallow copy
+		current_user( const current_user& );
 	};
 }
 
