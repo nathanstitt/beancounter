@@ -132,14 +132,13 @@ namespace SQL {
 
 		//! place values from first row selected by sqlstmt into container
 		template <class T>
-		int select_one( T container ) {
+		int select_one( T &container ) {
 			int num_vals = 0;
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
 				if ( PQntuples(res) ) {
 					for ( ; num_vals < PQnfields(res); num_vals++){
 						*container++ =  PQgetvalue(res, 0, num_vals );
-						//container.insert( container.end() , PQgetvalue(res, 0, num_vals ) );
 					}
 				}
 			}
@@ -149,7 +148,7 @@ namespace SQL {
 
 		//! place values from all rows selected by sqlstmt into containers
 		template <class T1, class T2 >
-		std::pair<int,int> select( T1& container ) {
+		std::pair<int,int> select( T1 &container ) {
 			int num_vals = 0;
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			int x = 0;

@@ -17,10 +17,12 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_INT_FIELD_H_
-#define _SQL_INT_FIELD_H_
+#ifndef _SQL_NOTIFYING_FIELD_H_
+#define _SQL_NOTIFYING_FIELD_H_
 
 #include "bc-server/sql/field.h"
+#include <omnithread.h>
+
 
 namespace SQL {
 
@@ -35,9 +37,12 @@ namespace SQL {
 				 const char* table,
 				 notify_obj* notify=0 ) :
 			field(name,table),
-			value_(0),
-			is_set_(false),
+			count_( new unsigned int(1) ),
+			count_mutex_( new omni_mutex ),
 			notify_(notify)
+			value_(0),
+			is_set(false)
+
 		{
 			if ( notify_ ){
 				notify_->set_field( this );
@@ -46,14 +51,53 @@ namespace SQL {
 
 		notifying_field( notify_obj* notify=0 ) :
 			field(),
+			count_( new unsigned int(1) ),
+			count_mutex_( new omni_mutex ),
 			notify_(notify),
 			value_(0),
-			is_set_(false)
+			is_set(false)
 		{
 			if ( notify_ ){
 				notify_->set_field( this );
 			}
+		}
+		
+		notifying_field( notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC > const &ptr ) :
+			field(ptr.name,ptr.table),
+			count_( ptr.count_ ),
+			count_mutex_( ptr.count_mutex_ ),
+			notify_( ptr.notify_ ),
+			value_( ptr.value_ ),
+			is_set( ptr.is_set )
 			
+		{
+			count_mutex->lock();
+			(*count_) += 1;
+			count_mutex->unlock();
+			
+		
+		}
+
+		notifying_field & operator=(const notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC >& ptr){
+			count_mutex_->lock();
+			if (count_ && --(*count_)==0) {
+				count_mutex_->unlock();
+				delete count_;
+				delete count_mutex_;
+				if ( notify_ ) {
+					notify_->unset_field();
+				}
+			} else {
+				count_mutex_->unlock();
+			}
+			
+			name_ = ptr.name_;
+			table_ = ptr.table_;
+			count_ = ptr.count_;
+			count_mutex_ = ptr.count_mutex_;
+			notify_ = ptr.notify_;
+			value_ = ptr.value_;
+			is_set =  ptr.is_set;
 		}
 
 		void set_notify( notify_obj* notify){
@@ -66,8 +110,6 @@ namespace SQL {
 			}
 		}
 		
-
-
 		void set( value_type value){
 			// inform base class we were modified
 			this->set_modified( true );
@@ -82,8 +124,17 @@ namespace SQL {
 			return value_;
 		}
 
-		virtual ~notifying_field() { }
+		virtual ~notifying_field() { 
+			if ( notify_ ) {
+				notify_->unset_field();
+			}
+		}
+
 	private:
+		
+
+		unsigned int *count_;
+		omni_mutex *count_mutex_;
 
 		virtual void unset_notifying_field(){
 			notify_=0;
@@ -100,10 +151,12 @@ namespace SQL {
 		TO_STR_FUNC to_string_;
 		FROM_STR_FUNC from_string_;
 
+	
+
 		notify_obj *notify_;
 		value_type value_;
 		bool is_set_;
 	};
 }
 
-#endif // _SQL_INT_FIELD_H_
+#endif // _SQL_NOTIFYING_FIELD_H_

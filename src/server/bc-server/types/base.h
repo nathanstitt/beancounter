@@ -51,7 +51,7 @@ namespace TYPES {
 		virtual ~base_i();
 
 		void set_field( SQL::field *field );
-		void unset_field(); 
+		void unset_field();
 	private:
 		// copy and assignment not allowed
 		base_i(const base_i &);

@@ -22,6 +22,9 @@
 #define __SQL_PTR_H_FLAG__
 
 #include "bc-server/sql/sql.h"
+#include <omnithread.h>
+
+
 
 namespace SQL {
 	class sql;
@@ -32,14 +35,16 @@ namespace SQL {
 		sql_ptr(sql_ptr const &);
 		sql& operator*() const;
 		sql* operator->() const;
-		sql_ptr & operator=(const sql_ptr& ptr);
+	
 		sql* get() const;
 
 		void release();
 		~sql_ptr();
 	private:
+		sql_ptr & operator=(const sql_ptr& ptr);
 		sql *handle_;
 		unsigned int *count_;
+		omni_mutex *count_mutex_;
 	};
 }
 

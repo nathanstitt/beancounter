@@ -23,6 +23,7 @@
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/sql/notifying_field.h"
+#include "bc-server/sql/valued_field.h"
 #include "bc-server/utils/conversion_functors.h"
 
 namespace SQL {
@@ -32,32 +33,46 @@ namespace SQL {
                 class modules : public table {
                 public:
                         modules() : table("modules"){ }
-                        
+
+			class modules_seq : public valued_field<int, UTILS::itostr,UTILS::strtoi > {
+			public:
+				modules_seq() : valued_field<int, UTILS::itostr,UTILS::strtoi >
+				( "modules_seq" ) { }
+				virtual ~modules_seq() { }
+			};
+
 			template <class T>
 			class id : public notifying_field<T,int, UTILS::itostr,UTILS::strtoi > {
 			public:
-				id( T* notify = 0 ) : notifying_field<T,int, UTILS::itostr,UTILS::strtoi >( "id","modules",notify ) { }
+				id( T* notify = 0 ) : notifying_field<T,int, UTILS::itostr,UTILS::strtoi >
+				( "id","modules",notify ) { }
 				virtual ~id() { }
 			};
 
 			template <class T>
 			class code : public notifying_field<T,std::string, UTILS::strtostr, UTILS::strtostr > {
 			public:
-				code( T* notify = 0 ) : notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >( "code","modules",notify ) { }
+				code( T* notify = 0 ) : 
+					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
+				( "code","modules",notify ) { }
 				virtual ~code() { }
 			};
 
 			template <class T>
 			class name : public notifying_field<T,std::string,  UTILS::strtostr, UTILS::strtostr > {
 			public:
-				name( T* notify = 0 ) : notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >( "name","modules",notify ) { }
+				name( T* notify = 0 ) : 
+					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
+				( "name","modules",notify ) { }
 				virtual ~name() { }
 			};
 
 			template <class T>
 			class description : public notifying_field<T,std::string, UTILS::strtostr, UTILS::strtostr > {
 			public:
-				description( T* notify = 0 ) : notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >( "description","modules",notify ) { }
+				description( T* notify = 0 ) : 
+					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
+				( "description","modules",notify ) { }
 				virtual ~description() { }
 			};
 

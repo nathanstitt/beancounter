@@ -202,9 +202,8 @@ sql::handle () {
 
 bool
 sql::release(){
-	if ( in_trans_ ) {
-		this->abort_trans();
-	}
+	this->abort_trans();
+	this->abandon_statement();
 	sql_queue_mutex.unlock();
 	bench_warmers.push( this );
 	sql_queue_mutex.unlock();

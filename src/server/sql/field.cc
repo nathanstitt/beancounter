@@ -40,12 +40,12 @@ SQL::field::field() :
 
 }
 
-const char*
+std::string
 SQL::field::name(){
 	return name_;
 }
 
-const char*
+std::string
 SQL::field::table(){
 	return table_;
 }
@@ -86,11 +86,11 @@ SQL::field::set_modified(bool val){
 
 void
 SQL::field::unset_notify(){
-	this->unset_notifing_field();
+	this->unset_notifying_field();
 }
 
 SQL::field::~field(){
-	this->unset_notify();
+
 }
 
 std::ostream &

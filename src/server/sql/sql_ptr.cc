@@ -18,26 +18,26 @@
  */
 
 #include "bc-server/sql/sql_ptr.h"
-#include <omnithread.h>
 
 using namespace SQL;
 
-static omni_mutex count_mutex;
 
 sql_ptr::sql_ptr() :
 	handle_( SQL::sql::handle() ),
-	count_( new unsigned int(1) )
+	count_( new unsigned int(1) ),
+	count_mutex_( new omni_mutex )
 {
 	assert ( handle_ );
 }
 
 sql_ptr::sql_ptr(sql_ptr const &ptr) :
 	handle_( ptr.handle_ ),
-	count_( ptr.count_ )
+	count_( ptr.count_ ),
+	count_mutex_( ptr.count_mutex_ )
 {
-	count_mutex.lock();
+	count_mutex_->lock();
 	(*count_) += 1;
-	count_mutex.unlock();
+	count_mutex_->unlock();
 }
 
 
@@ -57,25 +57,6 @@ sql_ptr::operator->() const
 
 
 
-
-sql_ptr &
-sql_ptr::operator=( const sql_ptr& ptr)
-{
-	count_mutex.unlock();
-	if (this != &ptr) {
-		if (count_ && --(*count_)==0) {
-			delete count_;
-			handle_->release();
-		}
-		handle_ = ptr.handle_;
-		count_ = ptr.count_;
-		(*count_) += 1;
-	}
-	count_mutex.unlock();
-	return *this;
-}
-
-
 sql*
 sql_ptr::get() const
 {
@@ -91,12 +72,16 @@ sql_ptr::release(){
 
 sql_ptr::~sql_ptr()
 {
-	count_mutex.lock();
+	count_mutex_->lock();
 	if (count_ && --(*count_)==0) {
+		count_mutex_->unlock();
 		delete count_;
+		delete count_mutex_;
 		if ( handle_ ) {
 			handle_->release();
 		}
+	} else {
+		count_mutex_->unlock();
 	}
-	count_mutex.unlock();
+
 }
