@@ -19,7 +19,7 @@
 #ifndef _SQL_TABLES_GROUPS_H_
 #define _SQL_TABLES_GROUPS_H_
 
-
+#include "bc-server/sql/rdms.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
@@ -58,6 +58,22 @@ namespace sql {
                                 virtual groups_seq<T>* clone() const { return new groups_seq<T>( *this );  }
                                 //! create new instance
                                 virtual groups_seq<T>* create() const { return new groups_seq<T>(); }
+
+                        };
+
+
+                        //! field parent
+                        template< typename T = null_observer<utils::int_t> >
+                        struct parent : public field<utils::int_t,T> {
+                                //! ctor
+                                parent() : field<utils::int_t, T >( "parent","groups" ) {
+                                }
+                                //! copy ctor
+                                parent( const parent& ptr) : field<utils::int_t,T >( ptr )  { }
+                                //! clone field instance
+                                virtual parent<T>* clone() const { return new parent<T>( *this );  }
+                                //! create new instance
+                                virtual parent<T>* create() const { return new parent<T>(); }
 
                         };
 

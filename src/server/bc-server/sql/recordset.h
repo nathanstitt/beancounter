@@ -54,10 +54,13 @@ namespace sql {
 		field(){
 			return  &utils::tuples::get<Index>(tuple_);
 		}
-
-		inline bool empty(){
+		inline int size() const {
+			return container_.size();
+		}
+		inline bool empty() const {
 			return container_.empty();
 		}
+
 		bool exec( base_field *where = 0 ){
 			this->free_container();
 

@@ -562,6 +562,7 @@ CREATE TABLE cust_addresses (
 CREATE SEQUENCE groups_seq;
 CREATE TABLE groups (
    id int default nextval('groups_seq'),
+   parent int NOT NULL,
    name text NOT NULL,
    description text NOT NULL,
    PRIMARY KEY (id)
@@ -594,34 +595,6 @@ CREATE TABLE perm_mappings (
    id int default nextval('perm_mappings_seq'),
    grp int NOT NULL,
    perm int NOT NULL,
-   PRIMARY KEY (id)
-);
-
-
-CREATE SEQUENCE log_ojbs_seq;
-CREATE TABLE log_ojbs (
-   id int default nextval('log_ojbs_seq'),
-   ojb_name text NOT NULL,
-   descrip text NOT NULL,
-   PRIMARY KEY (id)
-);
-
-
-CREATE SEQUENCE log_enabled_seq;
-CREATE TABLE log_enabled (
-   id int default nextval('log_enabled_seq'),
-   grp int NOT NULL,
-   log int NOT NULL,
-   PRIMARY KEY (id)
-);
-
-
-CREATE SEQUENCE logs_seq;
-CREATE TABLE logs (
-   id int default nextval('logs_seq'),
-   person int NOT NULL,
-   log int NOT NULL,
-   occured datetime NOT NULL,
    PRIMARY KEY (id)
 );
 
@@ -798,11 +771,12 @@ CREATE TABLE so_item_input (
 CREATE SEQUENCE users_seq;
 CREATE TABLE users (
    id int default nextval('users_seq'),
+   person int NULL,
    login text NOT NULL,
    password text NOT NULL,
    last_login timestamp default now(),
    created_on timestamp default now(),
-   disabled boolean NULL,
+   active_status boolean NULL,
    PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX users_index1 ON users(login);
@@ -826,6 +800,15 @@ CREATE TABLE modules (
    PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX modules_index1 ON modules(code);
+
+
+CREATE SEQUENCE group_admins_seq;
+CREATE TABLE group_admins (
+   id int default nextval('group_admins_seq'),
+   grp int NOT NULL,
+   usr int NOT NULL,
+   PRIMARY KEY (id)
+);
 
 
 ALTER TABLE inv_qty ADD CONSTRAINT inv_qtyitemfk FOREIGN KEY(item) REFERENCES inventory(id) MATCH FULL;
@@ -910,10 +893,6 @@ ALTER TABLE user_groups ADD CONSTRAINT user_groupsusrfk FOREIGN KEY(usr) REFEREN
 ALTER TABLE user_groups ADD CONSTRAINT user_groupsgrpfk FOREIGN KEY(grp) REFERENCES groups(id) MATCH FULL;
 ALTER TABLE perm_mappings ADD CONSTRAINT perm_mappingsgrpfk FOREIGN KEY(grp) REFERENCES groups(id) MATCH FULL;
 ALTER TABLE perm_mappings ADD CONSTRAINT perm_mappingspermfk FOREIGN KEY(perm) REFERENCES permissions(id) MATCH FULL;
-ALTER TABLE log_enabled ADD CONSTRAINT log_enabledgrpfk FOREIGN KEY(grp) REFERENCES groups(id) MATCH FULL;
-ALTER TABLE log_enabled ADD CONSTRAINT log_enabledlogfk FOREIGN KEY(log) REFERENCES log_ojbs(id) MATCH FULL;
-ALTER TABLE logs ADD CONSTRAINT logslogfk FOREIGN KEY(log) REFERENCES log_ojbs(id) MATCH FULL;
-ALTER TABLE logs ADD CONSTRAINT logspersonfk FOREIGN KEY(person) REFERENCES people(id) MATCH FULL;
 ALTER TABLE gl_period_budget ADD CONSTRAINT gl_period_budgetperiodfk FOREIGN KEY(period) REFERENCES gl_periods(id) MATCH FULL;
 ALTER TABLE gl_period_budget ADD CONSTRAINT gl_period_budgetgl_accfk FOREIGN KEY(gl_acc) REFERENCES gl_acc(id) MATCH FULL;
 ALTER TABLE item_cont_mng ADD CONSTRAINT item_cont_mngitemfk FOREIGN KEY(item) REFERENCES inventory(id) MATCH FULL;
@@ -941,6 +920,9 @@ ALTER TABLE inv_flags ADD CONSTRAINT inv_flagsflagfk FOREIGN KEY(flag) REFERENCE
 ALTER TABLE inv_inputs ADD CONSTRAINT inv_inputsitem_idfk FOREIGN KEY(item_id) REFERENCES inventory(id) MATCH FULL;
 ALTER TABLE so_item_input ADD CONSTRAINT so_item_inputinputfk FOREIGN KEY(input) REFERENCES inv_inputs(id) MATCH FULL;
 ALTER TABLE so_item_input ADD CONSTRAINT so_item_inputsonofk FOREIGN KEY(sono) REFERENCES sales_orders(id) MATCH FULL;
+ALTER TABLE users ADD CONSTRAINT userspersonfk FOREIGN KEY(person) REFERENCES people(id) MATCH FULL;
 ALTER TABLE addresses ADD CONSTRAINT addressescountryfk FOREIGN KEY(country) REFERENCES countries(id) MATCH FULL;
 ALTER TABLE permissions ADD CONSTRAINT permissionsparentfk FOREIGN KEY(parent) REFERENCES permissions(id) MATCH FULL;
 ALTER TABLE permissions ADD CONSTRAINT permissionsmodulefk FOREIGN KEY(module) REFERENCES modules(id) MATCH FULL;
+ALTER TABLE group_admins ADD CONSTRAINT group_adminsusrfk FOREIGN KEY(usr) REFERENCES users(id) MATCH FULL;
+ALTER TABLE group_admins ADD CONSTRAINT group_adminsgrpfk FOREIGN KEY(grp) REFERENCES groups(id) MATCH FULL;

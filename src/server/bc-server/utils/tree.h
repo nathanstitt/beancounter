@@ -23,7 +23,7 @@
 #include "bc-server/utils/log.h"
 #include "omnithread.h"
 #include <list>
-
+#include <algorithm>
 
 namespace utils {
 
@@ -38,22 +38,28 @@ namespace utils {
 
 		//! return parent of current node, or 
 		//! NULL if this node is root
-		T* parent(){
+		T* parent_node(){
 			return parent_;
 		}
 
 		//! change parent of node to new_parent
 		bool set_parent( T *new_parent ){
 			bool ret_val = false;
-			if ( parent_->remove_child( this ) ){
-				if (  new_parent->add_child( this ) ){
-					ret_val = true;
-				} else {
-					(*LOG(LOG_ERR,"utils::tree")) << "failed to add child\n";
+			mutex_.lock();
+			T* me = dynamic_cast<T*>(this);
+			if ( me ) {
+				if ( parent_ ){
+					typename std::list<T*>::iterator result = std::find( parent_->children_.begin(), parent_->children_.end(), new_parent );
+					if ( parent_->children_.end() != result ){
+						parent_->children_.erase( result );
+					}
 				}
+				new_parent->children_.push_front( me );
+				ret_val = true;
 			} else {
-				(*LOG(LOG_ERR,"utils::tree")) << "failed remove child\n";
+				(*LOG(LOG_ERR,"utils::tree")) << "we are not of the same type that T was set to ( dynamic_cast failed )\n";
 			}
+			mutex_.unlock();
 			return ret_val;
 		}
 
@@ -128,25 +134,17 @@ namespace utils {
 		// do the grunt work of adding child
 		inline bool add_child( T* node ){
 			mutex_.lock();
-			children_.push_front(node);
-			node->iterator_ = children_.begin();
 			mutex_.unlock();
 			return true;
 		}
 
 		// do the grunt work of removeing a child
 		inline bool remove_child( T* node ){
-			mutex_.lock();
-			children_.erase( node->iterator_ );
-			mutex_.unlock();
-			return true;
 		}
 
 		std::list<T*> children_;
 
 		T *parent_;
-
-		iterator iterator_;
 		omni_mutex mutex_;
 	};
 }

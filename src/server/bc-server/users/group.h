@@ -27,14 +27,15 @@
 #include "bc-server/types/string_obj.h"
 #include "bc-server/types/savable.h"
 #include "bc-server/users/permission.h"
-
+#include "bc-server/utils/tree.h"
 #include <vector>
 #include <string>
 
 namespace users {
 
 	class group_i : public virtual POA_users::group,
-			public types::savable_i
+			public types::savable_i,
+			public utils::tree<group_i>
 	{
 	public:
 		//! create object with values taken from database key id

@@ -18,7 +18,7 @@
  */
 
 #include "bc-server/utils/signals.h"
-#include "bc-server/users/group_cache.h"
+#include "bc-server/users/groups_cache.h"
 #include "bc-server/users/permissions_cache.h"
 #include "bc-server/utils/log.h"
 #include "bc-server/modules/cache.h"
@@ -29,8 +29,8 @@
 #include <pthread.h>
 #include <semaphore.h>
 #include <signal.h>
-
-
+#include <unistd.h>
+#include <stdio.h>
 
 static std::list<utils::callback*> call_backs;
 static omni_mutex call_back_mutex;
@@ -42,6 +42,7 @@ void
 utils::register_callback( const ::utils::callback& call ){
 	omni_mutex_lock l( call_back_mutex );
 	call_backs.push_back( call.clone() );
+	(*LOG(LOG_ERR,"prog_ctrl")) << "added callback for " << call.name() << std::endl;
 }
 
 bool
@@ -57,29 +58,27 @@ utils::initialize_objects::operator()(){
 	
 	}
 
-	if ( ret_val ) { 
-		ret_val = modules::cache::initialize(); 
+	if ( ret_val ) {
+		ret_val = users::permissions_cache::initialize();
+	
 	} else {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "rdms failed to initialize" << std::endl;
-	
 	}
 
 	if ( ret_val ) {
-		ret_val = users::group_cache::initialize();
+		ret_val = users::groups_cache::initialize();
 	} else {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "modules cache failed to initialize" << std::endl;
 	}
 
 
 	if ( ret_val ) {
-		ret_val = users::permissions_cache::initialize();
+		ret_val = modules::cache::initialize();
 	} else {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "group cache failed to initialize" << std::endl;
 	}
 
-	if ( ret_val ) {
-
-	} else {
+	if ( ! ret_val ) {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "permissions cache failed to initialize" << std::endl;
 	}
 
@@ -111,6 +110,7 @@ utils::startup( CORBA::ORB_var &orb_cp ){
 	bool ret_val = true;
 	ret_val = init_shutdown_thread();
 	for ( std::list<callback*>::iterator it = call_backs.begin(); ret_val && ( call_backs.end() != it); it++ ){
+		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call startup handler for " << (*it)->name() << std::endl;
 		if ( ! (*it)->startup() ){
 			(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed to initialize" << std::endl;
 			ret_val = false;
@@ -124,6 +124,7 @@ bool
 utils::hup(){
 	bool ret_val = true;
 	for ( std::list<callback*>::iterator it = call_backs.begin(); ret_val && ( call_backs.end() != it); it++ ){
+		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call HUP handler for " << (*it)->name() << std::endl;
 		if ( ! (*it)->hup() ){
 			(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed HUP" << std::endl;
 			ret_val = false;
@@ -135,10 +136,11 @@ utils::hup(){
 bool
 utils::shutdown(){
 	bool ret_val = true;
-	for ( std::list<callback*>::iterator it = call_backs.begin(); ret_val && ( call_backs.end() != it); it-- ){
-		(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " shutdown called" << std::endl;
+	for ( std::list<callback*>::reverse_iterator it = call_backs.rbegin(); ret_val && ( call_backs.rend() != it); it++ ){
+		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call shutdown handler for " << (*it)->name() << std::endl;
+	
 		if ( ! (*it)->shutdown() ){
-			(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed to shutdown" << std::endl;
+			std::cerr << (*it)->name() << " failed to shutdown" << std::endl;
 			ret_val = false;
 		}
 	}
@@ -167,21 +169,23 @@ void *handler_(void *_)
 {
 	for (;;) {
 		sem_wait(&signal_sem);
+		// do whatever we need to do on SIGHUP (reconfigure, etc.)
 		if (!sem_trywait(&hup_sem)) {
-			utils::hup(); // do whatever you need to do here on SIGHUP (reconfigure, etc.)
+			utils::hup(); 
 		}
+		// catch SIGINT/SIGTERM
 		if (!sem_trywait(&finalize_sem)) {
-			utils::shutdown();
-			// do whatever you need to do here on SIGINT/SIGTERM
 			(*LOG(LOG_NOTICE,"prog_ctrl")) << "shuttting down" << std::endl;
-			(*orb)->shutdown( 1 ); // causes the_orb->run() to return
+			(*orb)->shutdown( false ); // causes the_orb->run() to return
+			utils::shutdown();
 			return(0); // complete this thread
 		}
 	}
 }
 
-void handler(int s) // the signal handler
-{
+// the signal handler
+void
+handler(int s) {
 	if (s == SIGHUP) {
 		sem_post(&hup_sem);
 	} else {

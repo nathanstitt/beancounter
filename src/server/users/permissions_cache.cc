@@ -85,7 +85,7 @@ permissions_cache::callback::name() const {
 
 
 permissions_cache::~permissions_cache(){
-	root_->_remove_ref();
+	delete root_;
 }
 
 // FIXME this is IMHO ugly ass code, but am not
@@ -349,7 +349,7 @@ permissions_cache::add_perm_to_group( const int group_id, permission_i *perm ){
 
 		std::cout << __LINE__ << "\n";
 		
-		users::group_cache *gcache = users::group_cache::instance();
+		users::groups_cache *gcache = users::groups_cache::instance();
 		users::group_i *group = gcache->get_group( group_id );
 
 		// make sure we aren't inserting a dup
@@ -368,7 +368,7 @@ permissions_cache::groups_perms( const int group_id ){
 	if ( groups_hash_.end() != it ){
 		ret_val = (*it).second;
 	} else {
-		users::group_cache *g_cache = users::group_cache::instance();
+		users::groups_cache *g_cache = users::groups_cache::instance();
 		users::group_i* group = g_cache->get_group( group_id );
 		if (group){
 			ret_val = new group_perms_type;
@@ -439,7 +439,7 @@ permissions_cache::check_perm( users::user_i *user,permission_i *perm){
 	bool ret_val = false;
 	
 	// get a reference to our groups_cache singleton class
-	users::group_cache *g_cache = users::group_cache::instance();
+	users::groups_cache *g_cache = users::groups_cache::instance();
 
 	// find all the groups the current user holds
 	std::list<users::group_i*> groups = g_cache->users_groups( user );

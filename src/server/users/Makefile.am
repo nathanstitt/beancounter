@@ -3,7 +3,7 @@ noinst_LIBRARIES = libusers.a
 libusers_a_SOURCES =  \
 user.cc \
 group.cc \
-group_cache.cc \
+groups_cache.cc \
 current_user.cc \
 login.cc \
 permissions_cache.cc \

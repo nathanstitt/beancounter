@@ -18,7 +18,7 @@
  */
 
 #include "bc-server/users/permission.h"
-#include "bc-server/users/group_cache.h"
+#include "bc-server/users/groups_cache.h"
 #include "bc-server/sql/tables/perm_mappings.h"
 #include "bc-server/sql/row.h"
 
@@ -113,7 +113,7 @@ permission_i::perm_code(){
 users::groups_seq * 
 permission_i::groups_having() {
 	users::groups_seq *ret_val = new users::groups_seq;
-	group_cache *g_cache = group_cache::instance();
+	groups_cache *g_cache = groups_cache::instance();
 	sql::tables::perm_mappings table;
 	sql::recordset< utils::tuple< sql::tables::perm_mappings::grp<> > > rs( table );
 	rs.exec();
@@ -178,8 +178,8 @@ permission_ptr
 permission_i::parent() {
 	permission_ptr ret_val = users::permission::_nil();
 	if ( this->parent() ){
-		permission_i *perm = (*it);//dynamic_cast<permission_i*>( this->parent() );
-		ret_val = perm->_this();
+		//		permission_i *perm = (*it);//dynamic_cast<permission_i*>( this->parent() );
+		ret_val = this->parent_node()->_this();
 	}
 	return ret_val;
 }
@@ -197,10 +197,10 @@ permission_i::remove_group_from_children( permission_i *perm,const users::group_
 	bool ret_val = true;
 	for ( utils::tree<permission_i>::iterator ci = perm->begin();
 	      ( perm->end() != ci) && ret_val;  ci++ ) {
-
-		ret_val = (*ci)->value()->remove_group_from_children( (*ci)->value(), group );
-		if ( ret_val )
-			ret_val = (*ci)->value()->del_group(group);
+		ret_val = (*ci)->remove_group_from_children( (*ci), group );
+		if ( ret_val ) {
+			ret_val = (*ci)->del_group(group);
+		}
 	}
 }
 
@@ -254,7 +254,7 @@ permission_i::reparent( permission_ptr parent ){
 		rw.field<0>()->set( parent->id() );
 		where.set( id_ );
 		if ( rw.write_values() ) {
-			ret_val = node_->reparent( parent_perm->node() );
+			ret_val = this->set_parent( parent_perm );
 		}
 	}
 

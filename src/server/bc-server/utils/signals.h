@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _STARTUP_TASKS_H_
-#define _STARTUP_TASKS_H_
+#ifndef _UTILS_SIGNALS_H_
+#define _UTILS_SIGNALS_H_
 
 #include <string>
 #include "bc-corba/beancounter.h"
@@ -48,4 +48,4 @@ namespace utils {
 
 
 
-#endif // _STARTUP_TASKS_H_
+#endif // _UTILS_SIGNALS_H_

@@ -62,11 +62,11 @@ int main(int argc, char **argv)
 	}
 
 	
-	(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
+// 	(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
 
-	std::string crypted = utils::crypt::encrypt( "test" );
+// 	std::string crypted = utils::crypt::encrypt( "test" );
 
-	std::cout << "crypt: " << crypted << " compares " << utils::crypt::compare("test",crypted) << std::endl;
+// 	std::cout << "crypt: " << crypted << " compares " << utils::crypt::compare("test",crypted) << std::endl;
 
 
 // 	if ( init_logging() &&  init_shutdown_thread() ) {
@@ -142,9 +142,6 @@ omni_thread::key_t cookie_key;
 
 bool init_corba(int argc, char **argv){
 
-
-
-
 	try {
 		orb = CORBA::ORB_init(argc, argv, "omniORB4");
 
@@ -191,10 +188,6 @@ bool init_corba(int argc, char **argv){
 			return 1;
 		}
 		
-
-
-
-
 		pman = poa->the_POAManager();
 		pman->activate();
 

@@ -25,7 +25,7 @@
 #include "bc-server/utils/tree.h"
 #include "bc-server/users/permission.h"
 #include "bc-server/users/group.h"
-#include "bc-server/users/group_cache.h"
+#include "bc-server/users/groups_cache.h"
 #include "bc-server/utils/hash_map.h"
 
 #include "bc-corba/beancounter.h"
