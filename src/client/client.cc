@@ -18,7 +18,7 @@
  */
 
 #include "bc-corba/beancounter.h"
-
+#include "bc-client/utils/cb_ptr.h"
 #include <iostream>
 
 static CORBA::Object_ptr getObjectReference(CORBA::ORB_ptr orb);
@@ -26,22 +26,27 @@ static CORBA::Object_ptr getObjectReference(CORBA::ORB_ptr orb);
 int
 main (int argc, char **argv) 
 {
+
 	try {
 		CORBA::ORB_var orb = CORBA::ORB_init(argc, argv, "omniORB4");
 
 		CORBA::Object_var obj = getObjectReference(orb);
 
-		USERS::user_var user_ref = USERS::user::_narrow(obj);
+		USERS::user_ptr user_ref = USERS::user::_narrow(obj);
+
+
+
 		if( CORBA::is_nil( user_ref ) ) {
 			std::cerr << "Can't narrow reference to type user (or it was nil)." << std::endl;
 			return 1;
 		}
 		{
-			TYPES::string_obj_ptr passwd = user_ref->password();
-			CORBA::release( passwd );
+			UTILS::cb_ptr<TYPES::string_obj_ptr> passwd =  user_ref->password();
+			std::cout << passwd->get() << std::endl;
+			//			std::string a;
+			//			std::cin >> a;
 		}
-
-		//passwd->_remove_ref();
+		//		CORBA::release( user_ref );
 		orb->destroy();
 	}
 	catch(CORBA::COMM_FAILURE& ex) {
@@ -63,7 +68,6 @@ main (int argc, char **argv)
 	catch(...) {
 		std::cerr << "Caught unknown exception." << std::endl;
 	}
-
 	return 0;
 }
 

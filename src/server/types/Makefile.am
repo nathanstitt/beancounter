@@ -1,6 +1,7 @@
 noinst_LIBRARIES = libtypes.a
 
 libtypes_a_SOURCES =  \
+ref_counted.cc \
 base.cc \
 savable.cc \
 multi_choice.cc \

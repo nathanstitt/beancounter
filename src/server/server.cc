@@ -30,6 +30,9 @@
 #include "bc-server/types/string_obj.h"
 
 #include <omnithread.h>
+
+#include <pthread.h>
+#include <semaphore.h>
 #include <signal.h>
 
 #include <dlfcn.h>
@@ -39,8 +42,20 @@
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
 #include "bc-server/users/user.h"
+
+
+
+
+
+// Thread specific data
+#include <omnithread.h>
+
+
+#include "bc-server/utils/user_cookie.h"
+
 std::string mem_use ();
 
+omni_thread::key_t cookie_key;
 
 void cleanup (int sig);
 
@@ -48,75 +63,94 @@ static CosNaming::NamingContext_ptr get_context(CORBA::ORB_var orb);
 
 CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_ptr objref, CosNaming::Name& objectName );
 
+bool init_logging();
+bool init_shutdown_thread();
 bool init_corba(int argc, char **argv);
 
-//////////////////////////////////////////////////////////////////////
-//        On startup, the object reference is registered with the
-//        COS naming service. The client uses the naming service to
-//        locate this object.
-//
-//        The name which the object is bound to is as follows:
-//              root  [context]
-//               |
-//              PACKAGE  [context] kind [my_context]
-//               |
-//              Echo  [object]  kind [Object]
-//
-//////////////////////////////////////////////////////////////////////
-
-
-CORBA::ORB_var orb;
+static CORBA::ORB_var orb;
 PortableServer::POA_var poa;
 PortableServer::POAManager_var pman;
 
-void
-cleanup (int sig)
+extern "C" {
+	extern sem_t signal_sem;
+	extern sem_t hup_sem;
+	extern sem_t finalize_sem;
+	extern void *handler_(void *);
+	extern void handler(int);
+};
+
+sem_t signal_sem;
+sem_t hup_sem;
+sem_t finalize_sem;
+
+typedef void 
+( *dynamic_module_func_type )
+	( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
+
+
+int main(int argc, char **argv)
 {
-        if (sig == SIGINT) {
-		pman->deactivate(1,1);
-		poa->destroy(0,0);
-		orb->shutdown(0);
-        }
+
+	bool status = true;
+	if ( status ) {
+		status = init_logging();
+	}
+
+	if ( status ) {
+		status = init_shutdown_thread();
+	}
+
+	
+
+ 	MODULES::entries_i *en = new MODULES::entries_i;
+
+ 	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
+//MODULES::entry_i *entry = new MODULES::entry_i(1);
+
+	MODULES::cache *cache = MODULES::cache::instance();
+
+	if ( status ) {
+		status = init_corba( argc,argv );
+	}
+
+	return ! status;
+
+	
 }
 
 
-typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
+bool
+init_shutdown_thread(){
+	sem_init(&signal_sem, 0, 0);
+	sem_init(&hup_sem, 0, 0);
+	sem_init(&finalize_sem, 0, 0);
+	{
+		pthread_t shutdown_thread;
+		pthread_create(&shutdown_thread, 0, handler_, 0);
+	}
 
+	{
+		struct sigaction action;
+		
+		action.sa_handler = handler;
+		sigemptyset(&action.sa_mask);
+		action.sa_flags = 0;
 
-int
-main(int argc, char **argv)
-{
+		sigaction(SIGHUP, &action, 0);
+		sigaction(SIGINT, &action, 0);
+		sigaction(SIGTERM, &action, 0);
+	}
+	return true;
+}
 
-        struct sigaction sa;
-        /* Initialize the sa structure */
-        sa.sa_handler = cleanup;
-        sigemptyset(&sa.sa_mask);
-        sa.sa_flags = 0;
-
-        /* Set up the signal handlers; remember the old
-           handler for SIGINT so we can restore it later */
-        sigaction(SIGINT, &sa, NULL);
-
-
-
+bool
+init_logging(){
 
 	//	std::ofstream out("log.of"); // Write
-	UTILS::initialize_logging( std::cout, LOG_NOTICE );
+	UTILS::initialize_logging( std::cout, LOG_DEBUG );
 
-	MODULES::entries_i *en = new MODULES::entries_i;
 
-	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
-	//MODULES::entry_i *entry = new MODULES::entry_i(1);
-
-	//MODULES::cache *cache = MODULES::cache::instance();
-
-	
-	
-
-	init_corba( argc,argv );
-	return 0;
-
-	
+	return true;
 }
 
 bool init_corba(int argc, char **argv){
@@ -132,10 +166,6 @@ bool init_corba(int argc, char **argv){
 
 		poa = PortableServer::POA::_narrow(obj);
 		
-		
-
-
-
 		CosNaming::NamingContext_var our_context = get_context(orb);
 
 		if ( CORBA::is_nil( our_context ) ) {
@@ -152,6 +182,9 @@ bool init_corba(int argc, char **argv){
 		//		USERS::login_i *login = new USERS::login_i();
 		//		TYPES::string_obj_i *login = new TYPES::string_obj_i();
 		USERS::user_i *user = new USERS::user_i(1);
+
+		cookie_key = omni_thread::allocate_key();
+		omniORB::getInterceptors()->serverReceiveRequest.add(&cookie_interceptor);
 
 		PortableServer::ObjectId_var login_id = poa->activate_object( user );
 		obj = user->_this();
@@ -203,7 +236,7 @@ bool init_corba(int argc, char **argv){
 		pman->activate();
 
 		orb->run();
-		orb->destroy();
+
 	}
 	catch(CORBA::SystemException&) {
 		std::cerr << "Caught CORBA::SystemException.\n"
@@ -225,10 +258,40 @@ bool init_corba(int argc, char **argv){
 		std::cerr << "Caught unknown exception." << std::endl;
 	}
 
+	orb->destroy();
 	return 0;
 }
 
 //////////////////////////////////////////////////////////////////////
+
+
+
+void *handler_(void *_)
+{
+	for (;;) {
+		sem_wait(&signal_sem);
+		if (!sem_trywait(&hup_sem)) {
+			// do whatever you need to do here on SIGHUP (reconfigure, etc.)
+		}
+		if (!sem_trywait(&finalize_sem)) {
+			// do whatever you need to do here on SIGINT/SIGTERM
+			(*LOG(LOG_NOTICE,"server")) << "shuttting down" << std::endl;
+			orb->shutdown( 1 ); // causes the_orb->run() to return
+			return(0); // complete this thread
+		}
+	}
+}
+
+void handler(int s) // the signal handler
+{
+	if (s == SIGHUP) {
+		sem_post(&hup_sem);
+	} else {
+		sem_post(&finalize_sem);
+	}
+	sem_post(&signal_sem);
+}
+
 
 
 static CosNaming::NamingContext_ptr
@@ -251,11 +314,6 @@ get_context(CORBA::ORB_var orb) {
 			std::cerr << "Failed to narrow the root naming context." << std::endl;
 			return 0;
 		}
-
-
-
-
-
 	}
 
 	catch(CORBA::ORB::InvalidName& ex) {

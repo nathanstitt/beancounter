@@ -20,7 +20,10 @@
 #include "bc-server/utils/log.h"
 #include "bc-server/utils/hash_map.h"
 
-
+#include <sys/types.h>
+#include <unistd.h>
+#include <iostream>
+#include <iomanip>
 typedef gnu::hash_map<const char*,log_level,gnu::hash<const char*> > log_cats_t;
 static log_cats_t log_cats_;
 static omni_mutex hash_mutex_;
@@ -46,6 +49,8 @@ cat_level( const char* category ){
 UTILS::log_ptr
 LOG( log_level ll, const char *category ) {
 	if ( ll <= cat_level( category ) ){
+		//		(*logstrm_).width(10);
+		(*logstrm_) << std::setw(6)  <<  getpid() << " " << std::setw(10) << std::left << category << " : ";
 		return UTILS::log_ptr( logstrm_ );
 	} else {
 		return UTILS::log_ptr( null_logstrm_ );

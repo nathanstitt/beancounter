@@ -1,0 +1,49 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+
+#pragma prefix "omniturtle.com"
+
+#ifndef __PERMS_IDL__
+#define __PERMS_IDL__
+
+#include "beancounter.idl"
+
+module PERMS { // The root of the Permission Tree
+
+
+	const perm_code ID = 1;
+	
+	module CORE {
+		const MODULES::mcode CODE="CORE"; // Core Module : Holds core functionality for the application
+
+		const perm_code ID = 5; // Core Module Master : Core Module Master
+
+		module PERMS {
+			const perm_code ID = 8; // May Modify Permissions Tree : User Modify Permissions Tree
+		};
+
+		module LOGIN {
+			const perm_code ID = 10;	 // May Login : User may login
+		};
+
+
+		module USERS {
+			const perm_code ID = 15;	 // User Accounts Master : Perform anything related to user accounts
+
+			module MODIFY {
+				const perm_code ID = 20; // Modify : Modify User Accounts
+			};
+
+			module ADD {
+				const perm_code ID = 25; // Add: Add User Accounts
+			};
+		};
+
+	};
+
+
+
+
+};
+
+
+#endif // __PERMS_IDL__

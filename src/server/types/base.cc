@@ -20,7 +20,7 @@
 
 
 #include "bc-server/types/base.h"
-#include <iostream>
+
 using namespace TYPES;
 
 base_i::base_i( const std::string& label ) :
@@ -120,22 +120,4 @@ base_i::~base_i(){
 	if ( field_ ){
 		field_->unset_notify();
 	}
-}
-
-
-void
-base_i::_add_ref(){
-	in_use_mutex_.lock();
-	number_in_use_++;
-	std::cout << this << " add_ref for    " << label_ << " Count is: " << number_in_use_ << std::endl;
-	in_use_mutex_.unlock();
-}
-
-void
-base_i:: _remove_ref(){
-	in_use_mutex_.lock();
-	number_in_use_--;
-	std::cout << this << " remove_ref for " << label_ << " Count is: " << number_in_use_ << std::endl;
-	in_use_mutex_.unlock();
-
 }

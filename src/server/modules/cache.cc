@@ -70,6 +70,7 @@ cache::cache(){
 		SQL::TABLES::modules::id<> *id = (*it)->get_field<SQL::TABLES::modules::id<> >(0);
 		if ( id ) {
 			MODULES::entry_i *entry = new MODULES::entry_i( id->get() );
+			entry->_add_ref();
 			entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
 		}
 	}

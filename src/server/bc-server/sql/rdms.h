@@ -24,6 +24,7 @@
 #include "bc-server/utils/misc_functors.h"
 #include <string>
 #include "bc-server/utils/log.h"
+
 extern "C" { 
 #include "postgresql/libpq-fe.h"
 }
@@ -146,9 +147,10 @@ namespace SQL {
 		//! place values from first row selected by sqlstmt into container
 		template <class T>
 		int select_one( T &container ) {
-			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << buffer_.curval() << "\n";
+			std::string sqlstmt = buffer_.flush();
+			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
 			int num_vals = 0;
-			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
+			PGresult *res = PQexec( conn, sqlstmt.c_str() );
 			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
 				if ( PQntuples(res) ) {
 					for ( ; num_vals < PQnfields(res); num_vals++){
@@ -156,6 +158,8 @@ namespace SQL {
 						container++;
 					}
 				}
+			}  else {
+				this->log_error( sqlstmt,res );
 			}
 			PQclear(res);
 			return num_vals;
@@ -168,10 +172,10 @@ namespace SQL {
 			typedef typename row_container::iterator iterator;
 			typedef typename iterator::value_type it_t;
 			int num_vals = 0;
+			std::string sqlstmt = buffer_.flush();
+			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << sqlstmt << "\n";
 
-			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << buffer_.curval() << "\n";
-
-			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
+			PGresult *res = PQexec( conn, sqlstmt.c_str() );
 			int x = 0;
 			int y = 0;
 
@@ -192,6 +196,8 @@ namespace SQL {
 					}
 					container.push_back( row );
 				}
+			} else {
+				this->log_error( sqlstmt,res );
 			}
 			PQclear(res);
 			return std::pair<int,int>(x,y);
@@ -199,11 +205,15 @@ namespace SQL {
 
 		//! return only the first field from the first row of a sql select statement
 		std::string single_value();
+		
+		std::string error_msg();
 
 		//! destructor
 		~sql();
 	private:
-
+		std::string last_error_;
+		//! log error message
+		void log_error( const std::string& sqlstmt,const PGresult *res );
 		sql();
 		static sql* handle();
 		bool release();

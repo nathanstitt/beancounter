@@ -20,8 +20,12 @@ module ERRORS {
 
 module TYPES {
 
+	interface ref_counted {
+		void destroy();
+	};
+
 	//! the glorious base object, all power derives from this->
-	interface base {
+	interface base : ref_counted {
 		//! Is this record read-only, or may the user modify it?
 		readonly attribute boolean is_read_only;
 		//! Is this record linked to others?
@@ -33,8 +37,6 @@ module TYPES {
 		readonly attribute ERRORS::type error;
 		//! The name of the object, should be suitable for showing to user.
 		readonly attribute string label;
-		//! destroy object
-		void destroy();
 	};
 
 
@@ -198,10 +200,6 @@ module USERS {
                 //! list of permissions this group holds 
                 PERMISSIONS::permissions_seq permissions_granted();
 
-                boolean add_permission(in PERMISSIONS::permission perm);
-        
-                boolean del_permission(in PERMISSIONS::permission perm);
-
                 boolean add_user(in USERS::user user);
 
                 boolean del_user(in USERS::user user);
@@ -233,7 +231,7 @@ module PERMISSIONS {
 	//! sequence of results returned from the query.
 	//	typedef sequence<perm_result> results_seq;
 
-	interface permission : TYPES::base {
+	interface permission : TYPES::savable {
 		TYPES::string_obj name();
 		TYPES::string_obj description();
 

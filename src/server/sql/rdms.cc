@@ -41,10 +41,13 @@ bool
 sql::exec() {
 	bool ret_val=true;
 	(* LOG(LOG_DEBUG,"sql") ) << "exec: " << buffer_.curval();
-	PGresult *res = PQexec( conn, buffer_.flush().c_str() );
+	std::string sqlstmt = buffer_.flush();
+	PGresult *res = PQexec( conn, sqlstmt.c_str() );
 	if (PQresultStatus(res) != PGRES_COMMAND_OK) {
 		ret_val=false;
-        }
+        } else {
+		this->log_error(sqlstmt,res);
+	}
 	(* LOG(LOG_DEBUG,"sql") ) << "\nRet: " << ret_val << "\n";
 	PQclear(res);
 	return ret_val;
@@ -54,14 +57,14 @@ sql::exec() {
 
 bool
 sql::begin_trans() {
-	bool ret_val;
+	bool ret_val=false;
 	if (!in_trans_){
 		PGresult *res = PQexec( conn, "BEGIN TRANSACTION" );
 		if (PQresultStatus(res) == PGRES_COMMAND_OK) {
 			ret_val = true;
 			in_trans_=true;
  		} else {
-			ret_val=false;
+			this->log_error("BEGIN TRANSACTION",res);
 		}
 	} else {
 		ret_val=false;
@@ -72,11 +75,13 @@ sql::begin_trans() {
 
 bool
 sql::commit_trans() {
-	bool ret_val=true;
+	bool ret_val=false;
 	if (in_trans_){
 		PGresult *res = PQexec( conn, "COMMIT TRANSACTION");
 		if (PQresultStatus(res) == PGRES_COMMAND_OK) {
-			ret_val=false;
+			ret_val=true;
+		} else {
+			this->log_error("COMMIT TRANSACTION",res);
 		}
 		in_trans_=false;
 	}
@@ -86,7 +91,7 @@ sql::commit_trans() {
 
 bool
 sql::abort_trans() {
-	bool ret_val;
+	bool ret_val=false;
 
 	if ( in_trans_ ){
 		PGresult *res = PQexec( conn, "ABORT TRANSACTION");
@@ -94,7 +99,7 @@ sql::abort_trans() {
 			ret_val = true;
 			in_trans_ = false;
  		} else {
-			ret_val=false;
+			this->log_error("ABORT TRANSACTION",res);
 		}
 	} else {
 		ret_val=false;
@@ -147,9 +152,12 @@ sql::abandon_statement(){
 std::string
 sql::single_value () {
 	std::string ret_val;
-	PGresult *res = PQexec( conn, buffer_.flush().c_str() );
+	std::string sqlstmt = buffer_.flush();
+	PGresult *res = PQexec( conn, sqlstmt.c_str() );
 	if (PQresultStatus(res) == PGRES_TUPLES_OK) {
 		ret_val = PQgetvalue(res, 0, 0);
+	} else {
+		this->log_error(sqlstmt,res);
 	}
 	PQclear(res);
 	return ret_val;
@@ -271,3 +279,16 @@ sql::sql_stmt_buffer::overflow(int c) {
 	return c;
 }
 
+std::string
+sql::error_msg(){
+	return last_error_;
+}
+
+void
+sql::log_error( const std::string& sqlstmt,const PGresult *res ){
+	last_error_ = PQresultErrorMessage(res);
+	(* LOG(LOG_ERR,"sql") ) << "select statement\n" 
+				  << sqlstmt 
+				  << "\nfailed with error message:\n" 
+				  << last_error_ << "\n";
+}

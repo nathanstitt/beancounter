@@ -17,19 +17,20 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _BC_TYPES_BASE_H_
-#define _BC_TYPES_BASE_H_
+#ifndef _TYPES_BASE_H_
+#define _TYPES_BASE_H_
 
 #include <string>
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/sql/base_field.h"
+#include "bc-server/types/ref_counted.h"
 
 namespace TYPES {
 	//! our base type, holds attributes common to most if not all corba based objects
 	class base_i :
 		public virtual POA_TYPES::base,
-		public PortableServer::RefCountServantBase  {
+		public ref_counted_i  {
 	public:
 		//! ctor, sets label to a very default value
 		base_i( const std::string& label="Default Label" );
@@ -65,12 +66,6 @@ namespace TYPES {
 		void unset_field();
 		//! dtor
 		virtual ~base_i();
-
-		
-		//!
-		virtual void _add_ref();
-		virtual void _remove_ref();
-
 	private:
 		// copy and assignment not allowed
 		base_i(const base_i &);
@@ -90,4 +85,4 @@ namespace TYPES {
 	};
 
 }
-#endif // __BC_TYPES_BASE_H__
+#endif // _TYPES_BASE_H_

@@ -1,4 +1,4 @@
-SUBDIRS = types sql modules utils users
+SUBDIRS = types sql modules utils users permissions
 
 bin_PROGRAMS = server 
 

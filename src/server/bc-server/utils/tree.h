@@ -1,0 +1,152 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/*
+ * $Id$ 
+ * Copyright (C) 2001 Nathan Stitt  
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public  
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of   
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#ifndef _UTILS_TREE_H_
+#define _UTILS_TREE_H_
+
+#include <iostream>
+#include "omnithread.h"
+#include <list>
+
+static omni_mutex mutex_;
+
+namespace UTILS {
+
+	//! A generic tree class, that organizes data
+	// in a tree.  It performs no balanceing or sorting.
+	template<class T>
+	class tree {
+		/* tree's iterator class to interator of it's children */
+		typedef typename std::list<tree*>::iterator child_iterator;
+	public:
+
+		tree(T value) : value_(value) {
+			parent_ = 0;
+		}
+
+		tree* parent(){
+			return parent_;
+		}
+
+		bool reparent(tree *new_parent){
+			bool ret_val = false;
+			if ( parent_->remove_child( this ) ){
+				if (  new_parent->add_child( this ) ){
+					ret_val = true;
+				} else {
+					std::cout << "coulnt add child\n";
+				}
+			} else {
+				std::cout << "couldnt remove child\n";
+			}
+			return ret_val;
+		}
+
+		bool is_root(){
+			// here we rely on the fact that if we
+			// are parent, our parent_ ptr is set to 0
+		       return  ! parent_;
+		}
+
+		bool is_parent( tree* node ){
+			bool ret_val = false;
+			if ( node == this ) {
+					ret_val = true;
+			} else if (parent_) {
+				ret_val = parent_->is_parent( node );
+			}
+			return ret_val;
+			
+		}
+
+
+		child_iterator first_child(){
+			return children_.begin();
+		};
+
+		child_iterator last_child(){
+			return children_.end();
+		};
+
+
+		bool is_child ( tree* node ){
+			bool ret_val = false;
+			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
+					if ( (*cur_child) == node || ( (*cur_child)->is_child( node ) )) {
+						ret_val = true;
+						break;
+					}
+			}
+			return ret_val;
+		}
+
+		T value(){
+			return value_;
+		}
+
+	
+		tree* add_child(T value){
+			// create the child
+			tree<T>* ret_val = new tree<T>(this,value);
+			this->add_child(ret_val);
+			return ret_val;
+		}
+
+
+	
+
+		int num_children(){
+			return children_.size();
+		}
+
+
+
+		~tree(){
+			for ( child_iterator cur_child = children_.begin(); cur_child != children_.end(); cur_child++){
+				delete (*cur_child);
+			}
+		}
+	private:
+		bool add_child( tree* node ){
+			mutex_.lock();
+			children_.push_front(node);
+			node->iterator_ = children_.begin();
+			mutex_.unlock();
+			return true;
+		}
+
+		bool remove_child( tree* node ){
+			mutex_.lock();
+			children_.erase( node->iterator_ );
+			mutex_.unlock();
+			return true;
+		}
+		std::list<tree*> children_;
+		tree *parent_;
+		child_iterator iterator_;
+		
+		tree( tree *parent,T value ) :
+			parent_(parent), value_(value) {
+		}
+
+		T value_;
+	};
+}
+
+#endif // _UTILS_TREE_H_

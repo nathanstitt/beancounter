@@ -18,11 +18,13 @@
  */
 
 #include "bc-server/users/user.h"
+#include "bc-server/utils/log.h"
+#include "bc-server/utils/user_cookie.h"
 
+extern omni_thread::key_t key;
 using namespace USERS;
 
 user_i::user_i( int id ) : 
-	savable_i( "" ),
 	id_(id),
 	mr( SQL::TABLES::users() )
 {
@@ -74,23 +76,27 @@ user_i::created_on(){
 TYPES::string_obj_ptr
 user_i::login(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	std::cout << ret_val->get() << std::endl;
 	login_.set_notify ( ret_val );
 	ret_val->set_mandatory( true );
 	return ret_val->_this();
 }
 
 //! Password
+//TYPES::string_obj_ptr
 TYPES::string_obj_ptr
 user_i::password(){
-	TYPES::string_obj_i *passwd = new TYPES::string_obj_i("Password");
-	password_.set_notify( passwd );
+	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Password");
+	password_.set_notify( ret_val );
 	if ( id_ ) {
-		passwd->set_mandatory( true );
+		ret_val->set_mandatory( true );
 	}
-	TYPES::string_obj_ptr ret_val = passwd->_this();
-	std::cout << "incarnated" << std::endl;
-	passwd->_remove_ref();
-	return ret_val;
+	
+ 	(*LOG(LOG_NOTICE,"user"))  << "client address : "
+ 				   << get_cookie()
+ 				   << std::endl;
+ 
+	return ret_val->_this();	
 }
 
 TYPES::boolean_obj_ptr

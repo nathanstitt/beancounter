@@ -46,7 +46,8 @@ namespace SQL {
 EOT
 
 my $num_fields = @fields;
-for ( my $line = 3; $line < $num_fields - 3; $line++ ) {
+for ( my $line = 3; $line < $num_fields; $line++ ) {
+    next if ( $fields[$line] !~ m/.*\|.*\|/ );
     my  @matches = $fields[$line] =~ m/^\s+(\w+)\s+\|\s+(\w+)/;
     print_table($table,@matches);
     my ( $seq ) = $fields[$line] =~ m/default nextval\(\'(\w+)\'/;

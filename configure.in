@@ -131,8 +131,10 @@ AC_OUTPUT(
 	src/server/modules/Makefile
 	src/server/utils/Makefile
 	src/server/users/Makefile
+	src/server/permissions/Makefile
 
 	src/client/Makefile
+	src/client/utils/Makefile
 )
 
 

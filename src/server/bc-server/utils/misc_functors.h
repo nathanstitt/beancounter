@@ -23,14 +23,13 @@
 #include <cstddef>
 #include <string>
 #include "bc-server/utils/hash_map.h"
-#include <ext/hash_map>
 
 namespace UTILS {
 
 	//! string hashing functor
 	struct str_hash {
 		std::size_t inline operator()(const std::string& key) const {
-			return __gnu_cxx::hash<const char*>()( key.c_str());
+			return gnu::hash<const char*>()( key.c_str());
 		}
 	};
 

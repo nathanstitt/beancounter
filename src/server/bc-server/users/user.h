@@ -29,6 +29,8 @@
 #include "bc-server/sql/tables/users.h"
 #include "bc-server/sql/managed_row.h"
 
+
+
 namespace USERS {
 
 	class user_i :
@@ -45,8 +47,8 @@ namespace USERS {
 		virtual TYPES::date_obj_ptr created_on();
 		//! user's login
 		virtual TYPES::string_obj_ptr login();
-		//! Password
-		virtual TYPES::string_obj_ptr password();
+		//! Password TYPES::string_obj_ptr
+		virtual TYPES::string_obj_ptr  password();
 		/*! is account active.  For various reasons, administrators may wish to 
 		  temporarily deactivate accounts rather than outright deleting them.
 		  If account is deactivated the user will be unable to login, or
@@ -74,6 +76,7 @@ namespace USERS {
 		SQL::TABLES::users::login<TYPES::string_obj_i> login_;
 		SQL::TABLES::users::disabled<TYPES::boolean_obj_i> disabled_;
 		SQL::TABLES::users::password<TYPES::string_obj_i> password_;
+
 
 	};
 }
