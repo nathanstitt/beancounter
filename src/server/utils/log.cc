@@ -70,15 +70,16 @@ UTILS::initialize_logging( std::ostream& out,log_level default_level ){
 }
 
 
-UTILS::log_buffer::log_buffer( std::streambuf *buffer ) :
-	buffer_(buffer)
+UTILS::log_buffer::log_buffer(  std::ostream &dest_stream ) :
+	dest_stream_( dest_stream )
 { 
 
 }
 
 int
 UTILS::log_buffer::overflow(int c) {
-	return buffer_->sputc(c);
+	dest_stream_ << (char)c;
+	return c;
 }
 
 
@@ -104,11 +105,11 @@ UTILS::null_logger::null_logger() :
 
 
 
-UTILS::logger::logger( std::ostream &out ) :
+UTILS::logger::logger( std::ostream &dest_stream ) :
 	// seems silly/dangerous to to do this, as output_buffer 
 	// isn't defined yet, but is needed to keep gcc 3.x happy
 	std::ostream( &output_buffer_ ),
-	output_buffer_( out.rdbuf() )
+	output_buffer_(  dest_stream )
 {
 
 }
@@ -127,10 +128,15 @@ UTILS::log_ptr::log_ptr( logger* logger ) :
 	count_( new unsigned int(1) ),
 	count_mutex_( new omni_mutex )
 {
-
-	log_mutex_.lock();
-	*logstrm_ << this << " ctor\n";
+	//	log_mutex_.lock();
 }
+
+
+std::ostream&
+UTILS::log_ptr::operator*() const {
+	return stream;
+}
+
 
 UTILS::log_ptr::log_ptr( const log_ptr& ptr ) :
 	stream( ptr.stream ),
@@ -148,9 +154,7 @@ UTILS::log_ptr::~log_ptr(){
 		count_mutex_->unlock();
 		delete count_;
 		delete count_mutex_;
-		*logstrm_ << this << " dtor\n";
 		log_mutex_.unlock();
-	
 	} else {
 		count_mutex_->unlock();
 	}

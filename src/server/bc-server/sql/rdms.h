@@ -23,7 +23,7 @@
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/utils/misc_functors.h"
 #include <string>
-
+#include "bc-server/utils/log.h"
 extern "C" { 
 #include "postgresql/libpq-fe.h"
 }
@@ -146,8 +146,7 @@ namespace SQL {
 		//! place values from first row selected by sqlstmt into container
 		template <class T>
 		int select_one( T &container ) {
-			omniORB::logger l;
-			l << "Selecting:\n" << buffer_.curval().c_str() << "\n";
+			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << buffer_.curval() << "\n";
 			int num_vals = 0;
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
@@ -159,7 +158,6 @@ namespace SQL {
 				}
 			}
 			PQclear(res);
-			l << num_vals << "\n";
 			return num_vals;
 		}
 
@@ -170,8 +168,9 @@ namespace SQL {
 			typedef typename row_container::iterator iterator;
 			typedef typename iterator::value_type it_t;
 			int num_vals = 0;
-			omniORB::logger l;
-			l << "Selecting:\n" << buffer_.curval().c_str() << "\n";
+
+			(* LOG(LOG_DEBUG,"sql") ) << "selecting: " << buffer_.curval() << "\n";
+
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			int x = 0;
 			int y = 0;
@@ -191,7 +190,6 @@ namespace SQL {
 						} else {
 							(*(*it)) = PQgetvalue(res, x,y++ );
 						}
-						std::cout << (*it)->string_get() << "\n";
 					}
 					container.push_back( row );
 				}

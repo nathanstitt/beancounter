@@ -40,12 +40,12 @@ static omni_mutex sql_queue_mutex;
 bool 
 sql::exec() {
 	bool ret_val=true;
-	std::cout << ret_val  << " SQL: " << buffer_.curval();
+	(* LOG(LOG_DEBUG,"sql") ) << "exec: " << buffer_.curval();
 	PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 	if (PQresultStatus(res) != PGRES_COMMAND_OK) {
 		ret_val=false;
         }
-	std::cout << "\nRet: " << ret_val << "\n";
+	(* LOG(LOG_DEBUG,"sql") ) << "\nRet: " << ret_val << "\n";
 	PQclear(res);
 	return ret_val;
 }
@@ -228,8 +228,15 @@ sql::connect() {
 	if ( PQstatus(conn) == CONNECTION_OK) {
 		connected_=true;
 	} else {
-		// FIXME log here
-	}
+		(* LOG(LOG_FATAL,"sql") ) << "Unable to connect to sql database using: " 
+					  << "    " << "Host:   " << host << "\n"
+					  << "    " << "DBname: " << dbname << "\n"
+					  << "    " << "User:   " << user << "\n"
+					  << "    " << "Port:   " << port << "\n"
+					  << "Error msg: \n"
+					  << "    " << PQerrorMessage( conn ) 
+					  << std::endl;
+       	}
 	
 	return connected_;
 }

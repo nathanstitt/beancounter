@@ -46,6 +46,8 @@ static CosNaming::NamingContext_ptr get_context(CORBA::ORB_var orb);
 
 CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_ptr objref, CosNaming::Name& objectName );
 
+bool init_corba(int argc, char **argv);
+
 //////////////////////////////////////////////////////////////////////
 //        On startup, the object reference is registered with the
 //        COS naming service. The client uses the naming service to
@@ -65,21 +67,25 @@ CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_p
 
 
 typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
-static omni_mutex my_mutex;
+
+
 int
 main(int argc, char **argv)
 {
 
+	//	std::ofstream out("log.of"); // Write
 	UTILS::initialize_logging( std::cout, LOG_DEBUG );
 
-	LOG().stream << "Test" << " One, " << " Two," << " Three\n";
-	
 	//MODULES::entry_i *entry = new MODULES::entry_i(1);
 
 	MODULES::cache *cache = MODULES::cache::instance();
 
-	std::cout << "Act " << cache->activate_module("CORE") << "\n";
-	//	std::cout << "sync ret: " << entry->sync() << "\n";
+	return 0;
+}
+
+bool init_corba(int argc, char **argv){
+
+
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
 
@@ -104,8 +110,6 @@ main(int argc, char **argv)
 
 		//		USERS::login_i *login = new USERS::login_i();
 		TYPES::string_obj_i *login = new TYPES::string_obj_i();
-
-
 
 		PortableServer::ObjectId_var login_id = poa->activate_object( login );
 		obj = login->_this();

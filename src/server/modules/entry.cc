@@ -28,7 +28,7 @@ entry_i::entry_i( int id, const std::string& label ) :
 	id_(id),
 	mr( SQL::TABLES::modules() )
 {
-	std::cout << "ENTRY : " << id_ << std::endl;
+
 	where_.set_value( id_ );
 
 	mr.add_field(code_);

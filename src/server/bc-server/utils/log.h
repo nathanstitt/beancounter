@@ -17,8 +17,12 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#ifndef _UTILS_LOG_H_
+#define _UTILS_LOG_H_
+
 #include <iostream>
 #include "omnithread.h"
+
 //! log levels
 /*! 
  *  Are:
@@ -38,8 +42,8 @@
  * user blew nose, etc.
  */
 enum log_level {
-        LOG_EMERG=1,
-        LOG_ALERT,
+        LOG_FATAL=1,
+        LOG_EMERG,
         LOG_CRIT,
         LOG_ERR,
         LOG_WARN,
@@ -56,11 +60,11 @@ namespace UTILS {
 
 	class log_buffer : public std::streambuf {
 	public:
-		log_buffer( std::streambuf *buffer );
+		log_buffer( std::ostream &dest_stream );
 	protected:
 		int overflow(int c);
 	private:
-		std::streambuf *buffer_;
+		std::ostream &dest_stream_;
 	};
 
 
@@ -82,11 +86,12 @@ namespace UTILS {
 	class logger : public std::ostream {
 		log_buffer output_buffer_;
 	public:
-		logger(std::ostream &out);
+		logger( std::ostream &dest_stream );
 	};
 
 	class log_ptr {
 	public:
+		std::ostream& operator*() const;
 		std::ostream &stream;
 		log_ptr( null_logger* logger );
 		log_ptr( logger* logger );
@@ -102,3 +107,5 @@ namespace UTILS {
 }
 
 extern UTILS::log_ptr LOG( log_level ll=LOG_NOTICE, const char *category="nullum" );
+
+#endif // _UTILS_LOG_H_
