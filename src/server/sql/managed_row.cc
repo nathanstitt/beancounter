@@ -55,7 +55,14 @@ managed_row::get_values( SQL::base_field &where ){
 	SQL::sql_ptr sql;
 	(*sql) << "select ";
 	for ( iterator *field = first_field_; field ; field=field->next ){
-		(*sql) << comma << " " << field->field->name();
+		
+		(*sql) << comma << " ";
+		std::string select_as = field->field->select_as();
+		if ( select_as.empty() ) {
+			(*sql) << field->field->name();
+		} else {
+			(*sql) << select_as;
+		}
 	}
 
 	(*sql) << " from " << where_->table_name() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );

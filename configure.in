@@ -130,6 +130,7 @@ AC_OUTPUT(
 	src/server/sql/Makefile
 	src/server/modules/Makefile
 	src/server/utils/Makefile
+	src/server/users/Makefile
 
 	src/client/Makefile
 )

@@ -71,8 +71,8 @@ namespace SQL {
 		 * @param name the name of the field to get the value from
 		 * @param table the table to get it from
 		 */
-		field( const std::string& name,
-		       const std::string& table ) :
+		field( const char* name,
+		       const char* table ) :
 			base_field(name,table),
 			notify_( 0 )
 		{

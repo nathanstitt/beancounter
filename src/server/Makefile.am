@@ -1,4 +1,4 @@
-SUBDIRS = types sql modules utils
+SUBDIRS = types sql modules utils users
 
 bin_PROGRAMS = server 
 
@@ -11,6 +11,7 @@ LDFLAGS = -export-dynamic
 
 LDADD = \
 modules/libmodules.a \
+users/libusers.a \
 types/libtypes.a \
 sql/libsql.a \
 utils/libutils.a \

@@ -20,8 +20,8 @@
 #include "bc-server/sql/base_field.h"
 
 
-SQL::base_field::base_field(const std::string& name,
-		  const std::string& table ) :
+SQL::base_field::base_field(const char* name,
+			    const char* table ) :
 	name_(name),
 	table_name_(table),
 	is_set_( false )
@@ -59,12 +59,12 @@ SQL::base_field::unlock(){
 
 
 
-std::string
+const char*
 SQL::base_field::name() const{
 	return name_;
 }
 
-std::string
+const char*
 SQL::base_field::table_name() const{
 	return table_name_;
 }
@@ -114,6 +114,16 @@ SQL::base_field::operator=(const std::string& value){
 	return value;
 }
 
+std::string
+SQL::base_field::select_as(){
+	return select_as_;
+}
+
+bool
+SQL::base_field::set_select_as( const std::string& value ){
+	select_as_ = value;
+	return true;
+}
 
 void
 SQL::base_field::unset_notify(){

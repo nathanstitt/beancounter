@@ -37,11 +37,11 @@ entry_i::entry_i( int id ) :
 
 	mr.get_values(where_);
 
-	this->set_label( name_.get() );
+	this->set_label( name_.string_get() );
 }
 
 entry_i::entry_i() :
-	savable_i ( "Module Entry" ),
+	savable_i ( "New Module Entry" ),
 	id_( 0 ),
 	mr( SQL::TABLES::modules() )
 {

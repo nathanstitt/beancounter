@@ -4,10 +4,11 @@ use strict;
 
 my @fields = <STDIN>;
 
-die "usage: psql -hpostgres omniturtle  -c '\\d <table>' | gen_table_header.pl" if (! @fields );
+die "usage: psql -hpostgres omniturtle  -c '\\d <table>' | gen_table_header.pl"
+if (! @fields >2 );
 
 my ($table) = $fields[0] =~ m/Table\s+\"(\w+)/;
-
+my $u_table = uc($table);
 my $i=0;
 
 print <<EOT;
@@ -29,9 +30,10 @@ print <<EOT;
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _SQL_TABLES_H_
-#define _SQL_TABLES_H_
+#ifndef _SQL_TABLES_$u_table\_H_
+#define _SQL_TABLES_$u_table\_H_
 
+#include "bc-server/sql/sql.h"
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
 #include "bc-server/utils/conversion_functors.h"
@@ -55,7 +57,7 @@ for ( my $line = 3; $line < $num_fields - 3; $line++ ) {
 print "                };\n\n";
 print "        } // namspace TABLES \n\n";
 print "} // namespace SQL \n\n";
-print "#endif // _SQL_TABLES_H_\n";
+print "#endif //  _SQL_TABLES_$u_table\_H_\n";
 
 
 
@@ -67,8 +69,12 @@ sub print_table {
 	$conv = "int_t";
     } elsif ( $type eq "text" ) {
 	$conv = "str_t";
+    } elsif ( $type eq "timestamp" ) {
+	$conv = "int_t";
+    } elsif ( $type eq "boolean" ) {
+	$conv = "bool_t";
     } else {
-	die "don't know how to handle table $table, field $field's type of $type\n";
+	die "don't know how to handle table $table, field $field\'s type of $type\n";
     }
     print <<EOT;
 
@@ -76,7 +82,11 @@ sub print_table {
                         template< typename T = null_notify<UTILS::$conv> >
                         struct $field : public field<UTILS::$conv,T> {
                                 //! ctor
-                                $field() : field<UTILS::$conv, T >( "$field","$table" ) { }
+                                $field() : field<UTILS::$conv, T >( "$field","$table" ) {
+EOT
+print "                                        this->set_select_as( SQL::sql::epoch_date(\"$field\") );\n" if ( $type eq "timestamp" );
+print <<EOT;
+                                }
                                 //! copy ctor
                                 $field( const $field& ptr) : field<UTILS::$conv,T >( ptr )  { }
                                 //! clone field instance

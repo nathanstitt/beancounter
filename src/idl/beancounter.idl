@@ -156,44 +156,30 @@ module PERMISSIONS {
 };
 
 module USERS {
-
-
         // forward declaration
         interface group;
-
         //! sequence of group objects
         typedef sequence<group> groups_seq;
-
-
-
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
-	interface user : TYPES::base {
-
+	interface user : TYPES::savable {
 		//! Date user last logged in
 		TYPES::date_obj last_login();
-
 		//! Date account was created.
 		TYPES::date_obj created_on();
-
 		//! user's login
 		TYPES::string_obj login();
-
 		//! Password
 		TYPES::string_obj password();
-
 		/*! is account active.  For various reasons, administrators may wish to 
-		  temporarily deactivate accounts rather than outright deleting them.
-		  If account is deactivated the user will be unable to login, or
+		  temporarily disable accounts rather than outright deleting them.
+		  If account is disabled the user will be unable to login, or
 		  do anything else with the system. */
-		TYPES::boolean_obj account_disabled();
-
+		TYPES::boolean_obj disabled();
 		//! list of permissions account holds 
 		PERMISSIONS::permissions_seq permissions_granted();
-
 		//! list of groups account belongs to
 		USERS::groups_seq groups();
-
 	};
 
 	//! sequence of user objects

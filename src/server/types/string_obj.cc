@@ -19,13 +19,13 @@
 
 #include "bc-server/types/string_obj.h"
 
-
+#include <iostream>
 using namespace TYPES;
 
 string_obj_i::string_obj_i ( const std::string& label ) :
 	base_i( label )
 {
-
+	std::cerr << "New string obj\n";
 }
 
 char*
@@ -60,5 +60,5 @@ string_obj_i::curval(){
 
 
 string_obj_i::~string_obj_i() {
-
+	std::cerr << "\n" << value_ << " is going away, away, away!" << std::endl;
 }

@@ -37,9 +37,9 @@ namespace SQL {
 		//! unlock
 		void unlock();
 		//! return name of field
-		std::string name() const;
+		const char* name() const;
 		//! return table name field belongs unto.
-		std::string table_name() const;
+		const char* table_name() const;
 		//! set value of field using a string 
 		void string_set(const std::string& value );
 		//! get value of field as a string
@@ -54,22 +54,26 @@ namespace SQL {
 		std::string final();
 		//! set value with string
 		std::string operator=(const std::string& value);
-
+		//! use this instead of name as select statement from database
+		std::string select_as();
+		//! set what should be used for select
+		bool set_select_as( const std::string& value );
 		//! unset the field to notify, typicaly becouse it has been destroyed.
 		//! well behaved objects will call this before shuffling off this mortal coil
 		void unset_notify();
 
 		virtual ~base_field();
 	protected:
-		base_field( const std::string& name,
-		       const std::string& table );
+		base_field( const char* name,
+			    const char* table );
 		base_field();
 		base_field( const base_field &ptr );
 		void set_is_set( bool val );
 	private:
 		base_field & operator=(const base_field& ptr);
-		std::string name_;
-		std::string table_name_;
+		const char* name_;
+		const char* table_name_;
+		std::string select_as_;
 		virtual void unset_notifying_field()=0;
 		virtual void set_string_value( const std::string& value ) = 0;
 		virtual std::string string_curval() const = 0;

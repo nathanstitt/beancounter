@@ -38,7 +38,7 @@
 #include "bc-server/modules/entries.h"
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
-
+#include "bc-server/users/user.h"
 std::string mem_use ();
 
 
@@ -76,7 +76,7 @@ main(int argc, char **argv)
 {
 
 	//	std::ofstream out("log.of"); // Write
-	UTILS::initialize_logging( std::cout, LOG_DEBUG );
+	UTILS::initialize_logging( std::cout, LOG_NOTICE );
 
 	MODULES::entries_i *en = new MODULES::entries_i;
 
@@ -120,10 +120,11 @@ bool init_corba(int argc, char **argv){
 
 
 		//		USERS::login_i *login = new USERS::login_i();
-		TYPES::string_obj_i *login = new TYPES::string_obj_i();
+		//		TYPES::string_obj_i *login = new TYPES::string_obj_i();
+		USERS::user_i *user = new USERS::user_i(1);
 
-		PortableServer::ObjectId_var login_id = poa->activate_object( login );
-		obj = login->_this();
+		PortableServer::ObjectId_var login_id = poa->activate_object( user );
+		obj = user->_this();
 
 		CosNaming::Name obj_name;
 		obj_name.length(1);
@@ -134,6 +135,11 @@ bool init_corba(int argc, char **argv){
 			std::cerr << "Unable to bind login object\n";
 			return 1;
 		}
+
+		CORBA::String_var sior(orb->object_to_string(obj));
+
+		std::cerr << "'" << (char*)sior << "'" << std::endl;
+
 
 // 		dynamic_module_func_type dnamic_module_func = 0;
 
