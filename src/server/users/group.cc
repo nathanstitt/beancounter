@@ -58,10 +58,7 @@ group_i::read_values(){
 
 void
 group_i::set_id(int value){
-	if ( id_ ){
-		groups_cache *gc = groups_cache::instance();
-		gc->add_group( this );
-	}
+
 	id_ = value;
 	where_.set( id_ );
 	rs.exec( &where_ );
@@ -106,7 +103,7 @@ group_i::users_belonging(){
 	rs.exec();
 	int i = 0;
 	for ( sql::recordset< utils::tuple< sql::tables::user_groups::usr<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		user_i *user = new user_i( (*row)->field<0>()->get() );
+ 		user_i *user = new user_i( (*row)->field<0>()->get() );
 		ret_val->length( i+1 );
  		(*ret_val)[i]=user->_this();
  		i++;

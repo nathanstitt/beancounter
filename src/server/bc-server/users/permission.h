@@ -22,6 +22,7 @@
 
 #include "bc-server/types/string_obj.h"
 #include "bc-server/types/savable.h"
+#include "bc-server/modules/cache.h"
 #include "bc-server/modules/entry.h"
 #include "bc-corba/beancounter.h"
 #include "bc-server/sql/recordset.h"
@@ -98,8 +99,8 @@ namespace users {
 
 		sql::tables::permissions::id<> where_;
 		sql::tables::permissions::permissions_seq<> sequence_;
-	
-		module::cache *mc_;
+		
+		modules::cache *mc_;
 
 		int id_;
 

@@ -37,7 +37,7 @@ namespace sql {
 	//! a class to handle selecting, and then either inserting or updateing a record
 	//! if a where clause is specified, record will be updated,
 	//! otherwise an insert will be performed
-	template <typename Tuple>
+	template <typename Tuple=null_field>
 	class row {
 	public:
 		typedef typename Tuple::head_type head_type;

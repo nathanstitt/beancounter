@@ -188,7 +188,7 @@ module users {
 		//! list of groups account belongs to
 		users::groups_seq groups();
 		//! check a single permission for validity on the user's account
- 		boolean has_perm(in modules::entry, in perms::perm_code perm);
+ 		boolean has_perm(in modules::entry entry, in perms::perm_code perm);
 	};
 
 	//! sequence of user objects

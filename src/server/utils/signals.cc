@@ -59,7 +59,7 @@ utils::initialize_objects::operator()(){
 	}
 
 	if ( ret_val ) {
-		ret_val = users::permissions_cache::initialize();
+		ret_val = modules::cache::initialize();
 	
 	} else {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "rdms failed to initialize" << std::endl;
@@ -73,7 +73,7 @@ utils::initialize_objects::operator()(){
 
 
 	if ( ret_val ) {
-		ret_val = modules::cache::initialize();
+		ret_val = users::permissions_cache::initialize();
 	} else {
 		(*LOG(LOG_ERR,"prog_ctrl")) << "group cache failed to initialize" << std::endl;
 	}

@@ -63,7 +63,7 @@ namespace users {
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! check a single permission for validity on the user's account
-		CORBA::Boolean has_perm(modules::enry_ptr module, CORBA::Short perm);
+		CORBA::Boolean has_perm( modules::entry_ptr entry, CORBA::Short perm );
 
 		virtual int curval();
 		int operator=( int value );

@@ -25,15 +25,17 @@
 using namespace users;
 
 permission_i::permission_i( int  id ) :
-	rs( sql::tables::permissions() )
+	rs( sql::tables::permissions() ),
+	mc_( modules::cache::instance() )
 {
 	this->set_id( id );
 }
 
 permission_i::permission_i() :
 	id_ ( 0 ),
-	savable_i("New User"),
-	rs( sql::tables::permissions() )
+	savable_i("New Permission"),
+	rs( sql::tables::permissions() ),
+	mc_( modules::cache::instance() )
 {
 	rs.add_row();
 	this->read_values();
@@ -60,7 +62,7 @@ permission_i::read_values(){
 		name_ 	      = row->field<1>();
 		description_  = row->field<2>();
 	} else {
-		(*LOG(LOG_ERR,"users::permission_i")) << "Failed to read values" << std::endl;
+		(*LOG(LOG_ERR,"permission")) << "Failed to read values" << std::endl;
 	}
 
 }
@@ -103,6 +105,11 @@ permission_i::module_defining(){
 	return  modules::entry::_nil();
 };
 
+modules::entry_i*
+permission_i::module_ptr(){
+	return mc_->get_entry( code_->get() );
+};
+
 
 perms::perm_code
 permission_i::perm_code(){
@@ -132,25 +139,14 @@ permission_i::groups_having() {
 CORBA::Boolean
 permission_i::add_group(users::group_ptr group) {
 	bool ret_val = false;
-
-	sql::tables::perm_mappings table;
-	sql::row< utils::tuple< 
-		sql::tables::perm_mappings::grp<>,
-		sql::tables::perm_mappings::perm<> > > rw(table);
-	
-	rw.field<0>()->set( group->id() );
-	rw.field<1>()->set( id_ );
-
-	if ( rw.write_values() ) {
-		permissions_cache *pcache = permissions_cache::instance();
-		if (  pcache->add_perm_to_group( group->id(), this ) ) {
-			ret_val = this->remove_group_from_children( this,group );
+	permissions_cache *pc = permissions_cache::instance();
+	groups_cache *gc = groups_cache::instance();
+	group_i *grp = gc->get_group( group->id() );
+	if ( grp ) {
+		if ( pc->grant_perm_to_group( grp,this ) ) {
+			this->remove_group_from_children( this,group );
 		}
 	}
-	if ( ! ret_val ) {
-		(*LOG(LOG_ERR,"users::permission")) << "failed to add group id: " << group->id() << " to permission id: " << id_ << "\n";
-	}
-	return ret_val;
 }
 
 
@@ -166,7 +162,7 @@ permission_i::child_permissions() {
 		if ( perm ) {
 			(*ret_val)[ i ] =  perm->_this();
 		} else {
-			(*LOG(LOG_ERR,"users::permission")) << "AWK! our child is not of the same type that we are ( dynamic_cast failed )\n";
+			(*LOG(LOG_ERR,"permission")) << "AWK! our child is not of the same type that we are ( dynamic_cast failed )\n";
 		}
 
 		i++;
@@ -206,19 +202,14 @@ permission_i::remove_group_from_children( permission_i *perm,const users::group_
 
 CORBA::Boolean
 permission_i::del_group( users::group_ptr group ) {
-	CORBA::Boolean ret_val = false;	
-	sql::tables::perm_mappings table;
-	sql::row< sql::null_field > rw(table);
-	sql::tables::perm_mappings::id<> where;
-	where.set( group->id() );
-	if  ( rw.remove( where ) ) {
-		permissions_cache *pcache = permissions_cache::instance();
-		ret_val = pcache->remove_perm( group->id(),this );
+	groups_cache *gc = groups_cache::instance();
+	permissions_cache *pc = permissions_cache::instance();
+	group_i *grp = gc->get_group( group->id() );
+	if ( grp ) {
+		return pc->remove_perm_from_group( grp,this );
+	} else {
+		return false;
 	}
-	if ( ! ret_val ) {
-		(*LOG(LOG_ERR,"users::permission")) << "failed to remove group id: " << group->id() << " from permission id: " << id_ << "\n";
-	}
-	return ret_val;
 }
 
 
@@ -259,7 +250,7 @@ permission_i::reparent( permission_ptr parent ){
 	}
 
 	if ( ! ret_val ) {
-		(*LOG(LOG_ERR,"users::permission"))  << "Failed to retrieve permission object for perm id: "
+		(*LOG(LOG_ERR,"permission"))  << "Failed to retrieve permission object for perm id: "
 						     << parent->id()
 						     << " from perm cache\n";
 	}

@@ -31,12 +31,12 @@ manufacture_i::create_user(){
 
 	user_i *user = cu->user();
 	if ( user ) {
-		if ( user->has_perm( perms::core::code,perms::core::users::add::id ) ){
-			user_i *new_user = new user_i();
-			new_user->set_mandatory( true );
-			ret_val =  new_user->_this();
-
-		}
+		// if ( user->has_perm( perms::core::code,perms::core::users::add::id ) ){
+// 			user_i *new_user = new user_i();
+// 			new_user->set_mandatory( true );
+// 			ret_val =  new_user->_this();
+//
+//		}
 	}
 	return ret_val;
 }

@@ -69,13 +69,26 @@ cache::callback::name() const {
 entry_i*
 cache::get_entry( const std::string& code ){
         entry_i *ret_val = 0;
-	entries_cache_t::iterator it = entries_cache_.find( code );
+
+	for ( entries_cache_t::iterator it = entries_cache_.begin();
+	      entries_cache_.end() != it; it++ ){
+		if (  (*it).second->module_code() == code ){
+			ret_val = (*it).second;
+			break;
+		}
+	}
+        return ret_val;
+}
+
+entry_i*
+cache::get_entry( int entry_id ){
+        entry_i *ret_val = 0;
+	entries_cache_t::iterator it = entries_cache_.find( entry_id );
         if ( entries_cache_.end() != it ){
                 ret_val = (*it).second;
         }
         return ret_val;
 }
-
 
 cache::cache(){
 	sql::tables::modules table;
@@ -84,7 +97,7 @@ cache::cache(){
 	for ( sql::recordset< utils::tuple< sql::tables::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
 		modules::entry_i *entry = new modules::entry_i(  (*row)->field<0>()->get() );
 		entry->_add_ref();
-		entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
+		entries_cache_.insert( entries_cache_t::value_type( entry->id() , entry ) );
 	}
 }
 

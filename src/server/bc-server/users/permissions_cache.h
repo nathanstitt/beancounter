@@ -49,9 +49,9 @@ namespace users {
 		//! return container holding permissions that group has
 		perms_container groups_perms( group_i *group );
 		//! is group granted permission
-		bool has_perm( group_i *group,permission_i* perm );
+		inline bool has_perm( group_i *group,permission_i* perm );
 		//! is user granted permission
-		bool has_perm( users::user_i *user, permission_i *perm );
+		inline bool has_perm( users::user_i *user, permission_i *perm );
 		//! root permission
 		permission_i* root_perm();
 		//! get perm that is identified by perm_id
@@ -59,14 +59,16 @@ namespace users {
 		//! add permission
 		bool add_perm( permission_i *perm );
 		//! grant group permission
-		bool grant_perm_to_group( permission_i* perm, group_i *group );
+		bool grant_perm_to_group( group_i *group,permission_i *perm );
+		//! remove perm from group
+		bool remove_perm_from_group( group_i *group, permission_i *perm );
 	private:
 		struct callback : ::utils::callback {
 			bool shutdown();
 			callback* clone() const;
 			std::string name() const;
 		};
-
+		bool add_perm_to_group( group_i *group,permission_i *perm );
 		bool is_parent( permission_i *parent, permission_i *perm );
 
 
@@ -97,7 +99,7 @@ namespace users {
 		modules_hash_t modules_hash_;
 
 		// the root of the permission tree
-		permission_i *root_;
+		permission_i *root_perm_;
 		
 		groups_cache *gc_;
 

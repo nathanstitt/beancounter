@@ -155,9 +155,14 @@ user_i::sync(){
 
 
 CORBA::Boolean
-user_i::has_perm(const char* mod, CORBA::Short perm) {
+user_i::has_perm( modules::entry_ptr module, CORBA::Short perm ){
+
+	modules::cache *mc = modules::cache::instance();
+	modules::entry_i *entry = mc->get_entry( module->id() );
+
 	permissions_cache *pcache = permissions_cache::instance();
-	return pcache->has_perm( this, mod, perm );
+	//	return pcache->has_perm( this,  );
+	return true;
 }
 
 int
