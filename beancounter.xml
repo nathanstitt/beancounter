@@ -1,0 +1,19 @@
+<?xml version='1.0'?>
+
+<!-- 
+	This is the main configuration file for the BeanCounter program.
+  -->
+
+<configfile>
+	<database>
+		<gda-provider>OAFIID:GNOME_GDA_Provider_Postgres_Connection</gda-provider>
+		<dsn>omniturtle</dsn>
+		<host>postgres</host>
+		<port></port>
+		<options></options>
+		<debugtty></debugtty>
+		<database>omniturtle</database>
+		<user>nas</user>
+		<password></password>
+	</database>
+</configfile>

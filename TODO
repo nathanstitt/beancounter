@@ -1,0 +1,46 @@
+
+SERVER RELATED STUFF:
+
+corba based.
+
+pretty much everything else.
+
+
+
+
+
+SQL RELATED ITEMS:
+
+FIN basic layout of gl
+
+FIN basic layout of inventory
+
+FIN basic layout of users
+
+FIN basic layout of customers
+
+FIN basic layout of vendors
+
+FIN Add item attributes to sales order
+
+FIN Add recommended links to items
+
+FIN Time expired item prices for specials & bids.
+
+FIN Multi company table info  - Advoid the problem.  Each company resides in a seperate database.
+
+FIN User Authenication tables
+
+FIN User actions logging tables
+
+FIN GL Account Budgets
+
+FIN Inventory Content management
+
+FIN Allow items to have 'symbolic links' to other categories
+
+CLIENT RELATED:
+
+investigated wxwindows, looks pretty good for ui, perhaps add a ncurses mode?
+
+everything else :)

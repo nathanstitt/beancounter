@@ -1,0 +1,13 @@
+/* src/common/config.hh.in.  Generated automatically from configure.in by autoheader 2.13.  */
+
+#undef PACKAGE
+#undef CONFIG_FILE
+#undef DEBUG
+#undef PACKAGE_VERSION
+#undef PACKAGE_LIBRARY_VERSION
+#undef PACKAGE_MAJOR_VERSION
+#undef PACKAGE_MICRO_VERSION
+#undef PACKAGE_MINOR_VERSION
+
+/* Define if you have the <dlfcn.h> header file.  */
+#undef HAVE_DLFCN_H
