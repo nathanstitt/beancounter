@@ -26,32 +26,17 @@
 
 namespace SQL {
 
-	template <class NOTIFY_OBJ,class VALUE_TYPE,class TO_STR_FUNC,class FROM_STR_FUNC >
+	template <class NOTIFY_OBJ,class CONV_FUNC >
 	class notifying_field : public field {
 
 	public:
+		typedef typename CONV_FUNC::value_type value_type;
 		typedef NOTIFY_OBJ notify_obj;
-		typedef VALUE_TYPE value_type;
 
 		notifying_field( const std::string& name,
 				 const std::string& table,
 				 notify_obj* notify=0 ) :
 			field(name,table),
-			count_( new unsigned int(1) ),
-			count_mutex_( new omni_mutex ),
-			notify_(notify),
-			is_set_(false)
-
-		{
-			if ( notify_ ){
-				notify_->set_field( this );
-			}
-		}
-
-		notifying_field( notify_obj* notify=0 ) :
-			field(),
-			count_( new unsigned int(1) ),
-			count_mutex_( new omni_mutex ),
 			notify_(notify),
 			is_set_(false)
 		{
@@ -59,43 +44,7 @@ namespace SQL {
 				notify_->set_field( this );
 			}
 		}
-		
-		notifying_field( notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC > &ptr ) :
-			field(ptr.name(),ptr.table()),
-			count_( ptr.count_ ),
-			count_mutex_( ptr.count_mutex_ ),
-			notify_( ptr.notify_ ),
-			value_( ptr.value_ ),
-			is_set_( ptr.is_set_ )
-		{
-			count_mutex->lock();
-			(*count_) += 1;
-			count_mutex->unlock();
-			
-		
-		}
 
-		notifying_field & operator=(const notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC >& ptr){
-			count_mutex_->lock();
-			if (count_ && --(*count_)==0) {
-				count_mutex_->unlock();
-				delete count_;
-				delete count_mutex_;
-				if ( notify_ ) {
-					notify_->unset_field();
-				}
-			} else {
-				count_mutex_->unlock();
-			}
-			
-			name_ = ptr.name_;
-			table_ = ptr.table_;
-			count_ = ptr.count_;
-			count_mutex_ = ptr.count_mutex_;
-			notify_ = ptr.notify_;
-			value_ = ptr.value_;
-			is_set_ =  ptr.is_set_;
-		}
 
 		void set_notify( notify_obj* notify){
 			notify_ = notify;
@@ -106,15 +55,13 @@ namespace SQL {
 				}
 			}
 		}
-		
-		void set_value( value_type value){
-			// inform base class we were modified
-			this->set_modified( true );
-			value_ = value;
+
+		void set_value(const value_type &value){
 			is_set_=true;
+			value_ = value;
 			if ( notify_ ){
 				(*notify_)=value_;
-			}	
+			}
 		}
 
 		value_type get(){
@@ -128,26 +75,22 @@ namespace SQL {
 		}
 
 	private:
+		notifying_field( notifying_field<NOTIFY_OBJ,CONV_FUNC > &ptr );
+		notifying_field & operator=( notifying_field<NOTIFY_OBJ,CONV_FUNC >& ptr);
 		
-
-		unsigned int *count_;
-		omni_mutex *count_mutex_;
-
 		virtual void unset_notifying_field(){
 			notify_=0;
 		}
 
 		virtual void set_string_value( const std::string& value ){
-			this->set_value( from_string_( value ) );
+			this->set_value( conv_func.from_string( value ) );
 		}
 
 		virtual std::string string_curval(){
-			return to_string_( value_ );
+			return conv_func.to_string( value_ );
 		}
 
-		TO_STR_FUNC to_string_;
-		FROM_STR_FUNC from_string_;
-
+		CONV_FUNC conv_func;
 		notify_obj *notify_;
 		value_type value_;
 		bool is_set_;

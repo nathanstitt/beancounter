@@ -51,13 +51,16 @@ namespace MODULES {
         private:
                 int id_;
 		SQL::managed_row mr;
-		SQL::TABLES::modules::id<entry_i> where_;
 
-		SQL::TABLES::modules::modules_seq sequence_;
+		SQL::TABLES::modules::modules_seq_v sequence_;
+		SQL::TABLES::modules::id_v where_;
 
-		SQL::TABLES::modules::code<TYPES::string_obj_i> code_;
-		SQL::TABLES::modules::name<TYPES::string_obj_i> name_;
-		SQL::TABLES::modules::description<TYPES::string_obj_i> description_;
+		SQL::TABLES::modules::code_v code_;
+		SQL::TABLES::modules::name_n<TYPES::string_obj_i> name_;
+		SQL::TABLES::modules::description_n<TYPES::string_obj_i> description_;
+
+
+
 	};
 
 

@@ -24,12 +24,12 @@
 
 namespace SQL {
 
-	template <class VALUE_TYPE,class TO_STR_FUNC,class FROM_STR_FUNC >
+	template <class CONV_FUNC >
 	class valued_field : public field {
 
 	public:
 
-		typedef VALUE_TYPE value_type;
+		typedef typename CONV_FUNC::value_type value_type;
  
 		valued_field( const std::string name,const std::string& table) :
 			field(name,table)
@@ -37,7 +37,7 @@ namespace SQL {
 
 		}
 
-		void set( value_type value){
+		void set_value( value_type value){
 			value_ = value;
 		}
 
@@ -54,16 +54,14 @@ namespace SQL {
 		}
 
 		virtual void set_string_value( const std::string& value ){
-			this->set( from_string_( value ) );
+			this->set_value( conv_func.from_string( value ) );
 		}
 
 		virtual std::string string_curval(){
-			return to_string_( value_ );
+			return conv_func.to_string( value_ );
 		}
 
-		TO_STR_FUNC to_string_;
-		FROM_STR_FUNC from_string_;
-
+		CONV_FUNC conv_func;
 		value_type value_;
 	
 	};

@@ -37,7 +37,7 @@ namespace SQL {
 		std::string string_get();
 
 		bool is_modified();
-		void set_not_modified();
+		std::string final();
 
 		std::string operator=(const std::string& value);
 
@@ -55,7 +55,8 @@ namespace SQL {
 
 		virtual void set_string_value( const std::string& value ) = 0;
 		virtual std::string string_curval()=0;
-
+		
+		std::string orig_value_;
 		bool modified_;
 
 	};

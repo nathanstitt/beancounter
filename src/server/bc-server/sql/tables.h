@@ -30,53 +30,49 @@ namespace SQL {
         namespace TABLES {
 
                 //   table modules
-                class modules : public table {
-                public:
+                struct modules : public table {
+
                         modules() : table("modules"){ }
 
-			class modules_seq : public valued_field<int, UTILS::itostr,UTILS::strtoi > {
-			public:
-				modules_seq() : valued_field<int, UTILS::itostr,UTILS::strtoi >
-				( "modules_seq","modules" ) { }
-				virtual ~modules_seq() { }
-			};
-
-			template <class T>
-			class id : public notifying_field<T,int, UTILS::itostr,UTILS::strtoi > {
-			public:
-				id( T* notify = 0 ) : notifying_field<T,int, UTILS::itostr,UTILS::strtoi >
-				( "id","modules",notify ) { }
-				virtual ~id() { }
-			};
-
-			template <class T>
-			class code : public notifying_field<T,std::string, UTILS::strtostr, UTILS::strtostr > {
-			public:
-				code( T* notify = 0 ) : 
-					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
-				( "code","modules",notify ) { }
-				virtual ~code() { }
-			};
-
-			template <class T>
-			class name : public notifying_field<T,std::string,  UTILS::strtostr, UTILS::strtostr > {
-			public:
-				name( T* notify = 0 ) : 
-					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
-				( "name","modules",notify ) { }
-				virtual ~name() { }
-			};
-
-			template <class T>
-			class description : public notifying_field<T,std::string, UTILS::strtostr, UTILS::strtostr > {
-			public:
-				description( T* notify = 0 ) : 
-					notifying_field<T, std::string,  UTILS::strtostr, UTILS::strtostr >
-				( "description","modules",notify ) { }
-				virtual ~description() { }
+			struct modules_seq_v : public valued_field<UTILS::int_t> {
+				modules_seq_v() : valued_field<UTILS::int_t>( "modules_seq","modules" ) { }
 			};
 
 
+			template<class T>
+			struct id_n : public notifying_field<T,UTILS::int_t> {
+				id_n( T *notify = 0 ) : notifying_field<T,UTILS::int_t>( "id","modules",notify ) { }
+			};
+			struct id_v : public valued_field<UTILS::int_t> {
+				id_v() : valued_field<UTILS::int_t>( "id","modules" ) { }
+			};
+
+
+			template<class T>
+			struct code_n : public notifying_field<T,UTILS::str_t> {
+				code_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "code","modules",notify ) { }
+			};
+			struct code_v : public valued_field<UTILS::str_t> {
+				code_v() : valued_field<UTILS::str_t>( "code","modules" ) { }
+			};
+
+
+			template<class T>
+			struct name_n : public notifying_field<T,UTILS::str_t> {
+				name_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "name","modules",notify ) { }
+			};
+			struct name_v : public valued_field<UTILS::str_t> {
+				name_v() : valued_field<UTILS::str_t>( "name","modules" ) { }
+			};
+
+
+			template<class T>
+			struct description_n : public notifying_field<T,UTILS::str_t> {
+				description_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "description","modules",notify ) { }
+			};
+			struct description_v : public valued_field<UTILS::str_t> {
+				description_v() : valued_field<UTILS::str_t>( "description","modules" ) { }
+			};
                 };
 
 	}

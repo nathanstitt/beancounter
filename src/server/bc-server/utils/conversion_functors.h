@@ -24,13 +24,17 @@
 #include <stdlib.h>
 
 namespace UTILS {
-	struct strtoi : public std::unary_function< std::string,int> {
+	struct strtoi {
+		typedef int result_type;
+		typedef std::string argument_type;
 		result_type operator()(const argument_type& x) { 
 			return atoi( x.c_str() );
 		}
 	};
 
-	struct itostr : public std::unary_function<int,std::string> {
+	struct itostr {
+		typedef std::string result_type;
+		typedef int argument_type;
 		result_type operator()(argument_type x) { 
 			std::stringstream val;
 			val << x;
@@ -38,13 +42,22 @@ namespace UTILS {
 		}
 	};
 
-	struct strtostr : public std::unary_function<std::string,std::string> {
-		result_type operator()(argument_type x) { 
-			std::string ret_val;
-			ret_val = x;
-			return ret_val;
+	struct int_t {
+		typedef int value_type;
+		strtoi from_string;
+		itostr to_string;
+	};
+
+	struct str_t {
+		typedef std::string value_type;
+		value_type from_string(const std::string& str){
+			return std::string(str);
+		}
+		value_type to_string(const std::string& str){
+			return std::string(str);
 		}
 	};
+
 
 }
 
