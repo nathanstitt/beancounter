@@ -1,0 +1,88 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/*
+ * $Id$ 
+ * Copyright (C) 2002 Nathan Stitt  
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public  
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of   
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+
+
+#include "bc-server/modules/cache.h"
+
+using namespace MODULES;
+
+static cache* pinstance = 0;
+
+cache*
+cache::instance(){
+	if (pinstance == 0){  // is it the first call?
+                pinstance = new cache; // create sole instance
+        }
+        return pinstance;
+}
+
+
+bool
+cache::activate_module( const std::string& code ){
+	bool ret_val = false;
+	entry_i *entry = this->get_entry( code );
+	if ( entry ){
+		ret_val = entry->set_active( true );
+	}
+	return ret_val;
+}
+
+
+bool
+cache::activate_module( int id ){
+	bool ret_val = false;
+	entry_i *entry = this->get_entry( id );
+	if ( entry ){
+		ret_val = entry->set_active( true );
+	}
+	return ret_val;
+}
+
+entry_i*
+cache::get_entry( const std::string& code ){
+        entry_i *ret_val = 0;
+        s_cache_mutex.lock();
+	s_cache_t::iterator it = s_cache_.find( code );
+        if ( s_cache_.end() != it ){
+                ret_val = (*it).second;
+        }
+        s_cache_mutex.unlock();
+        return ret_val;
+}
+
+
+entry_i*
+cache::get_entry( int id ){
+        entry_i *ret_val = 0;
+        i_cache_mutex.lock();
+	i_cache_t::iterator it = i_cache_.find( id );
+        if ( i_cache_.end() != it ){
+                ret_val = (*it).second;
+        }
+        i_cache_mutex.unlock();
+        return ret_val;
+}
+
+
+cache::cache(){
+	
+
+}
+

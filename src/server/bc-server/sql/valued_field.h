@@ -37,8 +37,33 @@ namespace SQL {
 
 		}
 
+		valued_field() :
+			field("","")
+		{
+
+		}
+
+		valued_field( const valued_field<CONV_FUNC > &ptr ) :
+			field( ptr.name_,ptr.table_ ),
+			value_ ( ptr.value_ )
+		{
+
+		}
+
+		virtual valued_field<CONV_FUNC>* clone() const {
+			return new valued_field<CONV_FUNC>( *this );
+		}
+
+		virtual valued_field<CONV_FUNC>* create() const {
+			return new valued_field<CONV_FUNC>();
+		}
+
 		void set_value( value_type value){
-			value_ = value;
+			if ( ! this->is_set() ) {
+				this->string_set( conv_func.to_string( value ) );
+			} else {
+				value_ = value;
+			}
 		}
 
 		value_type get(){

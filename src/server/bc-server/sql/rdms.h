@@ -21,7 +21,7 @@
 #define SQL_H_FLAG
 
 #include "bc-server/sql/sql_ptr.h"
-
+#include "bc-server/utils/misc_functors.h"
 #include <string>
 
 extern "C" { 
@@ -34,6 +34,7 @@ extern "C" {
 
 #include <omniORB4/CORBA.h>
 #include <omniORB4/omniORB.h>
+
 
 
 //!  The SQL namespace
@@ -69,14 +70,6 @@ namespace SQL {
 		*/
 		bool exec();
 
-		//! For sql inserts where the value of the sequence column from the new row is needed
-		/*!
-		 this has a slightly higher overhead than just calling exec(), so if you don't need the sequence value,
-		 just use exec()
-		 @param sequence sequence to be checked
-		 @return value of sequence
-		*/
-		std::string insert(const std::string& sequence="");
 
 		//! Begin a transaction. 
 		/*!
@@ -131,6 +124,25 @@ namespace SQL {
 		//! abandon stored sql statement set with streams operators
 		void abandon_statement();
 
+
+		//! For sql inserts where the value of the sequence column from the new row is needed
+		/*!
+		 this has a slightly higher overhead than just calling exec(), so if you don't need the sequence value,
+		 just use exec()
+		 @param sequence sequence to be checked
+		 @return value of sequence
+		*/
+		template <class T>
+		bool insert( const std::string& sequence , T &container){
+			bool ret_val = this->exec();
+			if ( ret_val && ( ! sequence.empty() ) ) {
+				(*this) << "select currval(" << this->quote(sequence) << ")";
+				container = this->single_value();
+			}
+			return ret_val;
+		}
+
+
 		//! place values from first row selected by sqlstmt into container
 		template <class T>
 		int select_one( T &container ) {
@@ -153,20 +165,29 @@ namespace SQL {
 
 		//! place values from all rows selected by sqlstmt into containers
 		template <class T1, class T2 >
-		std::pair<int,int> select( T1 &container ) {
+		std::pair<int,int> select( T1 &rows,const T2 &example_row ) {
+			typedef typename T2::iterator iterator;
 			int num_vals = 0;
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			int x = 0;
 			int y = 0;
+
+			bool is_pointer =  UTILS::is_pointer<iterator>::value;
+
 			if ( PQresultStatus(res) == PGRES_TUPLES_OK ) {
 				int num_fields = PQnfields(res);
 				for ( ; x < PQntuples(res); x++ ) {
-					T2 row;
-					for ( y=0; y < num_fields; y++){
-						row.insert( row.end() , PQgetvalue(res, x,y ) );
+					T2 *row = new T2(example_row);
+					y = 0;
+					for ( iterator it = row->begin(); it != it.end(); it++ ){
+						if ( is_pointer ) {
+							(* (*it) ) = PQgetvalue(res, x,y++ );
+						} else {
+							(*it) = PQgetvalue(res, x,y++ );
+						}
 					}
-					(*container) = row;
-					container++;
+					(*rows) = row;
+					rows++;
 				}
 			}
 			PQclear(res);

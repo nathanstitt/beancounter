@@ -25,8 +25,10 @@ using namespace MODULES;
 
 entry_i::entry_i( int id, const std::string& label ) :
 	savable_i ( label ),
-	id_(id)
+	id_(id),
+	mr( SQL::TABLES::modules() )
 {
+
 	where_.set_value( id_ );
 
 	mr.add_field(code_);
@@ -35,13 +37,15 @@ entry_i::entry_i( int id, const std::string& label ) :
 
 	mr.get_values(where_);
 
-	name_.string_set("Resas");
+
 }
 
 entry_i::entry_i( const std::string& label ) :
 	savable_i ( label ),
-	id_( 0 )
+	id_( 0 ),
+	mr( SQL::TABLES::modules() )
 {
+
 	mr.add_field(code_);
 	mr.add_field(name_);
 	mr.add_field(description_);
@@ -55,22 +59,36 @@ entry_i::id(){
 	return id_;
 }
 
+
+CORBA::Boolean
+entry_i::is_active(){
+	return is_active_;
+}
+
+bool
+entry_i::set_active( bool value ){
+	is_active_ = value;
+	return true;
+}
+
 CORBA::Boolean 
 entry_i::sync(){
-	std::cout << "Sync()\n";
-	return mr.write_values();
+	bool ret_val =  mr.write_values();
+	if ( ! id_ ){
+		id_ = sequence_.get();
+	}
+	return ret_val;
 }
 
 MODULES::mcode
 entry_i::code(){
-	return CORBA::string_dup( "AS" );
+	return CORBA::string_dup( code_.string_get().c_str() );
 }
 
 TYPES::string_obj_ptr
 entry_i::name(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
 	name_.set_notify( ret_val );
-
 	return ret_val->_this();
 }
 

@@ -40,24 +40,17 @@ static omni_mutex sql_queue_mutex;
 bool 
 sql::exec() {
 	bool ret_val=true;
-	std::cout << "SQL: " << buffer_.curval() << "\n";
+	std::cout << ret_val  << " SQL: " << buffer_.curval();
 	PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 	if (PQresultStatus(res) != PGRES_COMMAND_OK) {
 		ret_val=false;
         }
+	std::cout << "\nRet: " << ret_val << "\n";
 	PQclear(res);
 	return ret_val;
 }
 
-std::string
-sql::insert(const std::string& sequence ){
-	std::string ret_val;
-	if ( this->exec() && ( ! sequence.empty() ) ) {
-		(*this) << "select currval(" << this->quote(sequence) << ")";
-		ret_val = this->single_value();
-	}
-	return ret_val;
-}
+
 
 bool
 sql::begin_trans() {

@@ -23,7 +23,8 @@
 
 using namespace SQL;
 
-managed_row::managed_row() :
+managed_row::managed_row( SQL::table table ) :
+	table_( table ),
 	where_( 0 ),
 	sequence_( 0 )
 {
@@ -53,10 +54,11 @@ managed_row::get_values( SQL::field &where ){
 	for ( iterator *field = first_field_; field ; field=field->next ){
 		(*sql) << comma << " " << field->field->name();
 	}
-	
+
 	(*sql) << " from " << where_->table() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
 
-	ret_val = sql->select_one< iterator >( *first_field_ );
+	iterator it = *first_field_;
+	ret_val = sql->select_one< iterator >( it );
 
 	return ret_val;
 }
@@ -68,16 +70,24 @@ managed_row::write_values(){
 	SQL::sql_ptr sql;
 	SQL::commas comma;
 	if ( where_ ) {
-		(*sql) << "update " << where_->table() << " set ";
+		(*sql) << "update " << table_ << " set ";
+		int num_modified = 0;
 		for ( iterator *field = first_field_; field ; field=field->next ){
+			(*(*field)).lock();
 			if ( (*(*field)).is_modified() ){
+				num_modified++;
 				(*sql) << comma << (*(*field)).name() << " = " << sql->quote( (*(*field)).final() ) << " ";
 			}
+			(*(*field)).unlock();
 		}
 		(*sql) << "where " << where_->name() << " = " << sql->quote( where_->string_get() );
-		sql->exec();
+		if ( num_modified ){
+			ret_val = sql->exec();
+		} else {
+			ret_val = true;
+		}
 	} else {
-		(*sql) << "insert into " << where_->table() << " (";
+		(*sql) << "insert into " << table_ << " (";
 		for ( iterator *field = first_field_; field ; field=field->next ){
 			(*sql) << comma << (*(*field)).name();
 		}
@@ -90,9 +100,9 @@ managed_row::write_values(){
 		(*sql) << ")";
 
 		if (  sequence_ ) {
-			(*sequence_) = sql->insert( sequence_->string_get() );
+			ret_val = sql->insert<SQL::field>( sequence_->name(), *sequence_ );
 		} else {
-			sql->exec();
+			ret_val = sql->exec();
 		}
 	}
 
@@ -130,7 +140,21 @@ managed_row::iterator::operator++(int){
 	}
 	return ret_val;
 }
+
 SQL::field&
 managed_row::iterator::operator*() const{
 	return *field;
 }
+
+void
+managed_row::delete_iterator( iterator *it ){
+	if ( it ){
+		this->delete_iterator( it->next );
+		delete(it);
+	}
+}
+
+managed_row::~managed_row(){
+	this->delete_iterator( first_field_ );
+}
+

@@ -33,32 +33,47 @@ namespace SQL {
 		typedef typename CONV_FUNC::value_type value_type;
 		typedef NOTIFY_OBJ notify_obj;
 
+		notifying_field() :
+			field("",""),
+			notify_(0)			
+		{
+
+		}
+
 		notifying_field( const std::string& name,
 				 const std::string& table,
 				 notify_obj* notify=0 ) :
 			field(name,table),
-			notify_(notify),
-			is_set_(false)
+			notify_(notify)			
 		{
 			if ( notify_ ){
 				notify_->set_field( this );
 			}
 		}
 
+		virtual notifying_field<NOTIFY_OBJ,CONV_FUNC>* clone() const {
+			return new notifying_field<NOTIFY_OBJ,CONV_FUNC>( *this );
+		}
+
+		virtual notifying_field<NOTIFY_OBJ,CONV_FUNC>* create() const {
+			return new notifying_field<NOTIFY_OBJ,CONV_FUNC>();
+		}
 
 		void set_notify( notify_obj* notify){
 			notify_ = notify;
 			if ( notify_ ) {
 				notify_->set_field( this );
-				if ( is_set_ ){
-					(*notify_)=value_;
-				}
+				(*notify_)=value_;
+			
 			}
 		}
 
 		void set_value(const value_type &value){
-			is_set_=true;
-			value_ = value;
+			if ( ! this->is_set() ) {
+				this->string_set( conv_func.to_string( value ) );
+			} else {
+				value_ = value;
+			}
 			if ( notify_ ){
 				(*notify_)=value_;
 			}
@@ -73,11 +88,13 @@ namespace SQL {
 				notify_->unset_field();
 			}
 		}
-
+		notifying_field( const notifying_field<NOTIFY_OBJ,CONV_FUNC > &ptr ) :
+			field( ptr.name_ , ptr.table_ ),
+			notify_( 0 )
+		{
+			
+		}
 	private:
-		notifying_field( notifying_field<NOTIFY_OBJ,CONV_FUNC > &ptr );
-		notifying_field & operator=( notifying_field<NOTIFY_OBJ,CONV_FUNC >& ptr);
-		
 		virtual void unset_notifying_field(){
 			notify_=0;
 		}
@@ -93,7 +110,6 @@ namespace SQL {
 		CONV_FUNC conv_func;
 		notify_obj *notify_;
 		value_type value_;
-		bool is_set_;
 	};
 }
 

@@ -22,7 +22,7 @@
 
 #include "bc-server/sql/field.h"
 
-
+#include <iostream>
 
 SQL::field::field(const std::string& name,
 		  const std::string& table ) :
@@ -40,6 +40,15 @@ SQL::field::field() :
 {
 
 }
+
+SQL::field::field( const SQL::field &ptr ) : 
+	name_(ptr.name_),
+	table_(ptr.table_),
+	is_set_( ptr.is_set_ )
+{
+
+};
+
 
 void
 SQL::field::lock(){
@@ -81,17 +90,23 @@ SQL::field::string_get(){
 }
 
 bool
+SQL::field::is_set(){
+	return is_set_;
+}
+
+
+bool
 SQL::field::is_modified(){
-	return ( ( ! is_set_ ) || ( this->string_curval() == orig_value_ ) );
+	std::cout << this->string_curval() << " " <<  orig_value_ << "\n";
+	return	( this->string_curval() != orig_value_ );
 }
 
 
 std::string
 SQL::field::final(){
-	std::string ret_val = orig_value_;
 	is_set_ = false;
 	orig_value_ = this->string_curval();
-	return ret_val;
+	return orig_value_;
 }
 
 std::string

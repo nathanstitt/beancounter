@@ -48,6 +48,40 @@ namespace UTILS {
 		itostr to_string;
 	};
 
+
+
+	struct strtobool {
+		typedef bool result_type;
+		typedef std::string argument_type;
+		result_type operator()(const argument_type& x) { 
+			result_type ret_val = false;
+			if ( "t" == x || "T" == x || "y" == x || "Y" == x || "1" == x ) {
+				ret_val = true;
+			}
+			return ret_val;
+		}
+	};
+
+	struct booltostr {
+		typedef bool argument_type;
+		typedef std::string result_type;
+		result_type operator()(argument_type x) { 
+			std::string ret_val;
+			if ( true == x ) {
+				ret_val = "t";
+			} else {
+				ret_val = "f";
+			}
+			return ret_val;
+		}
+	};
+
+	struct bool_t {
+		typedef bool value_type;
+		strtobool from_string;
+		booltostr to_string;
+	};
+
 	struct str_t {
 		typedef std::string value_type;
 		value_type from_string(const std::string& str){

@@ -123,6 +123,7 @@ module MODULES {
 
 	interface entry : TYPES::savable {
 		readonly attribute mcode code;
+		boolean is_active();
 		TYPES::string_obj name();
 		TYPES::string_obj description();
 	};
