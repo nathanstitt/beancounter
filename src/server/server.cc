@@ -69,7 +69,7 @@ main(int argc, char **argv)
 	PortableServer::POA_var poa;
 
 	try {
-		orb = CORBA::ORB_init(argc, argv, "omniORB3");
+		orb = CORBA::ORB_init(argc, argv, "omniORB4");
 
 		CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
 		poa = PortableServer::POA::_narrow(obj);
@@ -129,6 +129,7 @@ main(int argc, char **argv)
 // 		temp.empty();
 
 		//	login->_remove_ref();
+
 
 		PortableServer::POAManager_var pman = poa->the_POAManager();
 		pman->activate();
