@@ -23,40 +23,37 @@
 #include "bc-server/utils/hash_map.h"
 #include "bc-server/modules/entry.h"
 #include <string>
-#include <omnithread.h>
+
 
 namespace MODULES {
 	//! class cache, holds instances off all modules registered with the system
 	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
-	public:
-		//! return instance of the singleton
-		static cache* instance();
-		//! mark module as active
-		bool activate_module( const std::string& code );
-		//! mark module as active
-		bool activate_module( int id );
-		//! get class coresponding to code
-		entry_i* get_entry( const std::string& code );
-		//! get class coresponding to id
-		entry_i* get_entry( int id );
-		//! to be called upon program termination.
-		//! needed to keep shoddy memory leak detectors happy
-		void shutdown();
-	private:
 		cache();
 		~cache();
 		entry_i* find_module(  const std::string& code );
-		entry_i* find_module(  int id );
 
-		omni_mutex i_cache_mutex;
-		omni_mutex s_cache_mutex;
+		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > entries_cache_t;
+		entries_cache_t entries_cache_;
+	public:
+		//! return instance of the singleton
+		static cache* instance();
 
-		typedef gnu::hash_map<int, entry_i*, gnu::hash<int> > i_cache_t;
-		i_cache_t i_cache_;
+		//! get entry coresponding to code, returns null pointer
+		//! if entry does not exist
+		entry_i* get_entry( const std::string& code );
 
-		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > s_cache_t;
-		s_cache_t s_cache_;
+		//! to be called upon program termination.
+		//! needed to keep shoddy memory leak detectors happy
+		void shutdown();
+
+		template <class T>
+		bool all_entries( T &container ) {
+			for ( entries_cache_t::iterator it = entries_cache_.begin();
+			      entries_cache_.end() != it; it++ ){
+				*container++ =  (*it).second;
+			}
+		}
 	};
 }
 

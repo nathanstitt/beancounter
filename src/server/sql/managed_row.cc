@@ -92,21 +92,23 @@ managed_row::write_values(){
 	} else {
 		(*sql) << "insert into " << table_ << " (";
 		for ( iterator *field = first_field_; field ; field=field->next ){
-			if ( (* (*field) ).is_set() )
+			if ( (* (*field) ).is_set() ) {
 				(*sql) << comma << (*(*field)).name();
+			}
 		}
-		comma.reset();
-		(*sql) << " ) values ( ";
-		for ( iterator *field = first_field_; field ; field=field->next ){
-			(*sql) << comma << sql->quote ( (*(*field)).string_get() );
-		}
-
-		(*sql) << ")";
-
-		if (  sequence_ ) {
-			ret_val = sql->insert<SQL::base_field>( sequence_->name(), *sequence_ );
-		} else {
-			ret_val = sql->exec();
+		if ( comma.times_called() ) {
+			comma.reset();
+			(*sql) << " ) values ( ";
+			for ( iterator *field = first_field_; field ; field=field->next ){
+				(*sql) << comma << sql->quote ( (*(*field)).string_get() );
+			}
+			
+			(*sql) << ")";
+			if (  sequence_ ) {
+				ret_val = sql->insert<SQL::base_field>( sequence_->name(), *sequence_ );
+			} else {
+				ret_val = sql->exec();
+			}
 		}
 	}
 

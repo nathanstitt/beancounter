@@ -24,17 +24,13 @@ module TYPES {
 	interface base {
 		//! Is this record read-only, or may the user modify it?
 		readonly attribute boolean is_read_only;
-
 		//! Is this record linked to others?
 		//! ie, it's a reference to a forien key, and changing it also modify other records.
 		readonly attribute boolean is_linked;
-
 		//! Must this record have a value? Defaults to true.
 		readonly attribute boolean is_mandatory;
-
 		//! has an error occured?
 		readonly attribute ERRORS::type error;
-
 		//! The name of the object, should be suitable for showing to user.
 		readonly attribute string label;
 
@@ -51,16 +47,12 @@ module TYPES {
 	
 	//! A multiple choice object, which has a list of allowable values that may be selected.
 	interface multi_choice : base {
-
 		//! the index value of the option that should be initially selected
 		long selected();
-
 		//! set to option
 		boolean set( in long index );
-
 		//! is user allowed to add options to list?
 		readonly attribute boolean allow_add;
-
 		//! is user allowed to remove options from list?
 		readonly attribute boolean allow_remove;
 	};
@@ -68,36 +60,39 @@ module TYPES {
 
 	//! A multiple choice object, which has a list of allowable strings that may be selected.
 	interface multi_choice_string : multi_choice {
-
 		//! list of options that can be selected
 		string_seq options();
-
-
-
 		//! Add an option to list. Only valid if allow_add is true.
 		boolean add ( in string name );
-
 		//! Remove option from list.  Only valid if allow_remove is true
 		boolean remove (in string name);
 	};
 
 	interface string_obj : TYPES::base {
+		//! get value
 		string get();
+		//! set value
 		boolean set( in string val );
 	};
 
 	interface short_obj : TYPES::base {
+		//! get value
 		short get();
+		//! set value
 		boolean set(in short val);
 	};
 
 	interface long_obj : TYPES::base {
+		//! get value
 		long get();
+		//! set value
 		boolean set(in long val);
 	};
 
 	interface boolean_obj : TYPES::base {
+		//! get value
 		boolean get();
+		//! set value
 		boolean set(in boolean val);
 	};
 
@@ -122,17 +117,29 @@ module MODULES {
 	typedef string mcode;
 
 	interface entry : TYPES::savable {
+		//! code module goes by
 		readonly attribute mcode code;
+		//! return if module is active or not
 		boolean is_active();
+		//! name of module
 		TYPES::string_obj name();
+		//! description of module
 		TYPES::string_obj description();
 	};
 
 	typedef sequence<entry> modules_seq;
 
 	interface entries {
+		//! get sequence of all modules in system
 		modules_seq registered_modules();
-		entry is_registered( in mcode code );
+		//! get sequence of all active modules in system
+		modules_seq active_modules();
+		//! is module registered in system
+		boolean is_registered( in mcode code );
+		//! is module active in system
+		boolean is_active( in mcode code );
+		//! return module matching code
+		entry get_module( in mcode code );
 	};
 };
 

@@ -23,10 +23,11 @@
 #include "bc-server/sql/row_container.h"
 #include "bc-server/sql/tables/modules.h"
 #include "bc-server/sql/recordset.h"
-
+#include <omnithread.h>
 using namespace MODULES;
 
 static cache* pinstance = 0;
+static omni_mutex instance_mutex;
 
 cache*
 cache::instance(){
@@ -37,52 +38,16 @@ cache::instance(){
 }
 
 
-bool
-cache::activate_module( const std::string& code ){
-	bool ret_val = false;
-	entry_i *entry = this->get_entry( code );
-	if ( entry ){
-		ret_val = entry->set_active( true );
-	}
-	return ret_val;
-}
-
-
-bool
-cache::activate_module( int id ){
-	bool ret_val = false;
-	entry_i *entry = this->get_entry( id );
-	if ( entry ){
-		ret_val = entry->set_active( true );
-	}
-	return ret_val;
-}
 
 entry_i*
 cache::get_entry( const std::string& code ){
         entry_i *ret_val = 0;
-        s_cache_mutex.lock();
-	s_cache_t::iterator it = s_cache_.find( code );
-        if ( s_cache_.end() != it ){
+	entries_cache_t::iterator it = entries_cache_.find( code );
+        if ( entries_cache_.end() != it ){
                 ret_val = (*it).second;
         }
-        s_cache_mutex.unlock();
         return ret_val;
 }
-
-
-entry_i*
-cache::get_entry( int id ){
-        entry_i *ret_val = 0;
-        i_cache_mutex.lock();
-	i_cache_t::iterator it = i_cache_.find( id );
-        if ( i_cache_.end() != it ){
-                ret_val = (*it).second;
-        }
-        i_cache_mutex.unlock();
-        return ret_val;
-}
-
 
 void
 cache::shutdown(){
@@ -100,20 +65,19 @@ cache::cache(){
 
 	SQL::recordset rs( module , rc );
 
-	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
 
+	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
 		SQL::TABLES::modules::id<> *id = (*it)->get_field<SQL::TABLES::modules::id<> >(0);
 		if ( id ) {
 			MODULES::entry_i *entry = new MODULES::entry_i( id->get() );
-			i_cache_.insert( std::pair<int,entry_i*>( id->get() , entry ) );
-			s_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
+			entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
 		}
 	}
 }
 
 
 cache::~cache(){
-	for ( i_cache_t::iterator it = i_cache_.begin() ;  i_cache_.end() != it; it++ ){
-		delete ( (*it).second );
+	for ( entries_cache_t::iterator it = entries_cache_.begin() ;  entries_cache_.end() != it; it++ ){
+		(*it).second->_remove_ref();
 	}
 }

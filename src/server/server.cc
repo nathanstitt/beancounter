@@ -35,8 +35,10 @@
 #include <dlfcn.h>
 #include "bc-server/sql/field.h"
 #include "bc-server/modules/entry.h"
+#include "bc-server/modules/entries.h"
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
+
 std::string mem_use ();
 
 
@@ -76,11 +78,20 @@ main(int argc, char **argv)
 	//	std::ofstream out("log.of"); // Write
 	UTILS::initialize_logging( std::cout, LOG_DEBUG );
 
+	MODULES::entries_i *en = new MODULES::entries_i;
+
+	(*LOG(LOG_DEBUG,"server")) << en->is_registered( "CORE" ) << std::endl;
 	//MODULES::entry_i *entry = new MODULES::entry_i(1);
 
-	MODULES::cache *cache = MODULES::cache::instance();
+	//MODULES::cache *cache = MODULES::cache::instance();
 
+	
+	
+
+	init_corba( argc,argv );
 	return 0;
+
+	
 }
 
 bool init_corba(int argc, char **argv){

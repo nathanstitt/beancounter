@@ -39,7 +39,7 @@ namespace SQL {
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, const SQL::commas& comma );
+std::ostream & operator << ( std::ostream& out_stream, SQL::commas& comma );
 
 #endif // _SQL_COMMAS_H_
 
