@@ -7,5 +7,4 @@ autoheader
 aclocal -I ./
 autoconf
 automake --add-missing
-./configure --enable-debug
-touch stamp-h.in 
+#./configure --enable-debug
