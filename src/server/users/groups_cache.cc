@@ -122,6 +122,7 @@ groups_cache::load_groups(){
 		for ( sql::recordset<tuple_type>::iterator row = rs.begin(); rs.end() != row; row++ ){
 			if ( ! keys.count( (*row)->field<0>()->get() ) ) { // make sure we haven't already inserted it
 				if ( (*row)->field<0>()->get() == (*row)->field<1>()->get() ) {
+					(*LOG(LOG_DEBUG,"grps_cache"))  << "Loading Group id: " << (*row)->field<0>()->get() << std::endl;
 					root_group_ = new users::group_i( (*row)->field<0>()->get() );
 					root_group_->_add_ref();
 					group_hash_mutex.lock();

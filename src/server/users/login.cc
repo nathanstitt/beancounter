@@ -49,14 +49,14 @@ login_i::attempt(const char* user, const char* password){
 	sql::recordset< tuple_type >::iterator row = rs.begin();
 	if ( ! rs.empty() ){ // did we find user in database?
 		if ( ! (*row)->field<1>()->get() ) { // is accout not disabled?
-// 			if ( utils::crypt::compare( password,(*row)->field<0>()->get() ) ) { // is password correct?
-// 				users::user_i *usr = new users::user_i(1);
-// 				users::current_user *cu = users::current_user::instance();
-// 				cu->login(usr);
-// 				usr->_add_ref();
-// 				(*LOG(LOG_INFO,"login")) << "New Login for " << user << std::endl;
-// 				ret_val = usr->_this();
-// 			}
+			if ( utils::crypt::compare( password,(*row)->field<0>()->get() ) ) { // is password correct?
+				users::user_i *usr = new users::user_i(1);
+				users::current_user *cu = users::current_user::instance();
+				cu->login(usr);
+				usr->_add_ref();
+				(*LOG(LOG_INFO,"login")) << "New Login for " << user << std::endl;
+				ret_val = usr->_this();
+			}
 		}
 	}
 

@@ -31,11 +31,7 @@ extern "C" {
 }
 
 #include <iostream>
-//#include <streambuf>
-#include <iostream>
 
-#include <omniORB4/CORBA.h>
-#include <omniORB4/omniORB.h>
 
 //!  The sql namespace
 /*!

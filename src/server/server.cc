@@ -35,6 +35,7 @@
 
 #include "bc-server/utils/crypt_pass.h"
 #include "bc-server/utils/signals.h"
+#include "bc-server/users/user.h"
 
 static CORBA::ORB_var orb;
 PortableServer::POA_var poa;
@@ -48,8 +49,12 @@ int main(int argc, char **argv)
 {
 	bool status = true;
 	utils::initialize_objects iop;
+
+
 	if ( iop() ) {
 		(*LOG(LOG_NOTICE,"server")) << "objects notified cleanly" << std::endl;
+		std::string crypted = utils::crypt::encrypt( "test" );
+
 		if ( utils::startup(orb) ){
 			(*LOG(LOG_NOTICE,"server")) << "objects started cleanly" << std::endl;
 			(*LOG(LOG_NOTICE,"server")) << "now starting corba services" << std::endl;
@@ -64,8 +69,7 @@ int main(int argc, char **argv)
 	
 // 	(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
 
-// 	std::string crypted = utils::crypt::encrypt( "test" );
-
+ 
 // 	std::cout << "crypt: " << crypted << " compares " << utils::crypt::compare("test",crypted) << std::endl;
 
 
