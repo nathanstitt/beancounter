@@ -28,7 +28,7 @@ SQL::field::field(const std::string& name,
 		  const std::string& table ) :
 	name_(name),
 	table_(table),
-	modified_( false )
+	is_set_( false )
 {
 
 }
@@ -36,7 +36,7 @@ SQL::field::field(const std::string& name,
 SQL::field::field() :
 	name_(""),
 	table_(""),
-	modified_( false )
+	is_set_( false )
 {
 
 }
@@ -53,7 +53,12 @@ SQL::field::table(){
 
 void
 SQL::field::string_set(const std::string& value ){
-	modified_ = true;
+	is_set_mutex_.lock();
+	if ( ! is_set_ ) {
+		orig_value_ = value;
+		is_set_=true;
+	}
+	is_set_mutex_.unlock();
 	this->set_string_value(value);
 }
 
@@ -64,26 +69,25 @@ SQL::field::string_get(){
 
 bool
 SQL::field::is_modified(){
-	return modified_;
+	return ( ( ! is_set_ ) || ( this->string_curval() == orig_value_ ) );
 }
 
-void
-SQL::field::set_not_modified(){
-	modified_ = false;
+
+std::string
+SQL::field::final(){
+	std::string ret_val = orig_value_;
+	is_set_ = false;
+	orig_value_ = this->string_curval();
+	return ret_val;
 }
 
 std::string
 SQL::field::operator=(const std::string& value){
-	modified_ = true;
-	this->set_string_value(value);
+	this->string_set(value);
 	return value;
 }
 
 
-void
-SQL::field::set_modified(bool val){
-	modified_ = val;
-}
 
 void
 SQL::field::unset_notify(){

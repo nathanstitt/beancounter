@@ -35,6 +35,7 @@ entry_i::entry_i( int id, const std::string& label ) :
 
 	mr.get_values(where_);
 
+	name_.string_set("Resas");
 }
 
 entry_i::entry_i( const std::string& label ) :
@@ -56,12 +57,12 @@ entry_i::id(){
 
 CORBA::Boolean 
 entry_i::sync(){
-	return true;
+	std::cout << "Sync()\n";
+	return mr.write_values();
 }
 
 MODULES::mcode
 entry_i::code(){
-	
 	return CORBA::string_dup( "AS" );
 }
 
@@ -69,6 +70,7 @@ TYPES::string_obj_ptr
 entry_i::name(){
 	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
 	name_.set_notify( ret_val );
+
 	return ret_val->_this();
 }
 

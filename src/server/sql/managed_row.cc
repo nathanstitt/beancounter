@@ -71,10 +71,10 @@ managed_row::write_values(){
 		(*sql) << "update " << where_->table() << " set ";
 		for ( iterator *field = first_field_; field ; field=field->next ){
 			if ( (*(*field)).is_modified() ){
-				(*sql) << comma << (*(*field)).name() << " = " << sql->quote( (*(*field)).string_get() ) << " ";
+				(*sql) << comma << (*(*field)).name() << " = " << sql->quote( (*(*field)).final() ) << " ";
 			}
 		}
-		(*sql) << "where " << where_->table() << " = " << sql->quote( where_->string_get() );
+		(*sql) << "where " << where_->name() << " = " << sql->quote( where_->string_get() );
 		sql->exec();
 	} else {
 		(*sql) << "insert into " << where_->table() << " (";

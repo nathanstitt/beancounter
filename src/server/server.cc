@@ -69,7 +69,7 @@ main(int argc, char **argv)
 
 	MODULES::entry_i *entry = new MODULES::entry_i(1);
 
-
+	std::cout << "sync ret: " << entry->sync() << "\n";
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
 

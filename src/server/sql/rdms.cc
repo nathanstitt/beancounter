@@ -40,6 +40,7 @@ static omni_mutex sql_queue_mutex;
 bool 
 sql::exec() {
 	bool ret_val=true;
+	std::cout << "SQL: " << buffer_.curval() << "\n";
 	PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 	if (PQresultStatus(res) != PGRES_COMMAND_OK) {
 		ret_val=false;
@@ -118,16 +119,16 @@ sql::in_trans() {
 std::string 
 sql::quote(const std::string& st, bool enclose ) {
 	std::string ret_val = st;
-// 	char *to = new char[ ( st.length() * 2 ) + 1 ];
-// 	PQescapeString ( to, st.c_str(), st.length() );
-// 	if ( enclose ){
-// 		ret_val = "'";
-// 		ret_val += to;
-// 		ret_val += "'";
-// 	} else {
-// 		ret_val = to;
-// 	}
-// 	delete ( to );
+ 	char *to = new char[ ( st.length() * 2 ) + 1 ];
+ 	PQescapeString ( to, st.c_str(), st.length() );
+ 	if ( enclose ){
+ 		ret_val = "'";
+ 		ret_val += to;
+ 		ret_val += "'";
+ 	} else {
+ 		ret_val = to;
+ 	}
+ 	delete ( to );
 	return ret_val;
 }
 

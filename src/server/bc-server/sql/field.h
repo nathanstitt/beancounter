@@ -22,6 +22,7 @@
 #define _SQL_FIELD_H_
 
 #include <string>
+#include <omnithread.h>
 
 namespace SQL {
 	class field {
@@ -29,6 +30,10 @@ namespace SQL {
 		field( const std::string& name,
 		       const std::string& table );
 		field();
+
+
+		void lock();
+		void unlock();
 
 		std::string name();
 		std::string table();
@@ -44,21 +49,21 @@ namespace SQL {
 		void unset_notify();
 
 		~field();
-	protected:
-		void set_modified(bool val);
+
+	private:
 		std::string name_;
 		std::string table_;
-	private:
 
 		field & operator=(const field& ptr);
 		virtual void unset_notifying_field()=0;
 
 		virtual void set_string_value( const std::string& value ) = 0;
 		virtual std::string string_curval()=0;
-		
-		std::string orig_value_;
-		bool modified_;
 
+		std::string orig_value_;
+		bool is_set_;
+		omni_mutex is_set_mutex_;
+		omni_mutex value_mutex_;
 	};
 }
 
