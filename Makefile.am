@@ -1,3 +1,1 @@
-
-
-#SUBDIRS = src
+SUBDIRS = src
