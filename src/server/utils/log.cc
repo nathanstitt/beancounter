@@ -24,7 +24,9 @@
 #include <unistd.h>
 #include <iostream>
 #include <iomanip>
+
 typedef gnu::hash_map<const char*,log_level,gnu::hash<const char*> > log_cats_t;
+
 static log_cats_t log_cats_;
 static omni_mutex hash_mutex_;
 

@@ -15,6 +15,8 @@ types/libtypes.a \
 sql/libsql.a \
 utils/libutils.a \
 ../bc-corba/libcorba.a \
-$(XML_LIBS) \
-$(SQL_LIBS) \
-$(CORBA_LIBS) 
+$(SQL_LIBS) 
+
+#$(XML_LIBS) \
+#$(SQL_LIBS) \
+#$(CORBA_LIBS) 

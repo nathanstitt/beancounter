@@ -22,6 +22,7 @@
 #define _SQL_TABLE_H_
 
 #include <iostream>
+#include <string>
 
 namespace SQL {
 	//! table class, basically a wrapper around std::string at present

@@ -49,7 +49,7 @@ commas::reset(){
 }
 
 std::ostream &
-::operator << ( std::ostream& out_stream, SQL::commas &comma ){
+operator << ( std::ostream& out_stream, SQL::commas &comma ){
 	out_stream << comma.get();
         return out_stream;
 }

@@ -78,7 +78,7 @@ AC_CACHE_CHECK(for omnithreads,
 
 if  test ! $check_omnithreads = yes
 then
-	AC_MSG_ERROR("unable to link with omnithreads")
+	AC_MSG_ERROR("unable to link with omnithreads - was omnthread lib created with the same compiler you are useing?")
 	omni=no
 fi
 
@@ -100,7 +100,7 @@ AC_CACHE_CHECK(whether we can link with omniORB4,
 
 if  test ! $cv_check_omniORBlib = yes
 then
-    AC_MSG_ERROR("omniORB library linking failed")
+    AC_MSG_ERROR("omniORB library linking failed - was omniORB lib created with the same compiler you are useing?")
     omni=no
 fi
 

@@ -29,8 +29,8 @@ extern "C" {
 #include "postgresql/libpq-fe.h"
 }
 
-#include <ostream>
-#include <streambuf>
+#include <iostream>
+//#include <streambuf>
 #include <iostream>
 
 #include <omniORB4/CORBA.h>

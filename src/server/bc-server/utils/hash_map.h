@@ -29,7 +29,7 @@
  */
 
 
-#if (! defined (__GNUC__) || (__GNUC__ < 3))
+#if (__GNUC__ < 3)
 
 #include <hash_map>
 namespace gnu = std;
@@ -41,8 +41,10 @@ namespace gnu = std;
 #if ( __GNUC_MINOR__ > 0 )
 
 namespace gnu = __gnu_cxx;
+#else
+namespace gnu = std;
+
 
 #endif
-
 
 #endif

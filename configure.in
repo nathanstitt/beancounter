@@ -98,11 +98,6 @@ if test "x$omni" = xno; then
 fi
 
 if test x$clientonly = xfalse; then
-
-
-	XML_REQUIRED_VERSION=2.4.10
-	AM_PATH_XML2(2.4.0,,AC_MSG_ERROR([Cannot find correct lib xml version]))
-
 	SQL_CFLAGS=""
 	SQL_LIBS="-lpq"
 	AC_SUBST(SQL_CFLAGS)
@@ -114,7 +109,7 @@ fi
 CPPFLAGS="$SQL_CFLAGS $OMNI_CFLAGS $OPTIMIZATION"
 AC_SUBST(CPPFLAGS)
 
-LDADD="$XML_LIBS $SQL_LIBS) $CORBA_LIBS"
+LDADD="$SQL_LIBS $CORBA_LIBS"
 AC_SUBST(LDADD)
 
 

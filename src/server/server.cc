@@ -49,6 +49,7 @@ int main(int argc, char **argv)
 
 		(*LOG(LOG_NOTICE,"server")) << "begining operation - starting corba" << std::endl;
 		init_corba( argc,argv );
+		(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
 	} else {
 		(*LOG(LOG_NOTICE,"server")) << "failed to start server" << std::endl;
 	}
