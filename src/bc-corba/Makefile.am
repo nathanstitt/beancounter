@@ -9,12 +9,12 @@ CXXFLAGS = -Wall $(OPTIMIZATION) $(CORBA_CFLAGS)
 
 
 %.cc:  @top_srcdir@/src/idl/%.idl
-	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc @top_srcdir@/src/idl/$*.idl
+	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc -Wbh=.h @top_srcdir@/src/idl/$*.idl
 
 %.hh:  @top_srcdir@/src/idl/%.idl
-	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc @top_srcdir@/src/idl/$*.idl
+	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc -Wbh=.h @top_srcdir@/src/idl/$*.idl
 
 mostlyclean-am:
-	-rm -f *.cc *.o core *.hh *.a
+	-rm -f *.cc *.o core *.h *.a
 clean-am:
-	-rm -f *.cc *.o core *.hh *.a
+	-rm -f *.cc *.o core *.h *.a

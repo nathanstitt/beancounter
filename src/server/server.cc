@@ -25,7 +25,10 @@
 #include <fstream.h>
 
 #include "config.hh"
-#include "bc-corba/beancounter.hh"
+#include "bc-corba/beancounter.h"
+
+#include "bc-server/types/string_obj.h"
+
 #include <omnithread.h>
 #include <signal.h>
 
@@ -84,7 +87,9 @@ main(int argc, char **argv)
 
 
 
-		USERS::login_i *login = new USERS::login_i();
+		//		USERS::login_i *login = new USERS::login_i();
+		TYPES::string_obj_i *login = new TYPES::string_obj_i();
+
 		PortableServer::ObjectId_var login_id = poa->activate_object( login );
 		obj = login->_this();
 

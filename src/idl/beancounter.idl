@@ -19,8 +19,7 @@ module ERRORS {
 	};
 };
 
-
-module OBJECTS {
+module TYPES {
 
 	//! the glorious base object, all power derives from this->
 	interface base {
@@ -40,38 +39,70 @@ module OBJECTS {
 		//! The name of the object, should be suitable for showing to user.
 		readonly attribute string label;
 
-		//! The value of the object.  Shown for display
-		//! only purposes when the object is readonly
-		readonly attribute string as_string;
-
 	};
-};
 
 
-module TYPES {
+	//! an  object which performs the database query to initilize itself and it's base objects.
+	//! it needs sync() called so that it knows when to save itself.
+	interface savable : base {
+		//! Commit changes made to database, returns true on success, false on failure.
+		boolean sync();
+	};
+
+	
+	//! A multiple choice object, which has a list of allowable values that may be selected.
+	interface multi_choice : base {
+
+		//! the index value of the option that should be initially selected
+		long selected();
+
+		//! set to option
+		boolean set( in long index );
+
+		//! is user allowed to add options to list?
+		readonly attribute boolean allow_add;
+
+		//! is user allowed to remove options from list?
+		readonly attribute boolean allow_remove;
+	};
 
 
-	interface string_obj : OBJECTS::base {
+	//! A multiple choice object, which has a list of allowable strings that may be selected.
+	interface multi_choice_string : multi_choice {
+
+		//! list of options that can be selected
+		string_seq options();
+
+
+
+		//! Add an option to list. Only valid if allow_add is true.
+		boolean add ( in string name );
+
+		//! Remove option from list.  Only valid if allow_remove is true
+		boolean remove (in string name);
+	};
+
+	interface string_obj : TYPES::base {
 		string get();
 		boolean set( in string val );
 	};
 
-	interface short_obj : OBJECTS::base {
+	interface short_obj : TYPES::base {
 		short get();
 		boolean set(in short val);
 	};
 
-	interface long_obj : OBJECTS::base {
+	interface long_obj : TYPES::base {
 		long get();
 		boolean set(in long val);
 	};
 
-	interface boolean_obj : OBJECTS::base {
+	interface boolean_obj : TYPES::base {
 		boolean get();
 		boolean set(in boolean val);
 	};
 
- 	interface date_obj : OBJECTS::base {
+ 	interface date_obj : TYPES::base {
 		//! return the date as a unix timestamp value
 		long get();
 		//! set the date class
@@ -87,71 +118,11 @@ module TYPES {
 
 
 
-module CONTACT_METHODS {
-
-	interface territory : OBJECTS::base { };
-
-	interface country : OBJECTS::base { };
-
-	//!  an address
-	interface address : OBJECTS::base {
-		//! Date last modified
-		readonly attribute TYPES::date_obj last_modified;
-		//! First line of address
-		TYPES::string_obj line1();
-		//! Second line of address
-		TYPES::string_obj line2();
-		//! City
-		TYPES::string_obj city();
-		//! Territory: in US state, in Canada territory, etc.
-		CONTACT_METHODS::territory territory();
-		//! Country
-		CONTACT_METHODS::country country();
-		//! Postal Code, ie zip.
-		TYPES::long_obj postal_code();
-		//! return the address in standard postal format, ready for printing
-		readonly attribute string printed_format;
-	};
-
-};
-
-module PEOPLE {
-	//!  A person
-	/*!
-	  people who's records are held in
-	  the system
-	*/
-	interface person : OBJECTS::base {
-		TYPES::string_obj first_name();
-		TYPES::string_obj last_name();
-		TYPES::string_obj middle_name();
-		TYPES::string_obj title();
-		TYPES::string_obj surname();
-		
-		CONTACT_METHODS::address home_address();
-		
-		readonly attribute TYPES::date_obj last_modified;
-
-	};
-};
-
-module USERS {
-	// forward declaration
-	interface group;
-	//! sequence of group objects
-	typedef sequence<group> groups_seq;
-
-	interface user;
-	//! sequence of user objects
-	typedef sequence<user> users_seq;
-
-};
-
 module MODULES {
 
 	typedef string mcode;
 
-	interface entry : OBJECTS::base {
+	interface entry : TYPES::base {
 		readonly attribute mcode code;
 		TYPES::string_obj name();
 		TYPES::string_obj description();
@@ -181,7 +152,7 @@ module PERMISSIONS {
 	//! sequence of results returned from the query.
 	//	typedef sequence<perm_result> results_seq;
 
-	interface permission : OBJECTS::base {
+	interface permission : TYPES::base {
 		TYPES::string_obj name();
 		TYPES::string_obj description();
 
@@ -209,7 +180,7 @@ module USERS {
 
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
-	interface user : OBJECTS::base {
+	interface user : TYPES::base {
 
 		//! Date user last logged in
 		TYPES::date_obj last_login();
@@ -235,9 +206,6 @@ module USERS {
 		//! list of groups account belongs to
 		USERS::groups_seq groups();
 
-		//! retrieve the users personal info record
-		PEOPLE::person person_info();
-
 	};
 
 	//! Login, performs an interactive login of an user.
@@ -252,7 +220,7 @@ module USERS {
 	
 
 	/*!  group, holds all information about a user group.  */ 
-	interface group : OBJECTS::base {
+	interface group : TYPES::base {
 		short id();
 		TYPES::string_obj name();
 
