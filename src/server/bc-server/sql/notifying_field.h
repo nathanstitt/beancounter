@@ -39,9 +39,9 @@ namespace SQL {
 			field(name,table),
 			count_( new unsigned int(1) ),
 			count_mutex_( new omni_mutex ),
-			notify_(notify)
+			notify_(notify),
 			value_(0),
-			is_set(false)
+			is_set_(false)
 
 		{
 			if ( notify_ ){
@@ -55,7 +55,7 @@ namespace SQL {
 			count_mutex_( new omni_mutex ),
 			notify_(notify),
 			value_(0),
-			is_set(false)
+			is_set_(false)
 		{
 			if ( notify_ ){
 				notify_->set_field( this );
@@ -68,7 +68,7 @@ namespace SQL {
 			count_mutex_( ptr.count_mutex_ ),
 			notify_( ptr.notify_ ),
 			value_( ptr.value_ ),
-			is_set( ptr.is_set )
+			is_set_( ptr.is_set )
 			
 		{
 			count_mutex->lock();
@@ -97,7 +97,7 @@ namespace SQL {
 			count_mutex_ = ptr.count_mutex_;
 			notify_ = ptr.notify_;
 			value_ = ptr.value_;
-			is_set =  ptr.is_set;
+			is_set_ =  ptr.is_set_;
 		}
 
 		void set_notify( notify_obj* notify){
