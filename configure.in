@@ -103,8 +103,8 @@ if test x$clientonly = xfalse; then
 	XML_REQUIRED_VERSION=2.4.10
 	AM_PATH_XML2(2.4.0,,AC_MSG_ERROR([Cannot find correct lib xml version]))
 
-	SQL_CFLAGS="-I/usr/local/pgsql/include"
-	SQL_LIBS="-L/usr/local/pgsql/lib -lpq"
+	SQL_CFLAGS=""
+	SQL_LIBS="-lpq"
 	AC_SUBST(SQL_CFLAGS)
 	AC_SUBST(SQL_LIBS)
 

@@ -59,7 +59,6 @@ sql::insert(const std::string& sequence ){
 	return ret_val;
 }
 
-
 bool
 sql::begin_trans() {
 	bool ret_val;

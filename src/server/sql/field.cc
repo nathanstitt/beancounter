@@ -41,6 +41,19 @@ SQL::field::field() :
 
 }
 
+void
+SQL::field::lock(){
+	value_mutex_.lock();
+}
+
+
+void
+SQL::field::unlock(){
+	value_mutex_.unlock();
+}
+
+
+
 std::string
 SQL::field::name(){
 	return name_;
@@ -53,12 +66,12 @@ SQL::field::table(){
 
 void
 SQL::field::string_set(const std::string& value ){
-	is_set_mutex_.lock();
+	value_mutex_.lock();
 	if ( ! is_set_ ) {
 		orig_value_ = value;
 		is_set_=true;
 	}
-	is_set_mutex_.unlock();
+	value_mutex_.unlock();
 	this->set_string_value(value);
 }
 
