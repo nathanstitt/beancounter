@@ -1,3 +1,13 @@
+
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+
+#pragma prefix "omniturtle.com"
+
+#ifndef __CORE_IDL__
+#define __CORE_IDL__
+
+#include "beancounter.idl"
+
 module MODULES {
 	module CORE {
 
@@ -8,3 +18,5 @@ module MODULES {
 
 	};
 };
+
+#endif // __CORE_IDL__

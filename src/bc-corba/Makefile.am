@@ -1,0 +1,20 @@
+noinst_LIBRARIES = libcorba.a
+
+libcorba_a_SOURCES = beancounter.cc core.cc
+
+
+INCLUDES = -I@top_srcdir@/src/bc-corba
+
+CXXFLAGS = -Wall $(OPTIMIZATION) $(CORBA_CFLAGS)
+
+
+%.cc:  @top_srcdir@/src/idl/%.idl
+	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc @top_srcdir@/src/idl/$*.idl
+
+%.hh:  @top_srcdir@/src/idl/%.idl
+	omniidl -bcxx -I@top_srcdir@/src/idl -Wbs=.cc @top_srcdir@/src/idl/$*.idl
+
+mostlyclean-am:
+	-rm -f *.cc *.o core *.hh *.a
+clean-am:
+	-rm -f *.cc *.o core *.hh *.a

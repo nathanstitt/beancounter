@@ -41,8 +41,6 @@ AC_DEFINE_UNQUOTED(PACKAGE_MICRO_VERSION, $PACKAGE_MICRO_VERSION)
 
 AM_INIT_AUTOMAKE($PACKAGE, $VERSION, no-define)
 
-
-
 AC_PROG_RANLIB
 AC_PROG_CXX
 AC_PROG_INSTALL
@@ -115,14 +113,22 @@ if test x$clientonly = xfalse; then
 	AC_SUBST(SQL_CFLAGS)
 	AC_SUBST(SQL_LIBS)
 
-
 fi
 
 
+CPPFLAGS="$SQL_CFLAGS $OMNI_CFLAGS $OPTIMIZATION"
+AC_SUBST(CPPFLAGS)
 
-	AC_OUTPUT(
-		Makefile
-	)
+LDADD="$XML_LIBS $SQL_LIBS) $CORBA_LIBS"
+AC_SUBST(LDADD)
+
+AC_OUTPUT(
+	Makefile
+	src/Makefile
+	src/bc-corba/Makefile
+
+	src/server/Makefile
+)
 
 
 

@@ -51,28 +51,27 @@ module OBJECTS {
 module TYPES {
 
 
-	interface string_t : OBJECTS::base {
+	interface string_obj : OBJECTS::base {
 		string get();
 		boolean set( in string val );
-
 	};
 
-	interface short_t : OBJECTS::base {
+	interface short_obj : OBJECTS::base {
 		short get();
 		boolean set(in short val);
 	};
 
-	interface long_t : OBJECTS::base {
+	interface long_obj : OBJECTS::base {
 		long get();
 		boolean set(in long val);
 	};
 
-	interface boolean_t : OBJECTS::base {
+	interface boolean_obj : OBJECTS::base {
 		boolean get();
 		boolean set(in boolean val);
 	};
 
- 	interface date_t : OBJECTS::base {
+ 	interface date_obj : OBJECTS::base {
 		//! return the date as a unix timestamp value
 		long get();
 		//! set the date class
@@ -97,19 +96,19 @@ module CONTACT_METHODS {
 	//!  an address
 	interface address : OBJECTS::base {
 		//! Date last modified
-		readonly attribute TYPES::smart_date last_modified;
+		readonly attribute TYPES::date_obj last_modified;
 		//! First line of address
-		TYPES::smart_string line1();
+		TYPES::string_obj line1();
 		//! Second line of address
-		TYPES::smart_string line2();
+		TYPES::string_obj line2();
 		//! City
-		TYPES::smart_string city();
+		TYPES::string_obj city();
 		//! Territory: in US state, in Canada territory, etc.
 		CONTACT_METHODS::territory territory();
 		//! Country
 		CONTACT_METHODS::country country();
 		//! Postal Code, ie zip.
-		TYPES::smart_long postal_code();
+		TYPES::long_obj postal_code();
 		//! return the address in standard postal format, ready for printing
 		readonly attribute string printed_format;
 	};
@@ -123,15 +122,15 @@ module PEOPLE {
 	  the system
 	*/
 	interface person : OBJECTS::base {
-		TYPES::smart_string first_name();
-		TYPES::smart_string last_name();
-		TYPES::smart_string middle_name();
-		TYPES::smart_string title();
-		TYPES::smart_string surname();
+		TYPES::string_obj first_name();
+		TYPES::string_obj last_name();
+		TYPES::string_obj middle_name();
+		TYPES::string_obj title();
+		TYPES::string_obj surname();
 		
 		CONTACT_METHODS::address home_address();
 		
-		readonly attribute TYPES::smart_date last_modified;
+		readonly attribute TYPES::date_obj last_modified;
 
 	};
 };
@@ -154,8 +153,8 @@ module MODULES {
 
 	interface entry : OBJECTS::base {
 		readonly attribute mcode code;
-		TYPES::smart_string name();
-		TYPES::smart_string description();
+		TYPES::string_obj name();
+		TYPES::string_obj description();
 	};
 
 	typedef sequence<entry> modules_seq;
@@ -183,8 +182,8 @@ module PERMISSIONS {
 	//	typedef sequence<perm_result> results_seq;
 
 	interface permission : OBJECTS::base {
-		TYPES::smart_string name();
-		TYPES::smart_string description();
+		TYPES::string_obj name();
+		TYPES::string_obj description();
 
 		permission parent();
 
@@ -213,22 +212,22 @@ module USERS {
 	interface user : OBJECTS::base {
 
 		//! Date user last logged in
-		TYPES::smart_date last_login();
+		TYPES::date_obj last_login();
 
 		//! Date account was created.
-		TYPES::smart_date created_on();
+		TYPES::date_obj created_on();
 
 		//! user's login
-		TYPES::smart_string login();
+		TYPES::string_obj login();
 
 		//! Password
-		TYPES::smart_string password();
+		TYPES::string_obj password();
 
 		/*! is account active.  For various reasons, administrators may wish to 
 		  temporarily deactivate accounts rather than outright deleting them.
 		  If account is deactivated the user will be unable to login, or
 		  do anything else with the system. */
-		TYPES::smart_boolean account_disabled();
+		TYPES::boolean_obj account_disabled();
 
 		//! list of permissions account holds 
 		PERMISSIONS::permissions_seq permissions_granted();
@@ -255,9 +254,9 @@ module USERS {
 	/*!  group, holds all information about a user group.  */ 
 	interface group : OBJECTS::base {
 		short id();
-		TYPES::smart_string name();
+		TYPES::string_obj name();
 
-		TYPES::smart_string description();
+		TYPES::string_obj description();
 
 		USERS::users_seq users_belonging();
 
