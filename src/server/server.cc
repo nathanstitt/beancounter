@@ -61,6 +61,7 @@ CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_p
 //////////////////////////////////////////////////////////////////////
 
 
+
 typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
 static omni_mutex my_mutex;
 int

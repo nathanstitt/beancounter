@@ -23,18 +23,21 @@
 
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/field.h"
+#include "bc-server/sql/table.h"
 #include "omnithread.h"
 
 namespace SQL {
 	class managed_row {
 	public:
-		managed_row();
+		managed_row( SQL::table table );
 		bool add_field( SQL::field &field );
 		bool get_values( SQL::field &where );
 		bool write_values();
 		void set_sequence( SQL::field &sequence );
+		~managed_row();
 	private:
 
+		SQL::managed_row::managed_row(const SQL::managed_row&);
 		struct iterator {
 			iterator();
 			void operator=(const std::string& val);
@@ -44,10 +47,11 @@ namespace SQL {
 			iterator *next;
 		};
 
+		void delete_iterator( iterator *it );
 		omni_mutex iterator_mutex_;
 
 		iterator *first_field_;
-
+		SQL::table table_;
 		SQL::field *where_;
 		SQL::field *sequence_;
 	};

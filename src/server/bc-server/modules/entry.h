@@ -23,7 +23,8 @@
 
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
-#include "bc-server/sql/tables.h"
+#include "bc-server/sql/tables/modules.h"
+#include "bc-server/sql/table.h"
 #include "bc-server/sql/managed_row.h"
 #include <vector>
 
@@ -36,7 +37,11 @@ namespace MODULES {
         public:
                 entry_i( int id,const std::string& label="Module Entry" );
                 entry_i( const std::string& label="Module Entry" );
+
 		int id();
+
+		CORBA::Boolean is_active();
+		bool set_active( bool value );
 
 		virtual CORBA::Boolean sync();
 
@@ -47,9 +52,10 @@ namespace MODULES {
 		int operator = (int val);
 
 		virtual ~entry_i();
-                
+
         private:
                 int id_;
+		bool is_active_;
 		SQL::managed_row mr;
 
 		SQL::TABLES::modules::modules_seq_v sequence_;
