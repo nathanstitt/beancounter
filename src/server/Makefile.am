@@ -11,8 +11,8 @@ LDFLAGS = -export-dynamic
 
 LDADD = \
 modules/libmodules.a \
-sql/libsql.a \
 types/libtypes.a \
+sql/libsql.a \
 ../bc-corba/libcorba.a \
 $(XML_LIBS) \
 $(SQL_LIBS) \

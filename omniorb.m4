@@ -67,7 +67,7 @@ AC_CHECK_LIB(pthread,pthread_create,LIBS="-lpthread")
 
 LIBS="$OMNI_CFLAGS $OMNI_LIBS"
 
-AC_CACHE_CHECK("for omnithreads",
+AC_CACHE_CHECK(for omnithreads,
     check_omnithreads,
     AC_TRY_LINK(
 #include <omnithread.h>

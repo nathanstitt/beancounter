@@ -29,8 +29,8 @@ namespace SQL {
 		field(const char* name,	const char* table );
 		field();
 
-		const char* name();
-		const char* table();
+		std::string name();
+		std::string table();
 
 		void string_set(const std::string& value );
 		std::string string_get();
@@ -45,14 +45,16 @@ namespace SQL {
 		~field();
 	protected:
 		void set_modified(bool val);
+		const char* name_;
+		const char* table_;
 	private:
-		virtual void unset_notifing_field()=0;
+
+		field & operator=(const field& ptr){
+		virtual void unset_notifying_field()=0;
 
 		virtual void set_string_value( const std::string& value ) = 0;
 		virtual std::string string_curval()=0;
 
-		const char* name_;
-		const char* table_;
 		bool modified_;
 
 	};
