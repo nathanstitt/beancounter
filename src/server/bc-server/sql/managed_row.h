@@ -23,7 +23,7 @@
 
 #include "bc-server/sql/sql_ptr.h"
 #include "bc-server/sql/field.h"
-#include <list>
+#include "omnithread.h"
 
 namespace SQL {
 	class managed_row {
@@ -34,9 +34,20 @@ namespace SQL {
 		bool write_values();
 		void check_sequence( const SQL::field& sequence );
 	private:
-		
-		typedef std::list<SQL::field> list_type;
-		list_type fields_;
+
+		struct iterator {
+			iterator();
+			void operator=(const std::string& val);
+			bool operator++(int);
+			SQL::field& operator*() const;
+			SQL::field *field;
+			iterator *next;
+		};
+
+		omni_mutex iterator_mutex_;
+
+		iterator *first_field_;
+
 
 		SQL::field *where_;
 		SQL::field *sequence_;
