@@ -1,0 +1,122 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/*
+ * $Id$ 
+ * Copyright (C) 2002 Nathan Stitt  
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public  
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of   
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include "bc-server/users/user.h"
+
+using namespace USERS;
+
+user_i::user_i( int id ) : 
+	savable_i( "" ),
+	id_(id),
+	mr( SQL::TABLES::users() )
+{
+	this->init_common();
+	where_.set_value( id_ );
+	mr.get_values(where_);
+	std::string label("User ");
+	label += login_.string_get();
+	this->set_label( label );
+}
+
+user_i::user_i() : 
+	id_( 0 ),
+	savable_i( "New User" ),
+	mr( SQL::TABLES::users() )
+
+{
+	this->init_common();
+	mr.set_sequence(sequence_);
+
+
+}
+
+void
+user_i::init_common(){
+	mr.add_field( last_login_ );
+	mr.add_field( created_on_ );
+	mr.add_field( login_ );
+	mr.add_field( disabled_ );
+	mr.add_field( password_ );
+}
+
+TYPES::date_obj_ptr
+user_i::last_login(){
+	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
+	last_login_.set_notify( ret_val );
+	return ret_val->_this();
+}
+
+//! Date account was created.
+TYPES::date_obj_ptr
+user_i::created_on(){
+	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
+	last_login_.set_notify( ret_val );
+	return ret_val->_this();
+}
+
+//! user's login
+TYPES::string_obj_ptr
+user_i::login(){
+	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	login_.set_notify ( ret_val );
+	ret_val->set_mandatory( true );
+	return ret_val->_this();
+}
+
+//! Password
+TYPES::string_obj_ptr
+user_i::password(){
+	TYPES::string_obj_i *passwd = new TYPES::string_obj_i("Password");
+	password_.set_notify( passwd );
+	if ( id_ ) {
+		passwd->set_mandatory( true );
+	}
+	TYPES::string_obj_ptr ret_val = passwd->_this();
+	passwd->_remove_ref();
+	return ret_val;
+}
+
+TYPES::boolean_obj_ptr
+user_i::disabled(){
+	TYPES::boolean_obj_i *ret_val = new TYPES::boolean_obj_i();
+	disabled_.set_notify( ret_val );
+	return ret_val->_this();
+}
+
+PERMISSIONS::permissions_seq*
+user_i::permissions_granted(){
+	PERMISSIONS::permissions_seq *seq = new PERMISSIONS::permissions_seq;
+	return seq;
+}
+
+USERS::groups_seq*
+user_i::groups(){
+	USERS::groups_seq *seq = new  USERS::groups_seq;
+	return seq;
+}
+
+
+CORBA::Boolean
+user_i::sync(){
+	return mr.write_values();
+}
+
+user_i::~user_i(){
+
+}
