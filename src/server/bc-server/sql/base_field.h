@@ -27,27 +27,39 @@
 namespace SQL {
 	class base_field {
 	public:
-
+		//! return copy of ourselves
 		virtual base_field* clone() const = 0;
+		//! return new version of ourselves
 		virtual base_field* create() const = 0;
-
+		//! lock value, do not allow modification,
+		//! eliminates race conditions between calling is_modified() and final()
 		void lock();
+		//! unlock
 		void unlock();
-
+		//! return name of field
 		std::string name() const;
+		//! return table name field belongs unto.
 		std::string table_name() const;
-
+		//! set value of field using a string 
 		void string_set(const std::string& value );
+		//! get value of field as a string
 		std::string string_get() const;
+		//! has field value been set?
 		bool is_set() const;
+		//! has field value been modified
 		bool is_modified() const;
+		//! return current value of field and set field to not have been modified
+		//! beware of race conditions possible between calling is_modified and final()
+		//! if lock() is not used.
 		std::string final();
-
+		//! set value with string
 		std::string operator=(const std::string& value);
 
+		//! unset the field to notify, typicaly becouse it has been destroyed.
+		//! well behaved objects will call this before shuffling off this mortal coil
 		void unset_notify();
 
-		~base_field();
+		virtual ~base_field();
 	protected:
 		base_field( const std::string& name,
 		       const std::string& table );

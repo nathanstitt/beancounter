@@ -29,28 +29,39 @@
 #include <vector>
 
 namespace MODULES {
-
+	//! holds all information about a module ( shared object, generally )
         class entry_i :
                 public virtual POA_MODULES::entry,
                 public TYPES::savable_i
         {
         public:
-                entry_i( int id,const std::string& label="Module Entry" );
-                entry_i( const std::string& label="Module Entry" );
-                entry_i( const SQL::TABLES::modules::id<> &field, const std::string& label="Module Entry" );
+		//! ctor, initialize from database id id
+		/** 
+		 * @param id database id value
+		 */
+		 entry_i( int id );
 
+		 //! ctor, will create new row unless set later with operator=
+		 entry_i();
 
+		/** 
+		* @return id column that object corresponds to
+		*/
 		int id();
 
+		//! return if module is active or not
 		CORBA::Boolean is_active();
+		//! set module active status to value
 		bool set_active( bool value );
-
+		//! save changes made to database
 		virtual CORBA::Boolean sync();
-
+		//! code module goes by
                 virtual MODULES::mcode code();
+		//! name of module
                 virtual TYPES::string_obj_ptr name();
+		//! description of module
                 virtual TYPES::string_obj_ptr description();
-
+		//! set module to correspond to database id given by val
 		int operator = (int val);
 
 		virtual ~entry_i();

@@ -27,16 +27,26 @@
 #include "omnithread.h"
 
 namespace SQL {
+	//! a class to handle selecting, and then either inserting or updateing a record
+	//! if a where clause is specified, record will be updated,
+	//! otherwise an insert will be performed
 	class managed_row {
 	public:
+		//! ctor, set which table we are working with
 		managed_row( const SQL::table& table );
+		//! add a field
 		bool add_field( SQL::base_field &field );
+		//! get values, ie. perform select and insert values retrieved into fields
+		//! set by add_field
 		bool get_values( SQL::base_field &where );
-		bool write_values();
+		//! set sequence that should be checked if an insert
+		//! is performed by write_values
 		void set_sequence( SQL::base_field &sequence );
+		//! write values to rdms
+		bool write_values();
 		~managed_row();
 	private:
-
+		// disallow copy
 		SQL::managed_row::managed_row(const SQL::managed_row&);
 		struct iterator {
 			iterator();

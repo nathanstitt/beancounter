@@ -38,6 +38,7 @@ print <<EOT;
 
 namespace SQL {
         namespace TABLES {
+                //! table $table
                 struct $table : public table {
 		    $table() : table("$table") { }
 EOT
@@ -71,12 +72,16 @@ sub print_table {
     }
     print <<EOT;
 
-                        // $field
+                        //! field $field
                         template< typename T = null_notify<UTILS::$conv> >
                         struct $field : public field<UTILS::$conv,T> {
+                                //! ctor
                                 $field() : field<UTILS::$conv, T >( "$field","$table" ) { }
+                                //! copy ctor
                                 $field( const $field& ptr) : field<UTILS::$conv,T >( ptr )  { }
+                                //! clone field instance
                                 virtual $field<T>* clone() const { return new $field<T>( *this );  }
+                                //! create new instance
                                 virtual $field<T>* create() const { return new $field<T>(); }
 
                         };

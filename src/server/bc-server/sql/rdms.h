@@ -175,8 +175,6 @@ namespace SQL {
 			int x = 0;
 			int y = 0;
 
-			//			typedef UTILS::ptr< iterator::value_type >::value it;
-
 			if ( PQresultStatus(res) == PGRES_TUPLES_OK ) {
 				int num_fields = PQnfields(res);
 				for ( ; x < PQntuples(res); x++ ) {
@@ -184,6 +182,7 @@ namespace SQL {
 				
 					y = 0;
 					for ( iterator it = row->begin(); it != row->end(); it++ ){
+						// FIXME, this is broken at present
 						if ( UTILS::is_pointer< it_t >::value ) {
 
 							(*(*it)) = PQgetvalue(res, x,y++ );

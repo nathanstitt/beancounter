@@ -27,26 +27,36 @@
 #include "bc-server/sql/base_field.h"
 
 namespace SQL{
+	//! simple container to hold rows for the use of recordset
 	class row_container {
 	public:
+		//! iterator
 		typedef std::vector<base_field*>::iterator iterator;
+		//! const iterator
 		typedef std::vector<base_field*>::const_iterator const_iterator;
-
+		//! ctor
 		row_container();
+		//! copy ctor
 		row_container( const row_container &rc );
+		//! assignment operator
 		row_container& operator=(const row_container& rc);
-
+		//! add a field
 		bool add_field( SQL::base_field &field );
+		//! get field at index
 		base_field* operator[](int index);
-
+		//! get field at index, and attempt to dynamic cast it to type T
+		//! obiously T should match the type it was when added using add_field
 		template <class T>
 		T* get_field( int index ){
 			return dynamic_cast<T*>( (*this)[ index ] );
 		}
-
+		//! const iterator to begining
 		const_iterator begin() const;
+		//! const iterator to end
 		const_iterator  end() const;
+		//! iterator to begining
 		iterator begin();
+		//! iterator to end
 		iterator  end();
 
 		~row_container();

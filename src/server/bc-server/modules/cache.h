@@ -26,15 +26,23 @@
 #include <omnithread.h>
 
 namespace MODULES {
+	//! class cache, holds instances off all modules registered with the system
+	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
 	public:
+		//! return instance of the singleton
 		static cache* instance();
+		//! mark module as active
 		bool activate_module( const std::string& code );
+		//! mark module as active
 		bool activate_module( int id );
-
+		//! get class coresponding to code
 		entry_i* get_entry( const std::string& code );
+		//! get class coresponding to id
 		entry_i* get_entry( int id );
-		static void shutdown();
+		//! to be called upon program termination.
+		//! needed to keep shoddy memory leak detectors happy
+		void shutdown();
 	private:
 		cache();
 		~cache();
@@ -47,7 +55,8 @@ namespace MODULES {
 		typedef gnu::hash_map<int, entry_i*, gnu::hash<int> > i_cache_t;
 		i_cache_t i_cache_;
 
-		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > s_cache_t;		s_cache_t s_cache_;
+		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > s_cache_t;
+		s_cache_t s_cache_;
 	};
 }
 

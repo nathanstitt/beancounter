@@ -27,13 +27,15 @@
 
 namespace UTILS {
 
+	//! string hashing functor
 	struct str_hash {
-		std::size_t inline operator()(const std::string& key) const
-		{
+		std::size_t inline operator()(const std::string& key) const {
 			return __gnu_cxx::hash<const char*>()( key.c_str());
 		}
 	};
 
+	//! so called template 'meta program' to determine if T is a pointor or no,
+	//! idea shamelessly ripped from the good boost.org folks.
 	template <typename T> struct is_pointer	{
 		static const bool value = false;
 	};

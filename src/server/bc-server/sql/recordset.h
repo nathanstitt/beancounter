@@ -28,21 +28,31 @@
 #include <list>
 
 namespace SQL {
-
+	//! simple container class that is smart enough to call clone rather than 
+	//! copying the class for holding fields
 	class recordset {
 	public:
+		//! iterator
 		typedef std::list<row_container*>::iterator iterator;
+		//! const iterator
 		typedef std::list<row_container*>::const_iterator const_iterator;
-
+		/** 
+		 * @param table table name
+		 * @param row example row to use for query
+		 * @param where where clause
+		 */
 		recordset( const SQL::table& table, 
 			   SQL::row_container &row, 
 			   const SQL::base_field *where = 0 );
-
+		//! const begin of results
 		const_iterator begin() const;
+		//! const end of results
 		const_iterator  end() const;
+		//! begin of results
 		iterator begin();
+		//! end of results
 		iterator end();
-
+		//! dtor
 		~recordset();
 	private:
 		SQL::recordset::recordset(const SQL::recordset&);

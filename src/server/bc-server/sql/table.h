@@ -24,10 +24,14 @@
 #include <iostream>
 
 namespace SQL {
+	//! table class, basically a wrapper around std::string at present
 	class table {
 	public:
+		//! ctor, sets name
 		table( const std::string& name);
+		// return table name
 		std::string table_name() const;
+		//! ctor
 		virtual ~table();
 	protected:
 		std::string name_;

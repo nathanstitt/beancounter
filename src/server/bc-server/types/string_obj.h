@@ -26,16 +26,23 @@
 #include <string>
 
 namespace TYPES {
+	//! class to hold a string value
 	class string_obj_i : 
 		public virtual POA_TYPES::string_obj,
 		public TYPES::base_i
 	{
 	public:
+		//! ctor
 		string_obj_i( const std::string& label="String Value" );
+		//! return string value
 		virtual char* get();
+		//! set string
 		virtual bool set( const char* val );
+		//! set string to value
 		void operator=(const std::string &value);
+		//! return current value of string
 		std::string curval();
+		//! dtor
 		virtual ~string_obj_i();
 	private:
 		// copy and assignment not allowed

@@ -26,13 +26,15 @@
 #include <string>
 
 namespace TYPES {
+	//! class to represent a date
 	class date_obj_i : public virtual POA_TYPES::date_obj,
 			   public TYPES::base_i
 	{
 	public:
+		//! ctor, set date to unix timestamp value
 		date_obj_i( CORBA::Long value,
 			    const std::string& label="Date" );
-
+		//! ctor, don't set date, date will default to timestamp 0 ( 1970ish I think )
 		date_obj_i( const std::string& label="Date" );
 	
 		//! get the date as a unix timestamp

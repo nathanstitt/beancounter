@@ -23,8 +23,8 @@
 
 using namespace MODULES;
 
-entry_i::entry_i( int id, const std::string& label ) :
-	savable_i ( label ),
+entry_i::entry_i( int id ) :
+	savable_i ( "" ),
 	id_(id),
 	mr( SQL::TABLES::modules() )
 {
@@ -36,10 +36,12 @@ entry_i::entry_i( int id, const std::string& label ) :
 	mr.add_field(description_);
 
 	mr.get_values(where_);
+
+	this->set_label( name_.get() );
 }
 
-entry_i::entry_i( const std::string& label ) :
-	savable_i ( label ),
+entry_i::entry_i() :
+	savable_i ( "Module Entry" ),
 	id_( 0 ),
 	mr( SQL::TABLES::modules() )
 {
@@ -49,20 +51,6 @@ entry_i::entry_i( const std::string& label ) :
 	mr.add_field(description_);
 
 	mr.set_sequence(sequence_);
-}
-
-entry_i::entry_i( const SQL::TABLES::modules::id<> &field, const std::string& label ) :
-	savable_i ( label ),
-	id_ ( field.get() ),
-	mr( SQL::TABLES::modules() )
-{ 
-	where_.set_value( id_ );
-
-	mr.add_field(code_);
-	mr.add_field(name_);
-	mr.add_field(description_);
-
-	mr.get_values(where_);
 }
 
 int
@@ -114,6 +102,7 @@ int
 entry_i::operator = (int val){
 	id_=val;
 	mr.get_values(where_);
+	this->set_label( name_.get() );
 }
 
 entry_i::~entry_i(){

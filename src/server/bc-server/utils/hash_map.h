@@ -17,6 +17,17 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+/** 
+ * @brief  attempts to make up for the libstdc++ teams lack of namespace 
+ * solidity in where to put the non-standard hash_map containers.
+ * The have been placed in both different file locations, and namespaces
+ * throughout the last three g++ releases.
+ * 
+ * Pick one and stick to it, damn it!
+ *
+ * FIXME, replace this with an passel of autoconf tests someday.
+ */
+
 
 #if (! defined (__GNUC__) || (__GNUC__ < 3))
 

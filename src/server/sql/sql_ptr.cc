@@ -56,13 +56,6 @@ sql_ptr::operator->() const
 
 
 
-sql*
-sql_ptr::get() const
-{
-	assert( handle_ );
-	return handle_;
-}
-
 void
 sql_ptr::release(){
 	handle_->release();

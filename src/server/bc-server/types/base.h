@@ -26,32 +26,45 @@
 #include "bc-server/sql/base_field.h"
 
 namespace TYPES {
+	//! our base type, holds attributes common to most if not all corba based objects
 	class base_i :
 		public virtual POA_TYPES::base,
 		public PortableServer::RefCountServantBase  {
 	public:
+		//! ctor, sets label to a very default value
 		base_i( const std::string& label="Default Label" );
-
+		//! is object read only?
 		CORBA::Boolean 	is_read_only();
+		//! is it linked, ie. can it be modified witout also
+		//! inadvertantly modifing other records
 		CORBA::Boolean 	is_linked();
+		//! must this object be set to a value
 		CORBA::Boolean 	is_mandatory();
-		CORBA::Boolean 	is_modified();
 
-		bool 	set_modified(const bool val);
+		//! set mandatory value to val
 		bool 	set_mandatory(const bool val);
+		//! set linked value to val
 		bool 	set_linked(const bool val);
+		//! set readonly value to val
 		bool 	set_read_only(const bool val);
-
+		//! set error value
 		bool set_error( const ERRORS::type val );
+		//! retrieve objects error value
 		ERRORS::type error();
-
+		//! set label
 		bool set_label( const std::string& label );
+		//! get label
 		char* label();
-
-		virtual ~base_i();
-
+		//! set field that is notifying this object of
+		//! it's value.  When object is destroyed, it
+		//! will call field->unset_notify() to inform
+		//! it not to call us any longer
 		void set_field( SQL::base_field *field );
+		//! field has went away, therefore it's not safe to
+		//! call field->unset_notify() any longer
 		void unset_field();
+		//! dtor
+		virtual ~base_i();
 	private:
 		// copy and assignment not allowed
 		base_i(const base_i &);
@@ -60,7 +73,6 @@ namespace TYPES {
 		void blank_attribs();
 
 		bool read_only_;
-		bool modified_;
 		bool linked_;
 		bool mandatory_;
 

@@ -28,17 +28,26 @@
 
 namespace SQL {
 	class sql;
-
+	//! a simple class using the shared_ptr idiom, however
+	//! instead of deleting the underlying pointer to a
+	//! sql class this calles ->release() on it,
 	class sql_ptr {
 	public:
+		//! ctor
 		sql_ptr();
+		//! copy ctor
 		sql_ptr(sql_ptr const &);
+		//! dref operator
 		sql& operator*() const;
+		//! allow use as if was a pointer to
+		//! the sql class
 		sql* operator->() const;
-	
-		sql* get() const;
-
+		//! release the sql class,
+		//! DO NOT call this and then attempt 
+		//! further usage, as a segfault
+		//! will occur ( sql pointer is set to 0 )
 		void release();
+		//! dtor
 		~sql_ptr();
 	private:
 		sql_ptr & operator=(const sql_ptr& ptr);

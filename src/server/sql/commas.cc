@@ -28,17 +28,17 @@ commas::commas(){
 	times_called_=0;
 }
 
-std::string
+char
 commas::get(){
 	if ( times_called_++ > 0 )
-		return ",";
+		return ',';
 	else 
-		return "";
+		return ' ';
 
 }
 
 int
-commas::times_called(){
+commas::times_called() const {
 	return times_called_;
 }
 
@@ -48,7 +48,9 @@ commas::reset(){
 }
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::commas &comma ){
-        out_stream << comma.get();
+::operator << ( std::ostream& out_stream, const SQL::commas &comma ){
+	if ( comma.times_called() )
+		out_stream << ",";
+
         return out_stream;
 }

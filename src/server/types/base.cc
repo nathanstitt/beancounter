@@ -34,7 +34,6 @@ base_i::base_i( const std::string& label ) :
 void
 base_i::blank_attribs(){
 	read_only_ = false;
-	modified_ = false;
 	linked_=false;
 	mandatory_=false;
 	error_=ERRORS::NULLUM;
@@ -80,17 +79,6 @@ base_i::is_mandatory(){
 }
 
 
-// modified
-bool
-base_i::set_modified(bool val){
-	modified_=val;
-	return true;
-}
-
-CORBA::Boolean
-base_i::is_modified(){
-	return modified_;
-}
 
 // error
 bool

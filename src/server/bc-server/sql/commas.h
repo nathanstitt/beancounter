@@ -21,20 +21,25 @@
 #define _SQL_COMMAS_H_
 
 #include <string>
-
+#include <iostream>
 namespace SQL {
+	//! simple class to return commas every time except the first time it is used
 	class commas {
 	public:
+		//! ctor
 		commas();
-		std::string get();
-		int times_called();
+		//! return a comma unless it is the first time used
+		char get();
+		//! return number of times get was called
+		int times_called() const;
+		//!  reset times_called to 0
 		void reset();
 	private:
 		int times_called_;
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, SQL::commas& comma );
+std::ostream & operator << ( std::ostream& out_stream, const SQL::commas& comma );
 
 #endif // _SQL_COMMAS_H_
 

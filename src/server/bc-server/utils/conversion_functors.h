@@ -17,6 +17,11 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+/**
+ * @brief  holds various conversion functors, primarily for use in the SQL::field class
+ */
+
+
 #ifndef _UTILS_CONVERSION_FUNCTORS_H_
 #define _UTILS_CONVERSION_FUNCTORS_H_
 
@@ -24,6 +29,8 @@
 #include <stdlib.h>
 
 namespace UTILS {
+
+	//! string to integer functor
 	struct strtoi {
 		typedef int result_type;
 		typedef std::string argument_type;
@@ -32,6 +39,7 @@ namespace UTILS {
 		}
 	};
 
+	//! integor to string functor
 	struct itostr {
 		typedef std::string result_type;
 		typedef int argument_type;
@@ -42,6 +50,7 @@ namespace UTILS {
 		}
 	};
 
+	//! combo strtoi and itostr functor
 	struct int_t {
 		typedef int value_type;
 		strtoi from_string;
@@ -49,7 +58,7 @@ namespace UTILS {
 	};
 
 
-
+	//! string to bool, converts t, T, y, Y, or 1 to true
 	struct strtobool {
 		typedef bool result_type;
 		typedef std::string argument_type;
@@ -62,6 +71,7 @@ namespace UTILS {
 		}
 	};
 
+	//! bool to string, converst true to t and false to f
 	struct booltostr {
 		typedef bool argument_type;
 		typedef std::string result_type;
@@ -76,19 +86,22 @@ namespace UTILS {
 		}
 	};
 
+	//! combo strtobool and booltostr functor
 	struct bool_t {
 		typedef bool value_type;
 		strtobool from_string;
 		booltostr to_string;
 	};
 
+	//! a rather useless functor that converts a string to string. WOW!
+	//! needed for passing as a template arg to field class.
 	struct str_t {
 		typedef std::string value_type;
 		value_type from_string(const std::string& str) const{
-			return std::string(str);
+			return str;
 		}
 		value_type to_string(const std::string& str) const{
-			return std::string(str);
+			return str;
 		}
 	};
 
