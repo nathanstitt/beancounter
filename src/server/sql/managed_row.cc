@@ -23,7 +23,6 @@
 
 using namespace SQL;
 
-
 managed_row::managed_row() :
 	where_( 0 ),
 	sequence_( 0 )
@@ -32,7 +31,14 @@ managed_row::managed_row() :
 }
 bool
 managed_row::add_field( SQL::field &field ) {
-	fields_.push_back(&field);
+	iterator *field_s = new iterator;
+	iterator_mutex_.lock();
+	field_s->field = &field;
+	if ( first_field_ ){
+		field_s->next=first_field_;
+	}
+	first_field_ = field_s;
+	iterator_mutex_.unlock();
 	return true;
 }
 
@@ -44,13 +50,13 @@ managed_row::get_values( SQL::field &where ){
 	
 	SQL::sql_ptr sql;
 	(*sql) << "select ";
-	for ( list_type::iterator field = fields_.begin();
-	      fields_.end() != field; field++ ){
-		(*sql) << (*field)->name() << " ";
+	for ( iterator *field = first_field_; field ; field=field->next ){
+		(*sql) << field->field->name() << " ";
 	}
 	(*sql) << "where " << where_->table() << " = " << sql->quote( where_->string_get() );
-	
-	ret_val = sql->select_one< list_type::iterator >( fields_.begin() ); 
+
+	ret_val = sql->select_one< iterator >( *first_field_ );
+
 	return ret_val;
 }
 
@@ -62,26 +68,24 @@ managed_row::write_values(){
 	SQL::commas comma;
 	if ( where_ ) {
 		(*sql) << "update " << where_->table() << " set ";
-		for ( list_type::iterator field = fields_.begin();
-		      fields_.end() != field; field++ ){
-			if ( (*field)->is_modified() ){
-				(*sql) << comma << (*field)->name() << " = " << (*field)->string_get() << " ";
+		for ( iterator *field = first_field_; field ; field=field->next ){
+			if ( (*(*field)).is_modified() ){
+				(*sql) << comma << (*(*field)).name() << " = " << sql->quote( (*(*field)).string_get() ) << " ";
 			}
 		}
 		(*sql) << "where " << where_->table() << " = " << sql->quote( where_->string_get() );
 		sql->exec();
 	} else {
 		(*sql) << "insert into " << where_->table() << " (";
-		for ( list_type::iterator field = fields_.begin();
-		      fields_.end() != field; field++ ){
-			(*sql) << comma << (*field)->name();
+		for ( iterator *field = first_field_; field ; field=field->next ){
+			(*sql) << comma << (*(*field)).name();
 		}
 		comma.reset();
 		(*sql) << " ) values ( ";
-		for ( list_type::iterator field = fields_.begin();
-		      fields_.end() != field; field++ ){
-			(*sql) << comma << sql->quote ( (*field)->string_get() );
+		for ( iterator *field = first_field_; field ; field=field->next ){
+			(*sql) << comma << sql->quote ( (*(*field)).string_get() );
 		}
+
 		(*sql) << ")";
 
 		if (  sequence_ ) {
@@ -92,4 +96,35 @@ managed_row::write_values(){
 	}
 
 	return ret_val;
+}
+
+
+
+managed_row::iterator::iterator() :
+	next(0),
+	field(0)
+{
+
+}
+
+void
+managed_row::iterator::operator=(const std::string& val){
+	if ( field ){
+		(*field)=val;
+	}
+}
+
+bool
+managed_row::iterator::operator++(int){
+	bool ret_val = false;
+	if ( next ){
+		ret_val = true;
+		field = next->field;
+		next = next->next;
+	}
+	return ret_val;
+}
+SQL::field&
+managed_row::iterator::operator*() const{
+	return *field;
 }

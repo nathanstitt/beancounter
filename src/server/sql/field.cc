@@ -94,7 +94,7 @@ SQL::field::~field(){
 }
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::field& field ){
-        out_stream << field.string_get();
+operator << ( std::ostream& out_stream, SQL::field& f ){
+        out_stream << f.string_get();
         return out_stream;
 }
