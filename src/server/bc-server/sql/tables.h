@@ -37,7 +37,7 @@ namespace SQL {
 			class modules_seq : public valued_field<int, UTILS::itostr,UTILS::strtoi > {
 			public:
 				modules_seq() : valued_field<int, UTILS::itostr,UTILS::strtoi >
-				( "modules_seq" ) { }
+				( "modules_seq","modules" ) { }
 				virtual ~modules_seq() { }
 			};
 

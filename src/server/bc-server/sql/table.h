@@ -26,11 +26,11 @@
 namespace SQL {
 	class table {
 	public:
-		table(const char* name);
-		const char* table_name();
+		table( const std::string& name);
+		std::string table_name();
 		virtual ~table();
 	protected:
-		const char* name_;
+		std::string name_;
 	};
 }
 

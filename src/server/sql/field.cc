@@ -24,7 +24,8 @@
 
 
 
-SQL::field::field(const char* name, const char* table ) :
+SQL::field::field(const std::string& name,
+		  const std::string& table ) :
 	name_(name),
 	table_(table),
 	modified_( false )

@@ -24,6 +24,7 @@
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
 #include "bc-server/sql/tables.h"
+#include "bc-server/sql/managed_row.h"
 #include <vector>
 
 namespace MODULES {
@@ -49,6 +50,10 @@ namespace MODULES {
                 
         private:
                 int id_;
+		SQL::managed_row mr;
+		SQL::TABLES::modules::id<entry_i> where_;
+
+		SQL::TABLES::modules::modules_seq sequence_;
 
 		SQL::TABLES::modules::code<TYPES::string_obj_i> code_;
 		SQL::TABLES::modules::name<TYPES::string_obj_i> name_;

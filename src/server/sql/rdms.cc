@@ -254,6 +254,10 @@ sql::sql_stmt_buffer::flush(){
 	return ret_val;
 	
 }
+std::string
+sql::sql_stmt_buffer::curval(){
+	return buffer_;
+}
 
 void
 sql::sql_stmt_buffer::abandon(){

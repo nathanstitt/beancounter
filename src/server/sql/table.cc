@@ -21,13 +21,13 @@
 #include "bc-server/sql/table.h"
 
 
-SQL::table::table(const char* name) :
+SQL::table::table( const std::string& name) :
 	name_(name)
 {
 
 }
 
-const char*
+std::string
 SQL::table::table_name() {
         return name_;
 }

@@ -40,7 +40,9 @@ namespace UTILS {
 
 	struct strtostr : public std::unary_function<std::string,std::string> {
 		result_type operator()(argument_type x) { 
-			return std::string( x );
+			std::string ret_val;
+			ret_val = x;
+			return ret_val;
 		}
 	};
 

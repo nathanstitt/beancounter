@@ -32,7 +32,7 @@ namespace SQL {
 		bool add_field( SQL::field &field );
 		bool get_values( SQL::field &where );
 		bool write_values();
-		void check_sequence( const SQL::field& sequence );
+		void set_sequence( SQL::field &sequence );
 	private:
 
 		struct iterator {
@@ -47,7 +47,6 @@ namespace SQL {
 		omni_mutex iterator_mutex_;
 
 		iterator *first_field_;
-
 
 		SQL::field *where_;
 		SQL::field *sequence_;

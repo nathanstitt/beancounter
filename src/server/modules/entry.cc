@@ -27,6 +27,13 @@ entry_i::entry_i( int id, const std::string& label ) :
 	savable_i ( label ),
 	id_(id)
 {
+	where_.set_value( id_ );
+
+	mr.add_field(code_);
+	mr.add_field(name_);
+	mr.add_field(description_);
+
+	mr.get_values(where_);
 
 }
 
@@ -34,7 +41,11 @@ entry_i::entry_i( const std::string& label ) :
 	savable_i ( label ),
 	id_( 0 )
 {
+	mr.add_field(code_);
+	mr.add_field(name_);
+	mr.add_field(description_);
 
+	mr.set_sequence(sequence_);
 }
 
 
@@ -50,24 +61,28 @@ entry_i::sync(){
 
 MODULES::mcode
 entry_i::code(){
-	return CORBA::string_dup("AS");
+	
+	return CORBA::string_dup( "AS" );
 }
 
 TYPES::string_obj_ptr
 entry_i::name(){
-	TYPES::string_obj_i *as = new TYPES::string_obj_i("ADSF");
-	return as->_this();
+	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	name_.set_notify( ret_val );
+	return ret_val->_this();
 }
 
 TYPES::string_obj_ptr
 entry_i::description(){
-	TYPES::string_obj_i *as = new TYPES::string_obj_i("ADSF");
-	return as->_this();
+	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Description");
+	description_.set_notify( ret_val );
+	return ret_val->_this();
 }
 
 int
 entry_i::operator = (int val){
 	id_=val;
+	mr.get_values(where_);
 }
 
 entry_i::~entry_i(){

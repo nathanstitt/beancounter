@@ -33,14 +33,13 @@ namespace SQL {
 		typedef NOTIFY_OBJ notify_obj;
 		typedef VALUE_TYPE value_type;
 
-		notifying_field( const char* name,
-				 const char* table,
+		notifying_field( const std::string& name,
+				 const std::string& table,
 				 notify_obj* notify=0 ) :
 			field(name,table),
 			count_( new unsigned int(1) ),
 			count_mutex_( new omni_mutex ),
 			notify_(notify),
-			value_(0),
 			is_set_(false)
 
 		{
@@ -54,7 +53,6 @@ namespace SQL {
 			count_( new unsigned int(1) ),
 			count_mutex_( new omni_mutex ),
 			notify_(notify),
-			value_(0),
 			is_set_(false)
 		{
 			if ( notify_ ){
@@ -62,14 +60,13 @@ namespace SQL {
 			}
 		}
 		
-		notifying_field( notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC > const &ptr ) :
-			field(ptr.name,ptr.table),
+		notifying_field( notifying_field<NOTIFY_OBJ,VALUE_TYPE,TO_STR_FUNC,FROM_STR_FUNC > &ptr ) :
+			field(ptr.name(),ptr.table()),
 			count_( ptr.count_ ),
 			count_mutex_( ptr.count_mutex_ ),
 			notify_( ptr.notify_ ),
 			value_( ptr.value_ ),
-			is_set_( ptr.is_set )
-			
+			is_set_( ptr.is_set_ )
 		{
 			count_mutex->lock();
 			(*count_) += 1;
@@ -110,7 +107,7 @@ namespace SQL {
 			}
 		}
 		
-		void set( value_type value){
+		void set_value( value_type value){
 			// inform base class we were modified
 			this->set_modified( true );
 			value_ = value;
@@ -141,7 +138,7 @@ namespace SQL {
 		}
 
 		virtual void set_string_value( const std::string& value ){
-			this->set( from_string_( value ) );
+			this->set_value( from_string_( value ) );
 		}
 
 		virtual std::string string_curval(){
@@ -150,8 +147,6 @@ namespace SQL {
 
 		TO_STR_FUNC to_string_;
 		FROM_STR_FUNC from_string_;
-
-	
 
 		notify_obj *notify_;
 		value_type value_;

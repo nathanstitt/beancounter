@@ -26,7 +26,8 @@
 namespace SQL {
 	class field {
 	public:
-		field(const char* name,	const char* table );
+		field( const std::string& name,
+		       const std::string& table );
 		field();
 
 		std::string name();
@@ -45,8 +46,8 @@ namespace SQL {
 		~field();
 	protected:
 		void set_modified(bool val);
-		const char* name_;
-		const char* table_;
+		std::string name_;
+		std::string table_;
 	private:
 
 		field & operator=(const field& ptr);

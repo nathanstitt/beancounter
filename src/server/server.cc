@@ -33,7 +33,7 @@
 #include <signal.h>
 
 #include <dlfcn.h>
-
+#include "bc-server/sql/valued_field.h"
 #include "bc-server/sql/tables.h"
 #include "bc-server/modules/entry.h"
 
@@ -68,6 +68,8 @@ main(int argc, char **argv)
 {
 
 
+	MODULES::entry_i *entry = new MODULES::entry_i(1);
+
 
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
@@ -93,6 +95,8 @@ main(int argc, char **argv)
 
 		//		USERS::login_i *login = new USERS::login_i();
 		TYPES::string_obj_i *login = new TYPES::string_obj_i();
+
+
 
 		PortableServer::ObjectId_var login_id = poa->activate_object( login );
 		obj = login->_this();

@@ -47,13 +47,14 @@ bool
 managed_row::get_values( SQL::field &where ){
 	bool ret_val = false;
 	where_=&where;
-	
+	SQL::commas comma;
 	SQL::sql_ptr sql;
 	(*sql) << "select ";
 	for ( iterator *field = first_field_; field ; field=field->next ){
-		(*sql) << field->field->name() << " ";
+		(*sql) << comma << " " << field->field->name();
 	}
-	(*sql) << "where " << where_->table() << " = " << sql->quote( where_->string_get() );
+	
+	(*sql) << " from " << where_->table() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
 
 	ret_val = sql->select_one< iterator >( *first_field_ );
 
@@ -99,6 +100,11 @@ managed_row::write_values(){
 }
 
 
+void
+managed_row::set_sequence( SQL::field &sequence ){
+	sequence_ = &sequence;
+}
+
 
 managed_row::iterator::iterator() :
 	next(0),
@@ -108,7 +114,7 @@ managed_row::iterator::iterator() :
 }
 
 void
-managed_row::iterator::operator=(const std::string& val){
+managed_row::iterator::operator=( const std::string &val ){
 	if ( field ){
 		(*field)=val;
 	}

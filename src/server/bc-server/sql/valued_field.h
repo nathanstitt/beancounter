@@ -31,9 +31,8 @@ namespace SQL {
 
 		typedef VALUE_TYPE value_type;
  
-		valued_field( const char* name ) :
-			field(name,""),
-			value_(0)
+		valued_field( const std::string name,const std::string& table) :
+			field(name,table)
 		{
 
 		}

@@ -30,9 +30,10 @@ extern "C" {
 
 #include <ostream>
 #include <streambuf>
+#include <iostream>
 
-
-
+#include <omniORB4/CORBA.h>
+#include <omniORB4/omniORB.h>
 
 
 //!  The SQL namespace
@@ -133,6 +134,8 @@ namespace SQL {
 		//! place values from first row selected by sqlstmt into container
 		template <class T>
 		int select_one( T &container ) {
+			omniORB::logger l;
+			l << "Selecting:\n" << buffer_.curval().c_str() << "\n";
 			int num_vals = 0;
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			if (PQresultStatus(res) == PGRES_TUPLES_OK) {
@@ -144,6 +147,7 @@ namespace SQL {
 				}
 			}
 			PQclear(res);
+			l << num_vals << "\n";
 			return num_vals;
 		}
 
@@ -198,6 +202,7 @@ namespace SQL {
 		public:
 			sql_stmt_buffer();
 			std::string flush();
+			std::string curval();
 			void abandon();
 		private:
 			int overflow(int c);
