@@ -17,59 +17,112 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-
 #ifndef _SQL_FIELD_H_
 #define _SQL_FIELD_H_
 
-#include <string>
+#include "bc-server/sql/base_field.h"
 #include <omnithread.h>
 
+
 namespace SQL {
-	class field {
+	template<class T>
+	struct null_notify {
+		typedef typename T::value_type value_type;
+		void set_field( SQL::base_field *field ) { }
+		void unset_field() { }
+		value_type operator = (value_type val) {
+			value_type ret_val;
+			return ret_val;
+		}
+	};
+
+	template <class CONV_FUNC,class NOTIFY_OBJ = null_notify<CONV_FUNC> >
+	class field : public base_field {
+
 	public:
+		typedef typename CONV_FUNC::value_type value_type;
+		typedef NOTIFY_OBJ notify_obj;
 
-		virtual field* clone() const = 0;
-		virtual field* create() const = 0;
+		field() :
+			field("",""),
+			notify_(0)			
+		{
 
-		void lock();
-		void unlock();
+		}
 
-		std::string name() const;
-		std::string table() const;
-
-		void string_set(const std::string& value );
-		std::string string_get() const;
-		bool is_set() const;
-		bool is_modified() const;
-		std::string final();
-
-		std::string operator=(const std::string& value);
-
-		void unset_notify();
-
-		~field();
-	protected:
 		field( const std::string& name,
-		       const std::string& table );
-		field();
-		field( const field &ptr );
-		std::string name_;
-		std::string table_;
+		       const std::string& table ) :
+			field(name,table),
+			notify_( 0 )
+		{
+			if ( notify_ ){
+				notify_->set_field( this );
+			}
+		}
+
+		virtual field<CONV_FUNC,NOTIFY_OBJ>* clone() const {
+			return new field<CONV_FUNC,NOTIFY_OBJ>( *this );
+		}
+
+		virtual field<CONV_FUNC,NOTIFY_OBJ>* create() const {
+			return new field<CONV_FUNC,NOTIFY_OBJ>();
+		}
+
+		void set_notify( notify_obj* notify){
+			notify_ = notify;
+			if ( notify_ ) {
+				notify_->set_field( this );
+				(*notify_)=value_;
+			
+			}
+		}
+
+		void set_value(const value_type &value){
+			if ( ! this->is_set() ) {
+				this->string_set( conv_func.to_string( value ) );
+			} else {
+				value_ = value;
+			}
+			if ( notify_ ){
+				(*notify_)=value_;
+			}
+		}
+
+		value_type get() const {
+			return value_;
+		}
+
+		virtual ~field() { 
+			if ( notify_ ) {
+				notify_->unset_field();
+			}
+		}
+		field( const field<CONV_FUNC,NOTIFY_OBJ > &ptr ) :
+			field( ptr.name() , ptr.table() ),
+			notify_( 0 )
+		{
+			
+		}
+		virtual void unset_notifying_field(){
+			notify_ = 0;
+		}
 	private:
-		field & operator=(const field& ptr);
-	
+		virtual void unset_field(){
+			notify_=0;
+		}
 
-		virtual void unset_notifying_field()=0;
-		virtual void set_string_value( const std::string& value ) = 0;
-		virtual std::string string_curval() const = 0;
+		virtual void set_string_value( const std::string& value ){
+			this->set_value( conv_func.from_string( value ) );
+		}
 
-		std::string orig_value_;
-		bool is_set_;
-		omni_mutex is_set_mutex_;
-		omni_mutex value_mutex_;
+		virtual std::string string_curval() const {
+			return conv_func.to_string( value_ );
+		}
+
+		CONV_FUNC conv_func;
+		notify_obj *notify_;
+		value_type value_;
 	};
 }
-
-std::ostream & operator << ( std::ostream& out_stream, SQL::field& f );
 
 #endif // _SQL_FIELD_H_

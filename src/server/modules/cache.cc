@@ -20,6 +20,9 @@
 
 
 #include "bc-server/modules/cache.h"
+#include "bc-server/sql/row_container.h"
+#include "bc-server/sql/tables/modules.h"
+#include "bc-server/sql/recordset.h"
 
 using namespace MODULES;
 
@@ -82,9 +85,19 @@ cache::get_entry( int id ){
 
 
 cache::cache(){
-	//SQL::TABLES::modules::id_v = id_field;
-	SQL::sql_ptr sql;
-	
+
+	SQL::row_container rc;
+	SQL::TABLES::modules::id<> id_field;
+	rc.add_field( id_field );
+	SQL::TABLES::modules module;
+
+	SQL::recordset rs( module , rc );
+
+	for ( SQL::recordset::iterator it = rs.begin(); rs.end() != it; it++ ){
+		std::cout << "here\n";
+		MODULES::entry_i( *(*it) );
+		
+	}
 	
 }
 

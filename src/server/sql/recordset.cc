@@ -24,8 +24,8 @@
 using namespace SQL;
 
 recordset::recordset( const SQL::table& table, 
-		      const SQL::row_container &row, 
-		      const SQL::field& where ) 
+		      SQL::row_container &row,
+		      const SQL::base_field *where )
 {
 	SQL::sql_ptr sql;
 	SQL::commas comma;
@@ -35,10 +35,14 @@ recordset::recordset( const SQL::table& table,
 	      it++ ) {
 		(*sql) << comma << (*it)->name();
 	}
+	std::list<SQL::row_container*>::value_type ba;
+	//	ba = 2342;
+	(*sql) << " from " << table.table_name();
 
-	(*sql) << " from " << table.table_name() << " where " << where.name() << " = " << SQL::sql::quote( where.string_get() );
+	if ( where )
+		(*sql) << " where " << where->name() << " = " << SQL::sql::quote( where->string_get() );
 
-	sql->select<std::list<field*>::iterator, SQL::row_container* > ( container_,row );
+	sql->select<std::list<SQL::row_container*>, SQL::row_container > ( container_, row );
 }
 
 

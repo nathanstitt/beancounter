@@ -33,8 +33,9 @@
 #include <signal.h>
 
 #include <dlfcn.h>
-#include "bc-server/sql/valued_field.h"
+#include "bc-server/sql/field.h"
 #include "bc-server/modules/entry.h"
+#include "bc-server/modules/cache.h"
 
 std::string mem_use ();
 
@@ -67,9 +68,11 @@ int
 main(int argc, char **argv)
 {
 
-	MODULES::entry_i *entry = new MODULES::entry_i(1);
+	//	MODULES::entry_i *entry = new MODULES::entry_i(1);
 
-	std::cout << "sync ret: " << entry->sync() << "\n";
+	MODULES::cache *cache = MODULES::cache::instance();
+
+	//	std::cout << "sync ret: " << entry->sync() << "\n";
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
 

@@ -136,7 +136,7 @@ namespace SQL {
 		bool insert( const std::string& sequence , T &container){
 			bool ret_val = this->exec();
 			if ( ret_val && ( ! sequence.empty() ) ) {
-				(*this) << "select currval(" << this->quote(sequence) << ")";
+				(*this) << "select currval(" << this->quote( sequence ) << ")";
 				container = this->single_value();
 			}
 			return ret_val;
@@ -164,30 +164,36 @@ namespace SQL {
 		}
 
 		//! place values from all rows selected by sqlstmt into containers
-		template <class T1, class T2 >
-		std::pair<int,int> select( T1 &rows,const T2 &example_row ) {
-			typedef typename T2::iterator iterator;
+		template <class CONTAINER, class ROW >
+		std::pair<int,int> select( CONTAINER &container, const ROW &example_row ) {
+			typedef ROW row_container;
+			typedef typename row_container::iterator iterator;
+			typedef typename iterator::value_type it_t;
 			int num_vals = 0;
+			omniORB::logger l;
+			l << "Selecting:\n" << buffer_.curval().c_str() << "\n";
 			PGresult *res = PQexec( conn, buffer_.flush().c_str() );
 			int x = 0;
 			int y = 0;
 
-			bool is_pointer =  UTILS::is_pointer<iterator>::value;
+			//			typedef UTILS::ptr< iterator::value_type >::value it;
 
 			if ( PQresultStatus(res) == PGRES_TUPLES_OK ) {
 				int num_fields = PQnfields(res);
 				for ( ; x < PQntuples(res); x++ ) {
-					T2 *row = new T2(example_row);
+					row_container *row = new row_container(example_row);
+				
 					y = 0;
-					for ( iterator it = row->begin(); it != it.end(); it++ ){
-						if ( is_pointer ) {
-							(* (*it) ) = PQgetvalue(res, x,y++ );
+					for ( iterator it = row->begin(); it != row->end(); it++ ){
+						if ( UTILS::is_pointer< it_t >::value ) {
+
+							(*(*it)) = PQgetvalue(res, x,y++ );
 						} else {
-							(*it) = PQgetvalue(res, x,y++ );
+							(*(*it)) = PQgetvalue(res, x,y++ );
 						}
+						std::cout << (*it)->string_get() << "\n";
 					}
-					(*rows) = row;
-					rows++;
+					container.push_back( row );
 				}
 			}
 			PQclear(res);
@@ -200,6 +206,7 @@ namespace SQL {
 		//! destructor
 		~sql();
 	private:
+
 		sql();
 		static sql* handle();
 		bool release();

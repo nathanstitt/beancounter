@@ -35,8 +35,8 @@ namespace SQL {
 		typedef std::list<row_container*>::const_iterator const_iterator;
 
 		recordset( const SQL::table& table, 
-			   const SQL::row_container &row, 
-			   const SQL::field& where );
+			   SQL::row_container &row, 
+			   const SQL::base_field *where = 0 );
 
 		const_iterator begin() const;
 		const_iterator  end() const;
@@ -45,6 +45,7 @@ namespace SQL {
 
 		~recordset();
 	private:
+		SQL::recordset::recordset(const SQL::recordset&);
 		std::list<SQL::row_container*> container_;
 	};
 

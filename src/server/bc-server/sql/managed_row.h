@@ -22,7 +22,7 @@
 #define _SQL_MANAGED_ROW_H_
 
 #include "bc-server/sql/sql_ptr.h"
-#include "bc-server/sql/field.h"
+#include "bc-server/sql/base_field.h"
 #include "bc-server/sql/table.h"
 #include "omnithread.h"
 
@@ -30,10 +30,10 @@ namespace SQL {
 	class managed_row {
 	public:
 		managed_row( const SQL::table& table );
-		bool add_field( SQL::field &field );
-		bool get_values( SQL::field &where );
+		bool add_field( SQL::base_field &field );
+		bool get_values( SQL::base_field &where );
 		bool write_values();
-		void set_sequence( SQL::field &sequence );
+		void set_sequence( SQL::base_field &sequence );
 		~managed_row();
 	private:
 
@@ -42,8 +42,8 @@ namespace SQL {
 			iterator();
 			void operator=(const std::string& val);
 			bool operator++(int);
-			SQL::field& operator*() const;
-			SQL::field *field;
+			SQL::base_field& operator*() const;
+			SQL::base_field *field;
 			iterator *next;
 		};
 
@@ -52,8 +52,8 @@ namespace SQL {
 
 		iterator *first_field_;
 		SQL::table table_;
-		SQL::field *where_;
-		SQL::field *sequence_;
+		SQL::base_field *where_;
+		SQL::base_field *sequence_;
 	};
 }
 

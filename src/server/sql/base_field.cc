@@ -17,33 +17,29 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include "bc-server/sql/base_field.h"
 
 
-
-#include "bc-server/sql/field.h"
-
-#include <iostream>
-
-SQL::field::field(const std::string& name,
+SQL::base_field::base_field(const std::string& name,
 		  const std::string& table ) :
 	name_(name),
-	table_(table),
+	table_name_(table),
 	is_set_( false )
 {
 
 }
 
-SQL::field::field() :
+SQL::base_field::base_field() :
 	name_(""),
-	table_(""),
+	table_name_(""),
 	is_set_( false )
 {
 
 }
 
-SQL::field::field( const SQL::field &ptr ) : 
+SQL::base_field::base_field( const SQL::base_field &ptr ) : 
 	name_(ptr.name_),
-	table_(ptr.table_),
+	table_name_(ptr.table_name_),
 	is_set_( ptr.is_set_ )
 {
 
@@ -51,30 +47,30 @@ SQL::field::field( const SQL::field &ptr ) :
 
 
 void
-SQL::field::lock(){
+SQL::base_field::lock(){
 	value_mutex_.lock();
 }
 
 
 void
-SQL::field::unlock(){
+SQL::base_field::unlock(){
 	value_mutex_.unlock();
 }
 
 
 
 std::string
-SQL::field::name() const{
+SQL::base_field::name() const{
 	return name_;
 }
 
 std::string
-SQL::field::table() const{
-	return table_;
+SQL::base_field::table_name() const{
+	return table_name_;
 }
 
 void
-SQL::field::string_set(const std::string& value ){
+SQL::base_field::string_set(const std::string& value ){
 	value_mutex_.lock();
 	if ( ! is_set_ ) {
 		orig_value_ = value;
@@ -85,32 +81,31 @@ SQL::field::string_set(const std::string& value ){
 }
 
 std::string
-SQL::field::string_get() const {
+SQL::base_field::string_get() const {
 	return this->string_curval();
 }
 
 bool
-SQL::field::is_set() const {
+SQL::base_field::is_set() const {
 	return is_set_;
 }
 
 
 bool
-SQL::field::is_modified() const{
-	std::cout << this->string_curval() << " " <<  orig_value_ << "\n";
+SQL::base_field::is_modified() const{
 	return	( this->string_curval() != orig_value_ );
 }
 
 
 std::string
-SQL::field::final(){
+SQL::base_field::final(){
 	is_set_ = false;
 	orig_value_ = this->string_curval();
 	return orig_value_;
 }
 
 std::string
-SQL::field::operator=(const std::string& value){
+SQL::base_field::operator=(const std::string& value){
 	this->string_set(value);
 	return value;
 }
@@ -118,16 +113,16 @@ SQL::field::operator=(const std::string& value){
 
 
 void
-SQL::field::unset_notify(){
+SQL::base_field::unset_notify(){
 	this->unset_notifying_field();
 }
 
-SQL::field::~field(){
+SQL::base_field::~base_field(){
 
 }
 
 std::ostream &
-operator << ( std::ostream& out_stream, SQL::field& f ){
+operator << ( std::ostream& out_stream, SQL::base_field& f ){
         out_stream << f.string_get();
         return out_stream;
 }

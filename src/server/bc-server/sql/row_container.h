@@ -24,20 +24,20 @@
 
 #include <vector>
 #include <string>
-#include "bc-server/sql/field.h"
+#include "bc-server/sql/base_field.h"
 
 namespace SQL{
 	class row_container {
 	public:
-		typedef std::vector<field*>::iterator iterator;
-		typedef std::vector<field*>::const_iterator const_iterator;
+		typedef std::vector<base_field*>::iterator iterator;
+		typedef std::vector<base_field*>::const_iterator const_iterator;
 
 		row_container();
 		row_container( const row_container &rc );
 		row_container& operator=(const row_container& rc);
 
-		bool add_field( SQL::field &field );
-		field* operator[](int index);
+		bool add_field( SQL::base_field &field );
+		base_field* operator[](int index);
 
 		template <class T>
 		T* get_field( int index ){
@@ -51,7 +51,7 @@ namespace SQL{
 
 		~row_container();
 	private:
-		std::vector<field*> fields_;
+		std::vector<base_field*> fields_;
 
 	};
 }

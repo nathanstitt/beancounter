@@ -31,7 +31,7 @@ managed_row::managed_row( const SQL::table& table ) :
 
 }
 bool
-managed_row::add_field( SQL::field &field ) {
+managed_row::add_field( SQL::base_field &field ) {
 	iterator *field_s = new iterator;
 	iterator_mutex_.lock();
 	field_s->field = &field;
@@ -45,7 +45,7 @@ managed_row::add_field( SQL::field &field ) {
 
 
 bool
-managed_row::get_values( SQL::field &where ){
+managed_row::get_values( SQL::base_field &where ){
 	bool ret_val = false;
 	where_=&where;
 	SQL::commas comma;
@@ -55,7 +55,7 @@ managed_row::get_values( SQL::field &where ){
 		(*sql) << comma << " " << field->field->name();
 	}
 
-	(*sql) << " from " << where_->table() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
+	(*sql) << " from " << where_->table_name() << " where " << where_->name() << " = " << sql->quote( where_->string_get() );
 
 	iterator it = *first_field_;
 	ret_val = sql->select_one< iterator >( it );
@@ -100,7 +100,7 @@ managed_row::write_values(){
 		(*sql) << ")";
 
 		if (  sequence_ ) {
-			ret_val = sql->insert<SQL::field>( sequence_->name(), *sequence_ );
+			ret_val = sql->insert<SQL::base_field>( sequence_->name(), *sequence_ );
 		} else {
 			ret_val = sql->exec();
 		}
@@ -111,7 +111,7 @@ managed_row::write_values(){
 
 
 void
-managed_row::set_sequence( SQL::field &sequence ){
+managed_row::set_sequence( SQL::base_field &sequence ){
 	sequence_ = &sequence;
 }
 
@@ -141,7 +141,7 @@ managed_row::iterator::operator++(int){
 	return ret_val;
 }
 
-SQL::field&
+SQL::base_field&
 managed_row::iterator::operator*() const{
 	return *field;
 }

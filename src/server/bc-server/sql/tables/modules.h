@@ -1,7 +1,6 @@
 /* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*
- * $Id$ 
- * Copyright (C) 2002 Nathan Stitt  
+ * Copyright (C) 2002 Nathan Stitt
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public  
  * License as published by the Free Software Foundation; either
@@ -22,99 +21,67 @@
 
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
-#include "bc-server/sql/notifying_field.h"
-#include "bc-server/sql/valued_field.h"
 #include "bc-server/utils/conversion_functors.h"
 
 namespace SQL {
         namespace TABLES {
                 struct modules : public table {
 		    modules() : table("modules") { }
+
                         // id
-                        struct id_v : public valued_field<UTILS::int_t> {
-                                id_v( const id_v& ptr) : valued_field<UTILS::int_t>( ptr )  { }
-                                id_v() : valued_field<UTILS::int_t>( "id","modules" ) { }
-                                virtual id_v* clone() const { return new id_v( *this );  }
-                                virtual id_v* create() const { return new id_v(); }
+                        template< typename T = null_notify<UTILS::int_t> >
+                        struct id : public field<UTILS::int_t,T> {
+                                id() : field<UTILS::int_t, T >( "id","modules" ) { }
+                                id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                virtual id<T>* clone() const { return new id<T>( *this );  }
+                                virtual id<T>* create() const { return new id<T>("id","modules"); }
 
                         };
-                        template<class T>
-                        struct id_n : public notifying_field<T,UTILS::int_t> {
-                                id_n( const id_n& ptr) : notifying_field<T,UTILS::int_t>( ptr )  { }
-                                id_n( T *notify = 0 ) : notifying_field<T,UTILS::int_t>( "id","modules",notify ) { }
-                                virtual id_n* clone() const { return new id_n<T>( *this ); }
-                                virtual id_n* create() const {
-                                        return new id_n<T>();
-                                }
-                        };
+
+
                         // modules_seq
-                        struct modules_seq_v : public valued_field<UTILS::int_t> {
-                                modules_seq_v( const modules_seq_v& ptr) : valued_field<UTILS::int_t>( ptr )  { }
-                                modules_seq_v() : valued_field<UTILS::int_t>( "modules_seq","modules" ) { }
-                                virtual modules_seq_v* clone() const { return new modules_seq_v( *this );  }
-                                virtual modules_seq_v* create() const { return new modules_seq_v(); }
+                        template< typename T = null_notify<UTILS::int_t> >
+                        struct modules_seq : public field<UTILS::int_t,T> {
+                                modules_seq() : field<UTILS::int_t, T >( "modules_seq","modules" ) { }
+                                modules_seq( const modules_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                virtual modules_seq<T>* clone() const { return new modules_seq<T>( *this );  }
+                                virtual modules_seq<T>* create() const { return new modules_seq<T>("modules_seq","modules"); }
 
                         };
-                        template<class T>
-                        struct modules_seq_n : public notifying_field<T,UTILS::int_t> {
-                                modules_seq_n( const modules_seq_n& ptr) : notifying_field<T,UTILS::int_t>( ptr )  { }
-                                modules_seq_n( T *notify = 0 ) : notifying_field<T,UTILS::int_t>( "modules_seq","modules",notify ) { }
-                                virtual modules_seq_n* clone() const { return new modules_seq_n<T>( *this ); }
-                                virtual modules_seq_n* create() const {
-                                        return new modules_seq_n<T>();
-                                }
-                        };
+
+
                         // code
-                        struct code_v : public valued_field<UTILS::str_t> {
-                                code_v( const code_v& ptr) : valued_field<UTILS::str_t>( ptr )  { }
-                                code_v() : valued_field<UTILS::str_t>( "code","modules" ) { }
-                                virtual code_v* clone() const { return new code_v( *this );  }
-                                virtual code_v* create() const { return new code_v(); }
+                        template< typename T = null_notify<UTILS::str_t> >
+                        struct code : public field<UTILS::str_t,T> {
+                                code() : field<UTILS::str_t, T >( "code","modules" ) { }
+                                code( const code& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                virtual code<T>* clone() const { return new code<T>( *this );  }
+                                virtual code<T>* create() const { return new code<T>("code","modules"); }
 
                         };
-                        template<class T>
-                        struct code_n : public notifying_field<T,UTILS::str_t> {
-                                code_n( const code_n& ptr) : notifying_field<T,UTILS::str_t>( ptr )  { }
-                                code_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "code","modules",notify ) { }
-                                virtual code_n* clone() const { return new code_n<T>( *this ); }
-                                virtual code_n* create() const {
-                                        return new code_n<T>();
-                                }
-                        };
+
+
                         // name
-                        struct name_v : public valued_field<UTILS::str_t> {
-                                name_v( const name_v& ptr) : valued_field<UTILS::str_t>( ptr )  { }
-                                name_v() : valued_field<UTILS::str_t>( "name","modules" ) { }
-                                virtual name_v* clone() const { return new name_v( *this );  }
-                                virtual name_v* create() const { return new name_v(); }
+                        template< typename T = null_notify<UTILS::str_t> >
+                        struct name : public field<UTILS::str_t,T> {
+                                name() : field<UTILS::str_t, T >( "name","modules" ) { }
+                                name( const name& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                virtual name<T>* clone() const { return new name<T>( *this );  }
+                                virtual name<T>* create() const { return new name<T>("name","modules"); }
 
                         };
-                        template<class T>
-                        struct name_n : public notifying_field<T,UTILS::str_t> {
-                                name_n( const name_n& ptr) : notifying_field<T,UTILS::str_t>( ptr )  { }
-                                name_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "name","modules",notify ) { }
-                                virtual name_n* clone() const { return new name_n<T>( *this ); }
-                                virtual name_n* create() const {
-                                        return new name_n<T>();
-                                }
-                        };
+
+
                         // description
-                        struct description_v : public valued_field<UTILS::str_t> {
-                                description_v( const description_v& ptr) : valued_field<UTILS::str_t>( ptr )  { }
-                                description_v() : valued_field<UTILS::str_t>( "description","modules" ) { }
-                                virtual description_v* clone() const { return new description_v( *this );  }
-                                virtual description_v* create() const { return new description_v(); }
+                        template< typename T = null_notify<UTILS::str_t> >
+                        struct description : public field<UTILS::str_t,T> {
+                                description() : field<UTILS::str_t, T >( "description","modules" ) { }
+                                description( const description& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                virtual description<T>* clone() const { return new description<T>( *this );  }
+                                virtual description<T>* create() const { return new description<T>("description","modules"); }
 
                         };
-                        template<class T>
-                        struct description_n : public notifying_field<T,UTILS::str_t> {
-                                description_n( const description_n& ptr) : notifying_field<T,UTILS::str_t>( ptr )  { }
-                                description_n( T *notify = 0 ) : notifying_field<T,UTILS::str_t>( "description","modules",notify ) { }
-                                virtual description_n* clone() const { return new description_n<T>( *this ); }
-                                virtual description_n* create() const {
-                                        return new description_n<T>();
-                                }
-                        };
+
                 };
 
         } // namspace TABLES 

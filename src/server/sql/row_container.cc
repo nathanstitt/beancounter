@@ -33,13 +33,13 @@ row_container::row_container( const row_container &rc )
 }
 
 bool
-row_container::add_field( SQL::field &field ){
+row_container::add_field( SQL::base_field &field ){
 	fields_.push_back( field.clone() );
 }
 
-field*
+base_field*
 row_container::operator[](int index){
-	field *ret_val = 0;
+	base_field *ret_val = 0;
 	if ( index <= fields_.size() ) {
 		ret_val = fields_[ index ];
 	}

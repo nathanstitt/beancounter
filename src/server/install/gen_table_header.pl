@@ -13,8 +13,7 @@ my $i=0;
 print <<EOT;
 /* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*
- * \$Id$ 
- * Copyright (C) 2002 Nathan Stitt  
+ * Copyright (C) 2002 Nathan Stitt
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public  
  * License as published by the Free Software Foundation; either
@@ -35,8 +34,6 @@ print <<EOT;
 
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/field.h"
-#include "bc-server/sql/notifying_field.h"
-#include "bc-server/sql/valued_field.h"
 #include "bc-server/utils/conversion_functors.h"
 
 namespace SQL {
@@ -73,23 +70,17 @@ sub print_table {
 	die "don't know how to handle table $table, field $field's type of $type\n";
     }
     print <<EOT;
+
                         // $field
-                        struct $field\_v : public valued_field<UTILS::$conv> {
-                                $field\_v( const $field\_v& ptr) : valued_field<UTILS::$conv>( ptr )  { }
-                                $field\_v() : valued_field<UTILS::$conv>( "$field","$table" ) { }
-                                virtual $field\_v* clone() const { return new $field\_v( *this );  }
-                                virtual $field\_v* create() const { return new $field\_v(); }
+                        template< typename T = null_notify<UTILS::$conv> >
+                        struct $field : public field<UTILS::$conv,T> {
+                                $field() : field<UTILS::$conv, T >( "$field","$table" ) { }
+                                $field( const $field& ptr) : field<UTILS::$conv,T >( ptr )  { }
+                                virtual $field<T>* clone() const { return new $field<T>( *this );  }
+                                virtual $field<T>* create() const { return new $field<T>("$field","$table"); }
 
                         };
-                        template<class T>
-                        struct $field\_n : public notifying_field<T,UTILS::$conv> {
-                                $field\_n( const $field\_n& ptr) : notifying_field<T,UTILS::$conv>( ptr )  { }
-                                $field\_n( T *notify = 0 ) : notifying_field<T,UTILS::$conv>( "$field","$table",notify ) { }
-                                virtual $field\_n* clone() const { return new $field\_n<T>( *this ); }
-                                virtual $field\_n* create() const {
-                                        return new $field\_n<T>();
-                                }
-                        };
+
 EOT
 
 

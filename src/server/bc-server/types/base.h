@@ -23,7 +23,7 @@
 #include <string>
 
 #include "bc-corba/beancounter.h"
-#include "bc-server/sql/field.h"
+#include "bc-server/sql/base_field.h"
 
 namespace TYPES {
 	class base_i :
@@ -50,7 +50,7 @@ namespace TYPES {
 
 		virtual ~base_i();
 
-		void set_field( SQL::field *field );
+		void set_field( SQL::base_field *field );
 		void unset_field();
 	private:
 		// copy and assignment not allowed
@@ -64,7 +64,7 @@ namespace TYPES {
 		bool linked_;
 		bool mandatory_;
 
-		SQL::field *field_;
+		SQL::base_field *field_;
 
 		ERRORS::type error_;
 		std::string label_;

@@ -117,7 +117,7 @@ base_i::label(){
 }
 
 void
-base_i::set_field( SQL::field *field ){
+base_i::set_field( SQL::base_field *field ){
 	field_ = field;
 }
 
