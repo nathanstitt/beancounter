@@ -24,7 +24,7 @@
 
 extern omni_thread::key_t cookie_key;
 
-UTILS::user_cookie::user_cookie(const char * const client) : 
+utils::user_cookie::user_cookie(const char * const client) : 
 	client_ ( new char [strlen(client)+1] )
 {
 	int x = 0;
@@ -35,19 +35,19 @@ UTILS::user_cookie::user_cookie(const char * const client) :
 	client_[x] ='\0';
 }
 
-UTILS::user_cookie::~user_cookie() { 
+utils::user_cookie::~user_cookie() { 
 	delete[] client_;
 };
 
 char *
-UTILS::user_cookie::cookie() {
+utils::user_cookie::cookie() {
 	return client_;
 }
 
 
 std::string
 get_cookie(){
-	return std::string ( ((UTILS::user_cookie*)omni_thread::self()->get_value(cookie_key))->cookie() );
+	return std::string ( ((utils::user_cookie*)omni_thread::self()->get_value(cookie_key))->cookie() );
 }
 
 
@@ -55,6 +55,6 @@ get_cookie(){
 CORBA::Boolean
 cookie_interceptor(omni::omniInterceptors::serverReceiveRequest_T::info_T& info) {
 	omni_thread::self()->set_value(cookie_key, new
-				       UTILS::user_cookie(((omni::giopStrand&)info.giop_s).connection->peeraddress()   ) );
+				       utils::user_cookie(((omni::giopStrand&)info.giop_s).connection->peeraddress()   ) );
         return true;
 }

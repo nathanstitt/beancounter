@@ -23,29 +23,29 @@ namespace SQL {
 
 
 	template <class C>
-	inline void select_as_into_container(const UTILS::tuples::null_type&, C container) { };
+	inline void select_as_into_container(const utils::tuples::null_type&, C container) { };
 
 	template <class H, class Ta, class C>
-	inline void select_as_into_container( UTILS::tuples::cons<H, Ta>& x,  C container ) {
+	inline void select_as_into_container( utils::tuples::cons<H, Ta>& x,  C container ) {
 		*container++ =  x.get_head().select_as();
 		select_as_into_container( x.get_tail(),container );
 	}
 	
 
 	template <class C>
-	inline void copy_ref_into_container(const UTILS::tuples::null_type&, C container) { };
+	inline void copy_ref_into_container(const utils::tuples::null_type&, C container) { };
 
 	template <class H, class Ta, class C>
-	inline void copy_ref_into_container( UTILS::tuples::cons<H, Ta>& x,  C container ) {
+	inline void copy_ref_into_container( utils::tuples::cons<H, Ta>& x,  C container ) {
 		*container++ =  &x.get_head();
 		copy_ref_into_container( x.get_tail(),container );
 	}
 
 	template <class C>
-	inline void assign_from_container(const UTILS::tuples::null_type&, C container) { };
+	inline void assign_from_container(const utils::tuples::null_type&, C container) { };
 
 	template <class H, class Ta, class C>
-	inline void assign_from_container( UTILS::tuples::cons<H, Ta>& x,  C container ) {
+	inline void assign_from_container( utils::tuples::cons<H, Ta>& x,  C container ) {
 		x.get_head().string_set( *container++ );
 		assign_from_container( x.get_tail(),container );
 	}

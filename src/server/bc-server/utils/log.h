@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _UTILS_LOG_H_
-#define _UTILS_LOG_H_
+#ifndef _utils_LOG_H_
+#define _utils_LOG_H_
 
 #include <iostream>
 #include "omnithread.h"
@@ -57,7 +57,7 @@ enum log_level {
         LOG_DEBUG,
 };
 
-namespace UTILS {
+namespace utils {
 	/*!
 	 * Sets the log level for a particular category
 	 * 
@@ -166,6 +166,6 @@ namespace UTILS {
  * 
  * @return a log_ptr class that holds the appropropriate (sp?) stream
  */
-extern UTILS::log_ptr LOG( log_level ll=LOG_NOTICE, const char *category="nullum" );
+extern utils::log_ptr LOG( log_level ll=LOG_NOTICE, const char *category="nullum" );
 
-#endif // _UTILS_LOG_H_
+#endif // _utils_LOG_H_

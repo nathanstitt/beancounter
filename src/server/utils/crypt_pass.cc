@@ -38,14 +38,14 @@ static std::string salt();
 static bool refresh_pool();
 
 std::string
-UTILS::crypt::encrypt( const std::string& crypted_passwd ){
+utils::crypt::encrypt( const std::string& crypted_passwd ){
 	omni_mutex_lock l( crypt_mutex_ );
 	return  ::crypt( crypted_passwd.c_str(), salt().c_str() );
 }
 
 
 bool
-UTILS::crypt::compare( const std::string& passwd, const std::string& crypted_passwd ){
+utils::crypt::compare( const std::string& passwd, const std::string& crypted_passwd ){
 	omni_mutex_lock l( crypt_mutex_ );
 	return ( ( ::crypt( passwd.c_str(), crypted_passwd.c_str() ) ) == crypted_passwd );
 }

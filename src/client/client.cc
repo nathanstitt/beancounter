@@ -52,7 +52,7 @@ main (int argc, char **argv)
 		
 // 		{
 // 			USERS::login_ptr = user_ref->password();
-// 			UTILS::cb_ptr<TYPES::string_obj_ptr> passwd =  
+// 			utils::cb_ptr<TYPES::string_obj_ptr> passwd =  
 // 			std::cout << passwd->get() << std::endl;
 // 			//			std::string a;
 // 			//			std::cin >> a;

@@ -70,7 +70,7 @@ namespace USERS {
 		int id_;
 	
 		// various database fields used
-		typedef UTILS::tuple<
+		typedef utils::tuple<
 			SQL::TABLES::groups::name<TYPES::string_obj_i>,
 			SQL::TABLES::groups::description<TYPES::string_obj_i> 
 		> tuple_type;

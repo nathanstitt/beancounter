@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _MODULES_ENTRIES_H_
-#define _MODULES_ENTRIES_H_
+#ifndef _modules_ENTRIES_H_
+#define _modules_ENTRIES_H_
 
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
@@ -27,11 +27,11 @@
 #include "bc-server/sql/table.h"
 #include <vector>
 
-namespace MODULES {
+namespace modules {
 	//! gatekeeper interface to get information about modules
 	//! registered with the system
         class entries_i :
-                public virtual POA_MODULES::entries,
+                public virtual POA_modules::entries,
 		public PortableServer::RefCountServantBase  
 	{
 	public:
@@ -48,4 +48,4 @@ namespace MODULES {
 	};
 }
 
-#endif //  _MODULES_ENTRIES_H_
+#endif //  _modules_ENTRIES_H_

@@ -23,7 +23,7 @@
 #include <list>
 #include <iterator>
 
-using namespace MODULES;
+using namespace modules;
 
 modules_seq*
 entries_i::registered_modules(){

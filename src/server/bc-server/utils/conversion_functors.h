@@ -22,13 +22,13 @@
  */
 
 
-#ifndef _UTILS_CONVERSION_FUNCTORS_H_
-#define _UTILS_CONVERSION_FUNCTORS_H_
+#ifndef _utils_CONVERSION_FUNCTORS_H_
+#define _utils_CONVERSION_FUNCTORS_H_
 
 #include <sstream>
 #include <stdlib.h>
 
-namespace UTILS {
+namespace utils {
 
 	//! string to integer functor
 	struct strtoi {
@@ -108,4 +108,4 @@ namespace UTILS {
 
 }
 
-#endif // _UTILS_CONVERSION_FUNCTORS_H_
+#endif // _utils_CONVERSION_FUNCTORS_H_

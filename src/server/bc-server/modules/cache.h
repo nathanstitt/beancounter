@@ -16,8 +16,8 @@
  * License along with this software; if not, write to the Free
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-#ifndef _MODULES_CACHE_H_
-#define _MODULES_CACHE_H_
+#ifndef _modules_CACHE_H_
+#define _modules_CACHE_H_
 
 #include "bc-server/utils/misc_functors.h"
 #include "bc-server/utils/hash_map.h"
@@ -25,11 +25,11 @@
 #include <string>
 
 
-namespace MODULES {
+namespace modules {
 	//! class cache, holds instances off all modules registered with the system
 	//! and whether they are activated ( dlopened ) or not.  Is a singleton.
 	class cache {
-		typedef gnu::hash_map<std::string, entry_i*, UTILS::str_hash > entries_cache_t;
+		typedef gnu::hash_map<std::string, entry_i*, utils::str_hash > entries_cache_t;
 		entries_cache_t entries_cache_;
 	public:
 		//! return instance of the singleton
@@ -63,4 +63,4 @@ namespace MODULES {
 	};
 }
 
-#endif // _MODULES_CACHE_H_
+#endif // _modules_CACHE_H_

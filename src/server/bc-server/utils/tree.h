@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _UTILS_TREE_H_
-#define _UTILS_TREE_H_
+#ifndef _utils_TREE_H_
+#define _utils_TREE_H_
 
 #include "bc-server/utils/log.h"
 #include "omnithread.h"
@@ -26,7 +26,7 @@
 
 static omni_mutex mutex_;
 
-namespace UTILS {
+namespace utils {
 
 	//! A generic tree class, that organizes data
 	// in a tree.  It performs no balanceing or sorting.
@@ -150,4 +150,4 @@ namespace UTILS {
 	};
 }
 
-#endif // _UTILS_TREE_H_
+#endif // _utils_TREE_H_

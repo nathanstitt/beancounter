@@ -121,7 +121,7 @@ module TYPES {
 
 
 
-module MODULES {
+module modules {
 
 	typedef string mcode;
  
@@ -184,7 +184,7 @@ module USERS {
 		//! list of groups account belongs to
 		USERS::groups_seq groups();
 		//! check a single permission for validity on the user's account
- 		boolean has_perm(in MODULES::mcode mod, in PERMS::perm_code perm);
+ 		boolean has_perm(in modules::mcode mod, in PERMS::perm_code perm);
 	};
 
 	//! sequence of user objects
@@ -221,7 +221,7 @@ module USERS {
 
 		permission parent();
 
-		readonly attribute MODULES::entry module_defining;
+		readonly attribute modules::entry module_defining;
 		readonly attribute PERMS::perm_code perm_code;
 
 		USERS::groups_seq groups_having();

@@ -8,10 +8,10 @@
 
 #include "beancounter.idl"
 
-module MODULES {
+module modules {
 	module CORE {
 
-		interface gateway : MODULES::entry {
+		interface gateway : modules::entry {
 			PERMISSIONS::permission root_permission();
 			USERS::groups_seq all_groups();
 		};

@@ -18,8 +18,8 @@
  */
 
 
-#ifndef _MODULES_ENTRY_H_
-#define _MODULES_ENTRY_H_
+#ifndef _modules_ENTRY_H_
+#define _modules_ENTRY_H_
 #include "bc-server/utils/tuples.h"
 #include "bc-server/types/savable.h"
 #include "bc-server/types/string_obj.h"
@@ -28,10 +28,10 @@
 #include "bc-server/sql/recordset.h"
 #include <vector>
 
-namespace MODULES {
+namespace modules {
 	//! holds all information about a module ( shared object, generally )
         class entry_i :
-                public virtual POA_MODULES::entry,
+                public virtual POA_modules::entry,
                 public TYPES::savable_i
         {
         public:
@@ -48,7 +48,7 @@ namespace MODULES {
 		//! save changes made to database
 		virtual CORBA::Boolean sync();
 		//! code module goes by
-                virtual MODULES::mcode code();
+                virtual modules::mcode code();
 		//! name of module
                 virtual TYPES::string_obj_ptr name();
 		//! description of module
@@ -60,7 +60,7 @@ namespace MODULES {
 		//! dtor
 		virtual ~entry_i();
         private:
-		typedef UTILS::tuple<
+		typedef utils::tuple<
 			SQL::TABLES::modules::code<>,
 			SQL::TABLES::modules::name<TYPES::string_obj_i>,
 			SQL::TABLES::modules::description<TYPES::string_obj_i> 
@@ -88,4 +88,4 @@ namespace MODULES {
 
 
 
-#endif // _MODULES_ENTRY_H_
+#endif // _modules_ENTRY_H_

@@ -31,13 +31,13 @@ namespace SQL {
 		    users() : table("users") { }
 
                         //! field id
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct id : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct id : public field<utils::int_t,T> {
                                 //! ctor
-                                id() : field<UTILS::int_t, T >( "id","users" ) {
+                                id() : field<utils::int_t, T >( "id","users" ) {
                                 }
                                 //! copy ctor
-                                id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                id( const id& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
                                 //! create new instance
@@ -47,13 +47,13 @@ namespace SQL {
 
 
                         //! field users_seq
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct users_seq : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct users_seq : public field<utils::int_t,T> {
                                 //! ctor
-                                users_seq() : field<UTILS::int_t, T >( "users_seq","users" ) {
+                                users_seq() : field<utils::int_t, T >( "users_seq","users" ) {
                                 }
                                 //! copy ctor
-                                users_seq( const users_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                users_seq( const users_seq& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual users_seq<T>* clone() const { return new users_seq<T>( *this );  }
                                 //! create new instance
@@ -63,13 +63,13 @@ namespace SQL {
 
 
                         //! field login
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct login : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct login : public field<utils::str_t,T> {
                                 //! ctor
-                                login() : field<UTILS::str_t, T >( "login","users" ) {
+                                login() : field<utils::str_t, T >( "login","users" ) {
                                 }
                                 //! copy ctor
-                                login( const login& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                login( const login& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual login<T>* clone() const { return new login<T>( *this );  }
                                 //! create new instance
@@ -79,13 +79,13 @@ namespace SQL {
 
 
                         //! field password
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct password : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct password : public field<utils::str_t,T> {
                                 //! ctor
-                                password() : field<UTILS::str_t, T >( "password","users" ) {
+                                password() : field<utils::str_t, T >( "password","users" ) {
                                 }
                                 //! copy ctor
-                                password( const password& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                password( const password& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual password<T>* clone() const { return new password<T>( *this );  }
                                 //! create new instance
@@ -95,14 +95,14 @@ namespace SQL {
 
 
                         //! field last_login
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct last_login : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct last_login : public field<utils::int_t,T> {
                                 //! ctor
-                                last_login() : field<UTILS::int_t, T >( "last_login","users" ) {
+                                last_login() : field<utils::int_t, T >( "last_login","users" ) {
                                         this->set_select_as( SQL::sql::epoch_date("last_login") );
                                 }
                                 //! copy ctor
-                                last_login( const last_login& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                last_login( const last_login& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual last_login<T>* clone() const { return new last_login<T>( *this );  }
                                 //! create new instance
@@ -112,14 +112,14 @@ namespace SQL {
 
 
                         //! field created_on
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct created_on : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct created_on : public field<utils::int_t,T> {
                                 //! ctor
-                                created_on() : field<UTILS::int_t, T >( "created_on","users" ) {
+                                created_on() : field<utils::int_t, T >( "created_on","users" ) {
                                         this->set_select_as( SQL::sql::epoch_date("created_on") );
                                 }
                                 //! copy ctor
-                                created_on( const created_on& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                created_on( const created_on& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual created_on<T>* clone() const { return new created_on<T>( *this );  }
                                 //! create new instance
@@ -129,13 +129,13 @@ namespace SQL {
 
 
                         //! field disabled
-                        template< typename T = null_observer<UTILS::bool_t> >
-                        struct disabled : public field<UTILS::bool_t,T> {
+                        template< typename T = null_observer<utils::bool_t> >
+                        struct disabled : public field<utils::bool_t,T> {
                                 //! ctor
-                                disabled() : field<UTILS::bool_t, T >( "disabled","users" ) {
+                                disabled() : field<utils::bool_t, T >( "disabled","users" ) {
                                 }
                                 //! copy ctor
-                                disabled( const disabled& ptr) : field<UTILS::bool_t,T >( ptr )  { }
+                                disabled( const disabled& ptr) : field<utils::bool_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual disabled<T>* clone() const { return new disabled<T>( *this );  }
                                 //! create new instance

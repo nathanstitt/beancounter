@@ -56,7 +56,7 @@ namespace USERS {
 			user_i *user;
 		};
 		// has defintiion
-		typedef gnu::hash_map< std::string, login_info, UTILS::str_hash> hash_type;
+		typedef gnu::hash_map< std::string, login_info, utils::str_hash> hash_type;
 		hash_type users_hash_;
 		// current user
 		hash_type::iterator cur_user();

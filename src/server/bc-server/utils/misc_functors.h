@@ -17,14 +17,14 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _UTILS_UTILS_H_
-#define _UTILS_UTILS_H_
+#ifndef _utils_utils_H_
+#define _utils_utils_H_
 
 #include <cstddef>
 #include <string>
 #include "bc-server/utils/hash_map.h"
 
-namespace UTILS {
+namespace utils {
 
 	//! string hashing functor
 	struct str_hash {
@@ -73,4 +73,4 @@ namespace UTILS {
 }
 
 
-#endif // _UTILS_UTILS_H_
+#endif // _utils_utils_H_

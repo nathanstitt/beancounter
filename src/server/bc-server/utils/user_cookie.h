@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _UTILS_USER_COOKIE_H_
-#define _UTILS_USER_COOKIE_H_
+#ifndef _utils_USER_COOKIE_H_
+#define _utils_USER_COOKIE_H_
 
 // For interceptors
 #include <omniORB4/omniInterceptors.h>
@@ -38,7 +38,7 @@ extern std::string get_cookie();
 
 extern bool cookie_interceptor(omni::omniInterceptors::serverReceiveRequest_T::info_T& info);
 
-namespace UTILS {
+namespace utils {
 	//! class to hold our per thread data for putting the cookie string into
 	struct user_cookie : public omni_thread::value_t {
 		user_cookie(const char * const client);
@@ -49,4 +49,4 @@ namespace UTILS {
 	};
 }
 
-#endif // _UTILS_USER_COOKIE_H_
+#endif // _utils_USER_COOKIE_H_

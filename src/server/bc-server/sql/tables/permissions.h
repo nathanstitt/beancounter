@@ -31,13 +31,13 @@ namespace SQL {
 		    permissions() : table("permissions") { }
 
                         //! field id
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct id : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct id : public field<utils::int_t,T> {
                                 //! ctor
-                                id() : field<UTILS::int_t, T >( "id","permissions" ) {
+                                id() : field<utils::int_t, T >( "id","permissions" ) {
                                 }
                                 //! copy ctor
-                                id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                id( const id& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
                                 //! create new instance
@@ -47,13 +47,13 @@ namespace SQL {
 
 
                         //! field permissions_seq
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct permissions_seq : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct permissions_seq : public field<utils::int_t,T> {
                                 //! ctor
-                                permissions_seq() : field<UTILS::int_t, T >( "permissions_seq","permissions" ) {
+                                permissions_seq() : field<utils::int_t, T >( "permissions_seq","permissions" ) {
                                 }
                                 //! copy ctor
-                                permissions_seq( const permissions_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                permissions_seq( const permissions_seq& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual permissions_seq<T>* clone() const { return new permissions_seq<T>( *this );  }
                                 //! create new instance
@@ -63,13 +63,13 @@ namespace SQL {
 
 
                         //! field parent
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct parent : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct parent : public field<utils::int_t,T> {
                                 //! ctor
-                                parent() : field<UTILS::int_t, T >( "parent","permissions" ) {
+                                parent() : field<utils::int_t, T >( "parent","permissions" ) {
                                 }
                                 //! copy ctor
-                                parent( const parent& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                parent( const parent& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual parent<T>* clone() const { return new parent<T>( *this );  }
                                 //! create new instance
@@ -79,13 +79,13 @@ namespace SQL {
 
 
                         //! field code
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct code : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct code : public field<utils::int_t,T> {
                                 //! ctor
-                                code() : field<UTILS::int_t, T >( "code","permissions" ) {
+                                code() : field<utils::int_t, T >( "code","permissions" ) {
                                 }
                                 //! copy ctor
-                                code( const code& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                code( const code& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual code<T>* clone() const { return new code<T>( *this );  }
                                 //! create new instance
@@ -95,13 +95,13 @@ namespace SQL {
 
 
                         //! field module
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct module : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct module : public field<utils::int_t,T> {
                                 //! ctor
-                                module() : field<UTILS::int_t, T >( "module","permissions" ) {
+                                module() : field<utils::int_t, T >( "module","permissions" ) {
                                 }
                                 //! copy ctor
-                                module( const module& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                module( const module& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual module<T>* clone() const { return new module<T>( *this );  }
                                 //! create new instance
@@ -111,13 +111,13 @@ namespace SQL {
 
 
                         //! field name
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct name : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct name : public field<utils::str_t,T> {
                                 //! ctor
-                                name() : field<UTILS::str_t, T >( "name","permissions" ) {
+                                name() : field<utils::str_t, T >( "name","permissions" ) {
                                 }
                                 //! copy ctor
-                                name( const name& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                name( const name& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual name<T>* clone() const { return new name<T>( *this );  }
                                 //! create new instance
@@ -127,13 +127,13 @@ namespace SQL {
 
 
                         //! field description
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct description : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct description : public field<utils::str_t,T> {
                                 //! ctor
-                                description() : field<UTILS::str_t, T >( "description","permissions" ) {
+                                description() : field<utils::str_t, T >( "description","permissions" ) {
                                 }
                                 //! copy ctor
-                                description( const description& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                description( const description& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual description<T>* clone() const { return new description<T>( *this );  }
                                 //! create new instance

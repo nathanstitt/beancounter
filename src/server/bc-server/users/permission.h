@@ -43,11 +43,11 @@ namespace USERS {
 		//! create blank record
 		permission_i();
 		//! return module that holds this permission
-		MODULES::entry_ptr module_defining();
+		modules::entry_ptr module_defining();
 		//! the permissions code
 		PERMS::perm_code perm_code();
 		//! the node that the permission refers to
-		UTILS::tree<permission_i*>* get_node();
+		utils::tree<permission_i*>* get_node();
 		//! returns the permissions parent
 		USERS::permission_ptr parent();
 		//! returns the groups that have this permission
@@ -74,7 +74,7 @@ namespace USERS {
 		virtual CORBA::Boolean sync();
 	protected:
 		//! set the node that the permission refers to
-		bool set_node( UTILS::tree<permission_i*> *node );
+		bool set_node( utils::tree<permission_i*> *node );
 	private:
 		// remove group from all children
 		void remove_group_from_children( permission_i *perm,const USERS::group_ptr& group );
@@ -84,7 +84,7 @@ namespace USERS {
 		inline void set_id( int new_value );
 		
 		// various database fields used
-		typedef UTILS::tuple<
+		typedef utils::tuple<
 			SQL::TABLES::permissions::code<>,
 			SQL::TABLES::permissions::name<TYPES::string_obj_i>,
 			SQL::TABLES::permissions::description<TYPES::string_obj_i> 
@@ -102,7 +102,7 @@ namespace USERS {
 		
 		int id_;
 
-		UTILS::tree<permission_i*> *node_;
+		utils::tree<permission_i*> *node_;
 
 	};
 }

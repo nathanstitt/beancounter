@@ -87,9 +87,9 @@ namespace SQL {
 
 		
 		template<int Index>
-		typename UTILS::tuples::element<Index,Tuple>::type*
+		typename utils::tuples::element<Index,Tuple>::type*
 		field(){
-			return  &UTILS::tuples::get<Index>(tuple_);
+			return  &utils::tuples::get<Index>(tuple_);
 		}
 
 		inline bool assign( const std::list<std::string> &values ){

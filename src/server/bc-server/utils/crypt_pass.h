@@ -21,13 +21,13 @@
 
 
 
-#ifndef _UTILS_CRYPT_PASS_H_
-#define _UTILS_CRYPT_PASS_H_
+#ifndef _utils_CRYPT_PASS_H_
+#define _utils_CRYPT_PASS_H_
 
 #include <vector>
 #include <string>
 
-namespace UTILS {
+namespace utils {
 
 	namespace crypt {
 		
@@ -41,4 +41,4 @@ namespace UTILS {
 
 
 
-#endif // _UTILS_CRYPT_PASS_H_
+#endif // _utils_CRYPT_PASS_H_

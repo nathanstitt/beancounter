@@ -78,7 +78,7 @@ namespace USERS {
 		int id_;
 	
 		// various database fields used
-		typedef UTILS::tuple<
+		typedef utils::tuple<
 			SQL::TABLES::users::last_login<TYPES::date_obj_i>,
 			SQL::TABLES::users::created_on<TYPES::date_obj_i>,
 			SQL::TABLES::users::login<TYPES::string_obj_i>,

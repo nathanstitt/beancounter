@@ -151,7 +151,7 @@ namespace SQL {
 
 			//! place values from all rows selected by sqlstmt into containers
 			std::pair<int,int> exec( T &con) {
-				typedef typename UTILS::remove_pointer<typename T::value_type>::type row_container;
+				typedef typename utils::remove_pointer<typename T::value_type>::type row_container;
 				
 				int num_vals = 0;
 				std::string sqlstmt = (*ptr_).buffer_.flush();

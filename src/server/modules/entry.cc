@@ -22,7 +22,7 @@
 #include "bc-server/modules/entry.h"
 #include "bc-server/utils/log.h"
 
-using namespace MODULES;
+using namespace modules;
 
 entry_i::entry_i( int id ) :
 	savable_i ( "" ),
@@ -89,7 +89,7 @@ entry_i::sync(){
  	return ret_val;
 }
 
-MODULES::mcode
+modules::mcode
 entry_i::code(){
 	return CORBA::string_dup( code_->string_get().c_str() );
 }

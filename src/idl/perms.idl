@@ -14,7 +14,7 @@ module PERMS { // The root of the Permission Tree
 	const perm_code ID = 1;
 	
 	module CORE {
-		const MODULES::mcode CODE="CORE"; // Core Module : Holds core functionality for the application
+		const modules::mcode CODE="CORE"; // Core Module : Holds core functionality for the application
 
 		const perm_code ID = 5; // Core Module Master : Core Module Master
 

@@ -50,9 +50,9 @@ int main(int argc, char **argv)
 	bool status = true;
 	init_logging() ;
 
-	std::string crypted = UTILS::crypt::encrypt( "test" );
+	std::string crypted = utils::crypt::encrypt( "test" );
 
-	std::cout << "crypt: " << crypted << " compares " << UTILS::crypt::compare("test",crypted) << std::endl;
+	std::cout << "crypt: " << crypted << " compares " << utils::crypt::compare("test",crypted) << std::endl;
 
 
 // 	if ( init_logging() &&  init_shutdown_thread() ) {
@@ -131,7 +131,7 @@ init_shutdown_thread(){
 bool
 init_logging(){
 	//	std::ofstream out("log.of"); // Write
-	UTILS::initialize_logging( std::cout, LOG_DEBUG );
+	utils::initialize_logging( std::cout, LOG_DEBUG );
 
 	return true;
 }
@@ -174,7 +174,7 @@ bool init_corba(int argc, char **argv){
 			return 1;
 		}
 
-		MODULES::entries_i *entries = new MODULES::entries_i;
+		modules::entries_i *entries = new modules::entries_i;
 		entries->_add_ref();
 		PortableServer::ObjectId_var entries_id = poa->activate_object( entries );
 		obj = entries->_this();

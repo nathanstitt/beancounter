@@ -20,11 +20,11 @@
 
 
 #include "bc-server/modules/cache.h"
-
+#include "bc-server/utils/tuples.h"
 #include "bc-server/sql/tables/modules.h"
 #include "bc-server/sql/recordset.h"
 #include <omnithread.h>
-using namespace MODULES;
+using namespace modules;
 
 static cache* pinstance = 0;
 static omni_mutex instance_mutex;
@@ -59,10 +59,10 @@ cache::shutdown(){
 
 cache::cache(){
 	SQL::TABLES::modules table;
-	SQL::recordset< UTILS::tuple< SQL::TABLES::modules::id<> > > rs( table );
+	SQL::recordset< utils::tuple< SQL::TABLES::modules::id<> > > rs( table );
 	rs.exec();
-	for ( SQL::recordset< UTILS::tuple< SQL::TABLES::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
-		MODULES::entry_i *entry = new MODULES::entry_i(  (*row)->field<0>()->get() );
+	for ( SQL::recordset< utils::tuple< SQL::TABLES::modules::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+		modules::entry_i *entry = new modules::entry_i(  (*row)->field<0>()->get() );
 		entry->_add_ref();
 		entries_cache_.insert( std::pair<std::string,entry_i*>( entry->code() , entry ) );
 	}

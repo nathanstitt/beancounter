@@ -31,13 +31,13 @@ namespace SQL {
 		    groups() : table("groups") { }
 
                         //! field id
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct id : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct id : public field<utils::int_t,T> {
                                 //! ctor
-                                id() : field<UTILS::int_t, T >( "id","groups" ) {
+                                id() : field<utils::int_t, T >( "id","groups" ) {
                                 }
                                 //! copy ctor
-                                id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                id( const id& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
                                 //! create new instance
@@ -47,13 +47,13 @@ namespace SQL {
 
 
                         //! field groups_seq
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct groups_seq : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct groups_seq : public field<utils::int_t,T> {
                                 //! ctor
-                                groups_seq() : field<UTILS::int_t, T >( "groups_seq","groups" ) {
+                                groups_seq() : field<utils::int_t, T >( "groups_seq","groups" ) {
                                 }
                                 //! copy ctor
-                                groups_seq( const groups_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                groups_seq( const groups_seq& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual groups_seq<T>* clone() const { return new groups_seq<T>( *this );  }
                                 //! create new instance
@@ -63,13 +63,13 @@ namespace SQL {
 
 
                         //! field name
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct name : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct name : public field<utils::str_t,T> {
                                 //! ctor
-                                name() : field<UTILS::str_t, T >( "name","groups" ) {
+                                name() : field<utils::str_t, T >( "name","groups" ) {
                                 }
                                 //! copy ctor
-                                name( const name& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                name( const name& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual name<T>* clone() const { return new name<T>( *this );  }
                                 //! create new instance
@@ -79,13 +79,13 @@ namespace SQL {
 
 
                         //! field description
-                        template< typename T = null_observer<UTILS::str_t> >
-                        struct description : public field<UTILS::str_t,T> {
+                        template< typename T = null_observer<utils::str_t> >
+                        struct description : public field<utils::str_t,T> {
                                 //! ctor
-                                description() : field<UTILS::str_t, T >( "description","groups" ) {
+                                description() : field<utils::str_t, T >( "description","groups" ) {
                                 }
                                 //! copy ctor
-                                description( const description& ptr) : field<UTILS::str_t,T >( ptr )  { }
+                                description( const description& ptr) : field<utils::str_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual description<T>* clone() const { return new description<T>( *this );  }
                                 //! create new instance

@@ -31,13 +31,13 @@ namespace SQL {
 		    perm_mappings() : table("perm_mappings") { }
 
                         //! field id
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct id : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct id : public field<utils::int_t,T> {
                                 //! ctor
-                                id() : field<UTILS::int_t, T >( "id","perm_mappings" ) {
+                                id() : field<utils::int_t, T >( "id","perm_mappings" ) {
                                 }
                                 //! copy ctor
-                                id( const id& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                id( const id& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual id<T>* clone() const { return new id<T>( *this );  }
                                 //! create new instance
@@ -47,13 +47,13 @@ namespace SQL {
 
 
                         //! field perm_mappings_seq
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct perm_mappings_seq : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct perm_mappings_seq : public field<utils::int_t,T> {
                                 //! ctor
-                                perm_mappings_seq() : field<UTILS::int_t, T >( "perm_mappings_seq","perm_mappings" ) {
+                                perm_mappings_seq() : field<utils::int_t, T >( "perm_mappings_seq","perm_mappings" ) {
                                 }
                                 //! copy ctor
-                                perm_mappings_seq( const perm_mappings_seq& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                perm_mappings_seq( const perm_mappings_seq& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual perm_mappings_seq<T>* clone() const { return new perm_mappings_seq<T>( *this );  }
                                 //! create new instance
@@ -63,13 +63,13 @@ namespace SQL {
 
 
                         //! field grp
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct grp : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct grp : public field<utils::int_t,T> {
                                 //! ctor
-                                grp() : field<UTILS::int_t, T >( "grp","perm_mappings" ) {
+                                grp() : field<utils::int_t, T >( "grp","perm_mappings" ) {
                                 }
                                 //! copy ctor
-                                grp( const grp& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                grp( const grp& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual grp<T>* clone() const { return new grp<T>( *this );  }
                                 //! create new instance
@@ -79,13 +79,13 @@ namespace SQL {
 
 
                         //! field perm
-                        template< typename T = null_observer<UTILS::int_t> >
-                        struct perm : public field<UTILS::int_t,T> {
+                        template< typename T = null_observer<utils::int_t> >
+                        struct perm : public field<utils::int_t,T> {
                                 //! ctor
-                                perm() : field<UTILS::int_t, T >( "perm","perm_mappings" ) {
+                                perm() : field<utils::int_t, T >( "perm","perm_mappings" ) {
                                 }
                                 //! copy ctor
-                                perm( const perm& ptr) : field<UTILS::int_t,T >( ptr )  { }
+                                perm( const perm& ptr) : field<utils::int_t,T >( ptr )  { }
                                 //! clone field instance
                                 virtual perm<T>* clone() const { return new perm<T>( *this );  }
                                 //! create new instance

@@ -63,9 +63,9 @@ group_cache::load_groups(){
 	group_hash_.clear();
 
 	SQL::TABLES::groups table;
-	SQL::recordset< UTILS::tuple< SQL::TABLES::groups::id<> > > rs( table );
+	SQL::recordset< utils::tuple< SQL::TABLES::groups::id<> > > rs( table );
 	rs.exec();
-	for ( SQL::recordset< UTILS::tuple< SQL::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
+	for ( SQL::recordset< utils::tuple< SQL::TABLES::groups::id<> > >::iterator row = rs.begin(); rs.end() != row; row++ ){
 		USERS::group_i *entry = new USERS::group_i( (*row)->field<0>()->get() );
 		entry->_add_ref();
 		group_hash_.insert( std::pair<int,group_i*>( entry->curval() , entry ) );
@@ -75,7 +75,7 @@ group_cache::load_groups(){
 void
 group_cache::load_user_group_mappings(){
 
-	typedef UTILS::tuple<
+	typedef utils::tuple<
 		SQL::TABLES::user_groups::grp<>,
 		SQL::TABLES::user_groups::usr<>	> tuple_type;
 

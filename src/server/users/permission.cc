@@ -94,9 +94,9 @@ permission_i::description(){
 	return ret_val->_this();
 }
 
-MODULES::entry_ptr
+modules::entry_ptr
 permission_i::module_defining(){
-	return  MODULES::entry::_nil();
+	return  modules::entry::_nil();
 };
 
 
@@ -106,14 +106,14 @@ permission_i::perm_code(){
 }
 
 
-UTILS::tree<permission_i*>*
+utils::tree<permission_i*>*
 permission_i::get_node(){
 	return node_;
 }
 
 
 bool
-permission_i::set_node( UTILS::tree<permission_i*> *node ){
+permission_i::set_node( utils::tree<permission_i*> *node ){
 	node_=node;
 	return true;
 }
@@ -153,7 +153,7 @@ permission_i::child_permissions() {
 //  	CORBA::ULong i = 0;
 //  	if ( node_){
 //  		ret_val->length( node_->num_children() );
-//  		for ( UTILS::tree<permission_i*>::child_iterator it = node_->first_child(); it != node_->last_child(); it++ ) {  
+//  		for ( utils::tree<permission_i*>::child_iterator it = node_->first_child(); it != node_->last_child(); it++ ) {  
 // 			try {
 // 				(*ret_val)[ i ] =  (*it)->value()->_this();
 // 			}
@@ -213,7 +213,7 @@ permission_i::add_group(USERS::group_ptr group) {
 
 void
 permission_i::remove_group_from_children( permission_i *perm,const USERS::group_ptr& group ){
-// 	for ( UTILS::tree<permission_i*>::child_iterator ci = perm->node_->first_child(); perm->node_->last_child() != ci; ci++ ){
+// 	for ( utils::tree<permission_i*>::child_iterator ci = perm->node_->first_child(); perm->node_->last_child() != ci; ci++ ){
 // 		(*ci)->value()->remove_group_from_children( (*ci)->value(), group );
 // 		(*ci)->value()->del_group(group);
 // 	}
@@ -257,7 +257,7 @@ permission_i::reparent( permission_ptr parent ){
 	bool ret_val = false;
 // 	cache *pcache = cache::instance();
 
-// 	UTILS::tree<permission_i*>* parent_perm = pcache->get_perm( parent->module_defining()->code(), parent->perm_code() );
+// 	utils::tree<permission_i*>* parent_perm = pcache->get_perm( parent->module_defining()->code(), parent->perm_code() );
 
 // 	if ( parent_perm ){
 // 		SQL::tables::permissions ptable;
