@@ -378,4 +378,7 @@ namespace utils {
 	} // end xml namespace
 
 } // end utils namespace
+
+std::ostream& operator<< (std::ostream &stream, const utils::xml::node &n);
+
 #endif

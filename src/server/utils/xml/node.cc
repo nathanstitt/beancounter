@@ -263,7 +263,7 @@ void xml::node::node_to_string (std::string &xml) const {
 	xmlFreeDoc(doc);
 }
 //####################################################################
-std::ostream& ::utils::xml::operator<< (std::ostream &stream, const xml::node &n) {
+std::ostream& operator<< (std::ostream &stream, const utils::xml::node &n) {
 	std::string xmldata;
 	n.node_to_string(xmldata);
 	stream << xmldata;
