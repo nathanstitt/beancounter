@@ -49,7 +49,7 @@ namespace SQL {
 		const char* table_;
 	private:
 
-		field & operator=(const field& ptr){
+		field & operator=(const field& ptr);
 		virtual void unset_notifying_field()=0;
 
 		virtual void set_string_value( const std::string& value ) = 0;
@@ -60,6 +60,6 @@ namespace SQL {
 	};
 }
 
-std::ostream & operator << ( std::ostream& out_stream, SQL::field& field );
+std::ostream & operator << ( std::ostream& out_stream, SQL::field& f );
 
 #endif // _SQL_FIELD_H_
