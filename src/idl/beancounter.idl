@@ -138,45 +138,26 @@ module MODULES {
 
 module PERMS {
 	typedef short perm_code;
+
 };
 
 module PERMISSIONS {
-
 	interface permission;
 
 	//!  sequence of permission objects
 	typedef sequence<permission> permissions_seq;
-
-	//! sequece of permission id's to query
-	//	typedef sequence<short> permissions_query;
-	//! sequence of results returned from the query.
-	//	typedef sequence<perm_result> results_seq;
-
-	interface permission : TYPES::base {
-		TYPES::string_obj name();
-		TYPES::string_obj description();
-
-		permission parent();
-
-		readonly attribute MODULES::entry module_defining;
-		readonly attribute PERMS::perm_code perm_code;
-
-
-		USERS::groups_seq groups_having();
-		USERS::users_seq users_having();
-
-		boolean add_group(in USERS::group group);
-
-		boolean del_group(in USERS::group group);
-
-		boolean reparent( in permission new_parent );
-
-		permissions_seq child_permissions();
-	};
 };
 
-
 module USERS {
+
+
+        // forward declaration
+        interface group;
+
+        //! sequence of group objects
+        typedef sequence<group> groups_seq;
+
+
 
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
@@ -208,6 +189,31 @@ module USERS {
 
 	};
 
+	//! sequence of user objects
+        typedef sequence<user> users_seq;
+
+        /*!  group, holds all information about a user group.  */ 
+        interface group : TYPES::savable {
+
+                TYPES::string_obj name();
+
+                TYPES::string_obj description();
+
+                USERS::users_seq users_belonging();
+
+                //! list of permissions this group holds 
+                PERMISSIONS::permissions_seq permissions_granted();
+
+                boolean add_permission(in PERMISSIONS::permission perm);
+        
+                boolean del_permission(in PERMISSIONS::permission perm);
+
+                boolean add_user(in USERS::user user);
+
+                boolean del_user(in USERS::user user);
+
+        };
+
 	//! Login, performs an interactive login of an user.
 	interface login {
 		//! Attempt login.  On success returns an user object, on failure raises EXC::permission_deny
@@ -219,28 +225,41 @@ module USERS {
 	};
 	
 
-	/*!  group, holds all information about a user group.  */ 
-	interface group : TYPES::base {
-		short id();
-		TYPES::string_obj name();
 
-		TYPES::string_obj description();
-
-		USERS::users_seq users_belonging();
-
-		//! list of permissions this group holds 
-		PERMISSIONS::permissions_seq permissions_granted();
-	
-		boolean add_user(in USERS::user user);
-
-		boolean del_user(in USERS::user user);
-
-	};
 };
 
 
 
+module PERMISSIONS {
 
+
+
+	//! sequece of permission id's to query
+	//	typedef sequence<short> permissions_query;
+	//! sequence of results returned from the query.
+	//	typedef sequence<perm_result> results_seq;
+
+	interface permission : TYPES::base {
+		TYPES::string_obj name();
+		TYPES::string_obj description();
+
+		permission parent();
+
+		readonly attribute MODULES::entry module_defining;
+		readonly attribute PERMS::perm_code perm_code;
+
+		USERS::groups_seq groups_having();
+		USERS::users_seq users_having();
+
+		boolean add_group(in USERS::group group);
+
+		boolean del_group(in USERS::group group);
+
+		boolean reparent( in permission new_parent );
+
+		permissions_seq child_permissions();
+	};
+};
 
 
 

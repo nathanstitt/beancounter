@@ -22,9 +22,9 @@
 #include <sstream>
 #include <iomanip>
 #include <fstream>
-#include <fstream.h>
+#include <fstream>
 
-#include "config.hh"
+#include "config.h"
 #include "bc-corba/beancounter.h"
 
 #include "bc-server/types/string_obj.h"

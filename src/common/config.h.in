@@ -1,4 +1,4 @@
-/* src/common/config.hh.in.  Generated automatically from configure.in by autoheader 2.13.  */
+/* src/common/config.h.in.  Generated automatically from configure.in by autoheader 2.13.  */
 
 #undef PACKAGE
 #undef CONFIG_FILE

@@ -66,11 +66,6 @@ AC_ARG_ENABLE(configfile,[  --configfile=<path to system-wide conf file> [defaul
 AC_DEFINE_UNQUOTED(CONFIG_FILE, "${CONFIG_FILE}")
 AC_SUBST(CONFIG_FILE)
 
-dnl WXWINDOWS_LIBS="/usr/local/lib/libwx_gtk.so"
-dnl WXWINDOWS_CFLAGS="-D __WXGTK__"
-
-dnl AC_SUBST(WXWINDOWS_LIBS)
-dnl AC_SUBST(WXWINDOWS_CFLAGS)
 
 
 AC_ARG_ENABLE(clientonly,
@@ -128,7 +123,6 @@ AC_OUTPUT(
 	src/bc-corba/Makefile
 
 	src/server/Makefile
-	src/server/objects/Makefile
 	src/server/types/Makefile
 
 	src/client/Makefile

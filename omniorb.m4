@@ -7,12 +7,12 @@ dnl@author (C) Ruslan Shevchenko <Ruslan@Shevchenko.Kiev.UA>, 1999, 2000
 dnl@id $Id$
 dnl
 AC_DEFUN([AM_CHECK_OMNIORB],[
-AC_REQUIRE([AC_PROG_CC])dnl
 AC_REQUIRE([AC_PROG_CXX])dnl
 AC_REQUIRE([AC_PROG_CPP])dnl
 AC_REQUIRE([AC_PROG_CXXCPP])dnl
 
-
+AC_LANG_SAVE
+AC_LANG_CPLUSPLUS
 
 AC_ARG_WITH(omniORB-prefix, [  --with-omniORB-prefix=PREFIX prefix to omniORB installation (default: /usr/local)] ,\
             OMNI_ROOT="$withval" , OMNI_ROOT=/usr/local )
@@ -23,32 +23,19 @@ AC_ARG_WITH(omniORB-include, [  --with-omniORB-include=PATH path to omniORB head
 AC_ARG_WITH(omniORB-libs, [  --with-omniORB-libs=PATH path to omniORB shared object files (default: omniORB-prefix/lib)] ,\
             OMNI_LIBS="$withval" , OMNI_LIBS=$OMNI_ROOT/lib )
 
-AC_CHECKING(for omniORB)
+AC_CHECKING(for omniORB4)
+
+CPPFLAGS="-D__OMNIORB4__ -D__x86__ -D_REENTRANT -D__linux__ -D__OSVERSION__=2 ${CPPFLAGS}"
+AC_CHECK_HEADER(omniORB4/CORBA.h, ,[ AC_MSG_ERROR( omniORB4/CORBA.h header file not found ) ] )
 
 
-if test ! -r "$OMNI_INCLUDE/omniORB3/CORBA.h"
+
+if test ! -r "$OMNI_LIBS/libomniORB4.so"
 then
-	if test ! -r "$OMNI_INCLUDE/omniORB4/CORBA.h"
-	then
-		 AC_MSG_ERROR("Cannot find header file: $OMNI_INCLUDE/omniORB3-4/CORBA.h")
-	fi
-fi
-
-
-
-if test ! -r "$OMNI_LIBS/libomniORB3.so"
-then
-	if test ! -r "$OMNI_LIBS/libomniORB4.so"
-	then
-		AC_MSG_ERROR("Cannot find shared object OMNI_LIBS/libomniORB3-4.so")
-	else
-		OMNI_LIBS="-L$OMNI_LIBS -lomniORB4"
-	fi
+	AC_MSG_ERROR("Cannot find shared object OMNI_LIBS/libomniORB4.so")
 else
-	OMNI_LIBS="-L$OMNI_LIBS -lomniORB3  -ltcpwrapGK"
+	OMNI_LIBS="-L$OMNI_LIBS -lomniORB4"
 fi
-
-OMNI_CFLAGS="-I$OMNI_INCLUDE -D__OMNIORB3__"
 
 OMNI_LIBS="$OMNI_LIBS -lomnithread -lpthread"
 
@@ -74,8 +61,7 @@ case $target_os in
 	;;
 esac
 
-AC_LANG_SAVE
-AC_LANG_CPLUSPLUS
+
 
 AC_CHECK_LIB(pthread,pthread_create,LIBS="-lpthread")
 
@@ -102,10 +88,10 @@ AC_CHECK_LIB(nsl,gethostbyname, LIBS="-lnsl $LIBS",,)
 
 
 
-AC_CACHE_CHECK("whether we can link with omniORB3",
+AC_CACHE_CHECK(whether we can link with omniORB4,
     check_omniORBlib,
     AC_TRY_LINK(
-#include <omniORB3/CORBA.h>
+#include <omniORB4/CORBA.h>
 ,CORBA::ORB_var orb,
     check_omniORBlib=yes,check_omniORBlib=no
     )
