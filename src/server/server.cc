@@ -62,14 +62,28 @@ CORBA::Boolean bind_object( CosNaming::NamingContext_ptr context,CORBA::Object_p
 
 
 typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
-
+static omni_mutex my_mutex;
 int
 main(int argc, char **argv)
 {
+	{
+
+		my_mutex.lock();
+
+		MODULES::entry_i *entry = new MODULES::entry_i(1);
 
 
-	MODULES::entry_i *entry = new MODULES::entry_i(1);
+		std::cout <<  entry->name()->get() << "\n";
 
+		//		TYPES::string_obj_var name = entry->name();
+
+		//	std::cout << name->get() << "\n";
+
+		//		name->set( CORBA::string_dup( "Blah" ) );
+
+		my_mutex.unlock();
+
+	}
 
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;
