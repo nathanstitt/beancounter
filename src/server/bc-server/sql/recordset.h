@@ -25,7 +25,6 @@
 #include "bc-server/sql/table.h"
 #include "bc-server/sql/row.h"
 #include "bc-server/sql/sql.h"
-#include "bc-server/sql/selector.h"
 #include "bc-server/utils/tuples.h"
 #include <list>
 
