@@ -65,7 +65,19 @@ bool init_corba(int argc, char **argv);
 //////////////////////////////////////////////////////////////////////
 
 
+CORBA::ORB_var orb;
+PortableServer::POA_var poa;
+PortableServer::POAManager_var pman;
 
+void
+cleanup (int sig)
+{
+        if (sig == SIGINT) {
+		pman->deactivate(1,1);
+		poa->destroy(0,0);
+		orb->shutdown(0);
+        }
+}
 
 
 typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context,PortableServer::POA_var poa );
@@ -74,6 +86,19 @@ typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context
 int
 main(int argc, char **argv)
 {
+
+        struct sigaction sa;
+        /* Initialize the sa structure */
+        sa.sa_handler = cleanup;
+        sigemptyset(&sa.sa_mask);
+        sa.sa_flags = 0;
+
+        /* Set up the signal handlers; remember the old
+           handler for SIGINT so we can restore it later */
+        sigaction(SIGINT, &sa, NULL);
+
+
+
 
 	//	std::ofstream out("log.of"); // Write
 	UTILS::initialize_logging( std::cout, LOG_NOTICE );
@@ -97,14 +122,24 @@ main(int argc, char **argv)
 bool init_corba(int argc, char **argv){
 
 
-	CORBA::ORB_var orb;
-	PortableServer::POA_var poa;
+
 
 	try {
 		orb = CORBA::ORB_init(argc, argv, "omniORB4");
 
+
 		CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
+
 		poa = PortableServer::POA::_narrow(obj);
+		
+		CORBA::PolicyList policies;
+
+		// create a POA for global objects derived from ServantBase
+		policies.length(1);
+		policies[0] = poa->create_servant_retention_policy(PortableServer::NON_RETAIN);
+		
+		PortableServer::POA_var	cust_poa = poa->create_POA("shortcut", pman, policies);
+
 
 		CosNaming::NamingContext_var our_context = get_context(orb);
 
@@ -169,7 +204,7 @@ bool init_corba(int argc, char **argv){
 		//	login->_remove_ref();
 
 
-		PortableServer::POAManager_var pman = poa->the_POAManager();
+		pman = cust_poa->the_POAManager();
 		pman->activate();
 
 		orb->run();
@@ -181,8 +216,9 @@ bool init_corba(int argc, char **argv){
 			  << CONFIG_FILE << " ?\n";
 		
 	}
-	catch(CORBA::Exception&) {
-		std::cerr << "Caught CORBA::Exception." << std::endl;
+	catch(CORBA::Exception& e) {
+		std::cerr << "Caught CORBA::Exception.\n" ;
+		
 	}
 	catch(omniORB::fatalException& fe) {
 		std::cerr << "Caught omniORB::fatalException:" << std::endl;
@@ -214,10 +250,17 @@ get_context(CORBA::ORB_var orb) {
 
 		// Narrow the reference returned.
 		rootContext = CosNaming::NamingContext::_narrow(obj);
+	
+		
 		if( CORBA::is_nil(rootContext) ) {
 			std::cerr << "Failed to narrow the root naming context." << std::endl;
 			return 0;
 		}
+
+
+
+
+
 	}
 
 	catch(CORBA::ORB::InvalidName& ex) {
@@ -310,13 +353,3 @@ std::string mem_use ()
 }
 
 
-void
-cleanup (int sig)
-{
-	if (sig == SIGINT)
-		{
-			//              LOG(LOG_NOTICE) <<  "Attempting to rejoin reaper thread" << std::endl;
-			//              int* rv;
-			//              GLOBAL_reaper__->join((void**)&rv);
-		}
-}
