@@ -7,7 +7,6 @@
 #define  __BEANCOUNTER_IDL__
 
 
-
 typedef sequence<string> string_seq;
 
 module ERRORS {
@@ -122,7 +121,7 @@ module MODULES {
 
 	typedef string mcode;
 
-	interface entry : TYPES::base {
+	interface entry : TYPES::savable {
 		readonly attribute mcode code;
 		TYPES::string_obj name();
 		TYPES::string_obj description();

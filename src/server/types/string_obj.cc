@@ -22,14 +22,13 @@
 
 using namespace TYPES;
 
-
 string_obj_i::string_obj_i ( const std::string& label ) :
 	base_i( label )
 {
 
 }
 
-char* 
+char*
 string_obj_i::get (){
 	return CORBA::string_dup( value_.c_str() );
 }

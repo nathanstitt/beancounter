@@ -1,0 +1,63 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/*
+ * $Id$ 
+ * Copyright (C) 2002 Nathan Stitt  
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public  
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of   
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+
+#ifndef _SQL_FIELD_H_
+#define _SQL_FIELD_H_
+
+#include <string>
+
+namespace SQL {
+	class field {
+	public:
+		field(const char* name,	const char* table );
+		field();
+
+		const char* name();
+		const char* table();
+
+		void string_set(const std::string& value );
+		std::string string_get();
+
+		bool is_modified();
+		void set_not_modified();
+
+		std::string operator=(const std::string& value);
+
+		void unset_notify();
+
+		~field();
+	protected:
+		void set_modified(bool val);
+	private:
+		virtual void unset_notifing_field()=0;
+
+		virtual void set_string_value( const std::string& value ) = 0;
+		virtual std::string string_curval()=0;
+
+		const char* name_;
+		const char* table_;
+		bool modified_;
+
+	};
+}
+
+std::ostream & operator << ( std::ostream& out_stream, SQL::field& field );
+
+#endif // _SQL_FIELD_H_

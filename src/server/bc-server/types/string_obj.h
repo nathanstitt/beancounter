@@ -31,7 +31,7 @@ namespace TYPES {
 		public TYPES::base_i
 	{
 	public:
-		string_obj_i( const std::string& label="String" );
+		string_obj_i( const std::string& label="String Value" );
 		virtual char* get();
 		virtual bool set( const char* val );
 		void operator=(const std::string &value);

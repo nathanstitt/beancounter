@@ -24,7 +24,8 @@
 using namespace TYPES;
 
 base_i::base_i( const std::string& label ) :
-	label_(label)
+	label_(label),
+	field_( 0 )
 {
 	this->blank_attribs();
 }
@@ -115,7 +116,19 @@ base_i::label(){
 	return  CORBA::string_dup( label_.c_str() );
 }
 
+void
+base_i::set_field( SQL::field *field ){
+	field_ = field;
+}
+
+void
+base_i::unset_field(){
+	field_ = 0;
+}
+
 
 base_i::~base_i(){
-
+	if ( field_ ){
+		field_->unset_notify();
+	}
 }

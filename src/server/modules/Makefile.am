@@ -1,0 +1,6 @@
+noinst_LIBRARIES = libmodules.a
+
+libmodules_a_SOURCES =  \
+entry.cc 
+
+INCLUDES = -I../../ -I../../bc-corba -I@top_srcdir@/src/server

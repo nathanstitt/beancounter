@@ -34,6 +34,8 @@
 
 #include <dlfcn.h>
 
+#include "bc-server/sql/tables.h"
+#include "bc-server/modules/entry.h"
 
 std::string mem_use ();
 
@@ -64,6 +66,8 @@ typedef void ( *dynamic_module_func_type )( CosNaming::NamingContext_ptr context
 int
 main(int argc, char **argv)
 {
+
+
 
 	CORBA::ORB_var orb;
 	PortableServer::POA_var poa;

@@ -34,7 +34,6 @@ namespace TYPES {
 		virtual CORBA::Boolean sync()=0;
 
 		virtual ~savable_i();
-
 	private:
 
 	};
