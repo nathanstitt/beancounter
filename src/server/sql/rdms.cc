@@ -19,11 +19,14 @@
 
 
 #include "bc-server/sql/rdms.h"
+#include "bc-server/utils/config_ptr.h"
+#include "bc-server/utils/signals.h"
 
 #include <iostream>
 #include <sstream>
 #include <queue>
-
+#include <map>
+#include <string.h>
 #include <omnithread.h>
 
 using namespace sql;
@@ -226,37 +229,44 @@ rdms::release(){
 bool
 rdms::connect() {
 	in_trans_ = false; 
-	std::string conninfo,host,dbname,user,port;
+	std::string conn_string;
+
+	utils::config_ptr config;
+	utils::xml::node &root = config->get_root_node();
+
+	utils::xml::node::const_iterator child(root.begin()), child_end(root.end());
+	for (; child != child_end; ++child) {
+		if ( ! strcmp (child->get_name(), "database" ) ) {
+			utils::xml::node::const_iterator ch( (*child).begin()), child_end((*child).end());
+			for (; ch != child_end; ++ch) {
+				if ( ! ch->is_text() && ch->get_content() ) {
+					conn_string += " ";
+					conn_string += ch->get_name();
+					conn_string += "=";
+					conn_string += ch->get_content();
+				}
+			}
+			break;
+		}
+	}
 	
-	host = "postgres";
-	dbname="omniturtle";
 
-	if ( ! host.empty() )
-		conninfo += " host=" + host;
 
-	if ( ! dbname.empty() )
-		conninfo += " dbname=" + dbname;
 
-	if ( ! user.empty() )
-		conninfo += " user=" + user;
-
-	if ( ! port.empty() )
-		conninfo += " port=" + port;
-
-	conn = PQconnectdb( conninfo.c_str() );
+	(*LOG(LOG_DEBUG,"rdms") ) << "Attempting database connection useing connection string:\n     " << conn_string << "\n";
+	conn = PQconnectdb( conn_string.c_str() );
 	if ( PQstatus(conn) == CONNECTION_OK) {
 		connected_=true;
 	} else {
-		(* LOG(LOG_FATAL,"rdms") ) << "Unable to connect to sql database using: " 
-					  << "    " << "Host:   " << host << "\n"
-					  << "    " << "DBname: " << dbname << "\n"
-					  << "    " << "User:   " << user << "\n"
-					  << "    " << "Port:   " << port << "\n"
+		(*LOG(LOG_FATAL,"rdms") ) << "Unable to connect to sql database using conection string: " 
+					  << "    '" << conn_string << "'\n"
 					  << "Error msg: \n"
 					  << "    " << PQerrorMessage( conn ) 
 					  << std::endl;
+		utils::shutdown();
        	}
-	
+
+
 	return connected_;
 }
 

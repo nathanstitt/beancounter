@@ -98,11 +98,14 @@ if test "x$omni" = xno; then
 fi
 
 if test x$clientonly = xfalse; then
+
+	XML_REQUIRED_VERSION=2.4.23
+	AM_PATH_XML2(2.4.23,,AC_MSG_ERROR([Cannot find correct lib xml version]))
+
 	SQL_CFLAGS=""
 	SQL_LIBS="-lpq"
 	AC_SUBST(SQL_CFLAGS)
 	AC_SUBST(SQL_LIBS)
-
 fi
 
 
@@ -125,6 +128,7 @@ AC_OUTPUT(
 	src/server/sql/Makefile
 	src/server/modules/Makefile
 	src/server/utils/Makefile
+	src/server/utils/xml/Makefile
 	src/server/users/Makefile
 
 	src/client/Makefile

@@ -23,6 +23,10 @@
 #include "bc-server/utils/log.h"
 #include "bc-server/modules/cache.h"
 #include "bc-server/sql/rdms.h"
+#include "bc-server/utils/xml/init.h"
+
+#include "bc-server/utils/config_file.h"
+
 #include "bc-corba/beancounter.h"
 
 #include "omnithread.h"
@@ -31,31 +35,35 @@
 #include <signal.h>
 #include <unistd.h>
 #include <stdio.h>
-#include <fstream>
+
+
+
 static std::list<utils::callback*> call_backs;
 static omni_mutex call_back_mutex;
 static CORBA::ORB_var *orb;
-static std::ofstream *log_file = 0;
-bool init_shutdown_thread();
 
+bool init_shutdown_thread();
+static utils::xml::init xmlinit;
 void
 utils::register_callback( const ::utils::callback& call ){
-	omni_mutex_lock l( call_back_mutex );
-	call_backs.push_back( call.clone() );
-	(*LOG(LOG_ERR,"prog_ctrl")) << "added callback for " << call.name() << std::endl;
+ 	omni_mutex_lock l( call_back_mutex );
+ 	call_backs.push_back( call.clone() );
+ 	if ( logging_is_enabled() ) {
+		(*LOG(LOG_NOTICE,"prog_ctrl")) << "added callback for " << call.name() << std::endl;
+	}
 }
 
 bool
 utils::initialize_objects::operator()(){
 
 	bool ret_val = true;
-// 	log_file = new std::ofstream();
-// 	log_file->open ("debug.log");
 
-	if ( log_file && log_file->is_open() ) {
-		ret_val = utils::log_control::initialize_logging( *log_file, LOG_DEBUG );
+	ret_val = utils::config_file::initialize();
+
+	if ( ret_val ) {
+		ret_val = utils::log_control::initialize();
 	} else {
-		ret_val = utils::log_control::initialize_logging( std::cout, LOG_DEBUG );
+		std::cout << "unable to initialize config file" << std::endl;
 	}
 
 	if ( ret_val ) {
@@ -117,7 +125,7 @@ utils::startup( CORBA::ORB_var &orb_cp ){
 	bool ret_val = true;
 	ret_val = init_shutdown_thread();
 	for ( std::list<callback*>::iterator it = call_backs.begin(); ret_val && ( call_backs.end() != it); it++ ){
-		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call startup handler for " << (*it)->name() << std::endl;
+		(*LOG(LOG_NOTICE,"prog_ctrl")) << " about to call startup handler for " << (*it)->name() << std::endl;
 		if ( ! (*it)->startup() ){
 			(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed to initialize" << std::endl;
 			ret_val = false;
@@ -131,7 +139,7 @@ bool
 utils::hup(){
 	bool ret_val = true;
 	for ( std::list<callback*>::iterator it = call_backs.begin(); ret_val && ( call_backs.end() != it); it++ ){
-		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call HUP handler for " << (*it)->name() << std::endl;
+		(*LOG(LOG_NOTICE,"prog_ctrl")) << " about to call HUP handler for " << (*it)->name() << std::endl;
 		if ( ! (*it)->hup() ){
 			(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed HUP" << std::endl;
 			ret_val = false;
@@ -144,17 +152,18 @@ bool
 utils::shutdown(){
 	bool ret_val = true;
 	for ( std::list<callback*>::reverse_iterator it = call_backs.rbegin(); ret_val && ( call_backs.rend() != it); it++ ){
-		(*LOG(LOG_ERR,"prog_ctrl")) << " about to call shutdown handler for " << (*it)->name() << std::endl;
+		if ( logging_is_enabled() ) {
+			(*LOG(LOG_NOTICE,"prog_ctrl")) << " about to call shutdown handler for " << (*it)->name() << std::endl;
+		}
 		if ( ! (*it)->shutdown() ){
-			std::cerr << (*it)->name() << " failed to shutdown" << std::endl;
+			if ( logging_is_enabled() ) {
+				(*LOG(LOG_ERR,"prog_ctrl")) << (*it)->name() << " failed to shutdown" << std::endl;
+			}
 			ret_val = false;
 		}
 		delete *it;
 	}
 
-	if ( log_file && log_file->is_open() ) {
-		log_file->close();
-	}
 	return ret_val;
 };
 

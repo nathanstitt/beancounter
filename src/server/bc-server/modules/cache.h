@@ -61,6 +61,7 @@ namespace modules {
 		//! init the cache
 		static bool initialize();
 		cache();
+		cache( const cache& );
 		~cache();
 		// find and return module represented by code,
 		// returns NULL if not found

@@ -19,11 +19,13 @@
 
 #include "bc-server/utils/log.h"
 #include "bc-server/utils/hash_map.h"
+#include "bc-server/utils/config_ptr.h"
 
 #include <sys/types.h>
 #include <unistd.h>
 #include <iostream>
 #include <iomanip>
+#include <fstream>
 
 typedef gnu::hash_map<const char*,log_level,gnu::hash<const char*> > log_cats_t;
 
@@ -32,10 +34,12 @@ static omni_mutex hash_mutex_;
 
 static utils::logger* logstrm_ = 0;
 static utils::null_logger* null_logstrm_ = 0;
-
+static std::ofstream *log_file_ = 0;
 static log_level default_level_=LOG_NOTICE;
 
 static omni_mutex log_mutex_;
+
+
 
 inline
 log_level
@@ -48,16 +52,66 @@ cat_level( const char* category ){
 	return ret_val;
 }
 
+bool
+logging_is_enabled() {
+	return ( logstrm_ && null_logstrm_ );
+}
+
+const char*
+utils::decode_log_level( log_level ll ) {
+	switch( ll ) {
+	case LOG_FATAL : 
+		return "FATAL    ";
+	case LOG_CRIT :
+		return "CRITICAL ";
+	case LOG_ERR :
+		return "ERROR    ";
+	case LOG_WARN :
+		return "WARN     ";
+	case LOG_NOTICE :
+		return "NOTICE   ";
+	case LOG_INFO :
+		return "INFO     ";
+	case LOG_DEBUG:
+		return "DEBUG    ";
+	default:
+		return "HUH?     ";
+	}
+}
+
+
+log_level
+utils::encode_log_level( const std::string& level ) {
+	
+	if ( level == "FATAL" )
+		return LOG_FATAL;
+	if ( level == "CRITICAL" )
+		return LOG_CRIT;
+	if ( level == "ERROR" )
+		return LOG_ERR;
+	if ( level == "WARN" )
+		return LOG_WARN;
+	if ( level == "NOTICE" )
+		return LOG_NOTICE;
+	if ( level == "INFO" )
+		return LOG_INFO;
+	if ( level == "DEBUG" )
+		return LOG_DEBUG;
+	return LOG_DEBUG;
+	
+}
+
+
+
 utils::log_ptr
 LOG( log_level ll, const char *category ) {
 	if ( ll <= cat_level( category ) ){
-		(*logstrm_) << std::setw(6)  <<  getpid() << " " << std::setw(10) << std::left << category << " : ";
+		(*logstrm_) << utils::decode_log_level(ll) << std::setw(6)  <<  getpid() << " " << std::setw(10) << std::left << category << " : ";
 		return utils::log_ptr( logstrm_ );
 	} else {
 		return utils::log_ptr( null_logstrm_ );
 	}
 }
-
 
 bool
 utils::set_log_level( log_level ll, const char* category ){
@@ -70,6 +124,14 @@ utils::set_log_level( log_level ll, const char* category ){
 
 bool
 utils::log_control::callback::shutdown() {
+ 	if ( log_file_ ) {
+		if ( log_file_->is_open() ) {
+			log_file_->close();
+		}
+		delete log_file_;
+		log_file_=0;
+	}
+
 	delete logstrm_;
 	logstrm_=0;
 	delete null_logstrm_;
@@ -87,15 +149,48 @@ utils::log_control::callback::name() const {
 	return "logging";
 }
 
+
 bool
-utils::log_control::initialize_logging( std::ostream& out,log_level default_level ){
-	logstrm_ = new logger(out);
-	null_logstrm_ = new null_logger;
-	default_level_ = default_level;
+utils::log_control::initialize(){
 	callback cb;
-	::utils::register_callback( cb );
+	::utils::register_callback( cb );	
+	null_logstrm_ = new null_logger;
+	std::string level,file;
+
+	utils::config_ptr config;
+	utils::xml::node &root = config->get_root_node();
+
+	utils::xml::node::const_iterator child(root.begin()), child_end(root.end());
+	for (; child != child_end; ++child) {
+		if ( ! strcmp (child->get_name(), "logging" ) ) {
+			utils::xml::node::const_iterator ch( (*child).begin()), child_end((*child).end());
+			for (; ch != child_end; ++ch) {
+				if ( ! strcmp( ch->get_name(),"level" ) && ch->get_content() ){
+					level = ch->get_content();
+				} else if ( ! strcmp( ch->get_name(),"file" ) && ch->get_content() ){
+					file = ch->get_content();
+				}
+			}
+			break;
+		}
+	}
+
+	config.release();
+
+	if ( ! file.empty() ){
+		log_file_ = new std::ofstream();
+		log_file_->open( file.c_str() );
+		if ( log_file_  && log_file_->is_open() ) {
+			logstrm_ = new logger( *log_file_ );
+		}
+	} else {
+		logstrm_ = new logger( std::cout );
+		default_level_ =  encode_log_level( level );
+	}
+
 	return true;
 }
+
 
 
 utils::log_buffer::log_buffer(  std::ostream &dest_stream ) :
@@ -164,7 +259,6 @@ std::ostream&
 utils::log_ptr::operator*() const {
 	return stream;
 }
-
 
 utils::log_ptr::log_ptr( const log_ptr& ptr ) :
 	stream( ptr.stream ),

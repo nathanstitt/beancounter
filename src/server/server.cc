@@ -36,7 +36,8 @@
 #include "bc-server/utils/crypt_pass.h"
 #include "bc-server/utils/signals.h"
 #include "bc-server/users/user.h"
-
+#include "bc-server/utils/config_ptr.h"
+#include <map>
 static CORBA::ORB_var orb;
 PortableServer::POA_var poa;
 PortableServer::POAManager_var pman;
@@ -50,10 +51,37 @@ int main(int argc, char **argv)
 	bool status = true;
 	utils::initialize_objects iop;
 
-
 	if ( iop() ) {
 		(*LOG(LOG_NOTICE,"server")) << "objects notified cleanly" << std::endl;
 		std::string crypted = utils::crypt::encrypt( "test" );
+
+		utils::config_ptr config;
+
+// 		std::map<const char*,const char*> dbconf;
+
+// 		utils::xml::node &root = config->get_root_node();
+// 		std::cout << "root node is '" << root.get_name() << "'\n";
+
+// 		utils::xml::node::const_iterator child(root.begin()), child_end(root.end());
+
+// 		for (; child != child_end; ++child) {
+// 			if (child->is_text()) continue;
+// 			std::cout << "child node '" << child->get_name() << "'\n";
+		
+// 			utils::xml::node::const_iterator ch( (*child).begin()), child_end((*child).end());
+// 			for (; ch != child_end; ++ch) {
+// 				if (ch->is_text()) continue;
+// 				dbconf[ ch->get_name() ] = ch->get_content();
+// 				std::cout << "       child node '" << ch->get_name() << "'\n";
+// 			}
+// 			std::map<const char*,const char*>::iterator it;
+// 			for ( it = dbconf.begin(); it != dbconf.end(); it++ ){
+// 				std::cout << "                   " << (*it).first << " = " << (*it).second << std::endl;
+// 			}
+// 			dbconf.clear();
+// 		}
+
+		
 
 		if ( utils::startup(orb) ){
 			(*LOG(LOG_NOTICE,"server")) << "objects started cleanly" << std::endl;

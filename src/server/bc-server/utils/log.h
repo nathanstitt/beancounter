@@ -34,12 +34,13 @@
  * this level will ALWAYS be logged.
  * At a later date this class may uppercase the stream.
  *    - LOG_ALERT Alert
- * Used for serious errors that may or may not warrant program exit.
- *    - LOG_ERR Erorr
+ * Used for serious errors that may warrant program exit.
+ *    - LOG_ERR Error
  * An error occured that generally does not warrant exiting the program.
- *    - LOG_WARN Warning
- * Used for errors that need to be corrected, but can be worked around
- * without exiting.
+ *    - LOG_WARN
+ * warning
+ *    - LOG_NOTICE 
+ * May or may not be worth seeing, not quite an error, but may need to be taken care of.
  *    - LOG_INFO General info such as program start up, client connect, login etc.
  *    - LOG_DEBUG Everything you can think of.. class constructed and destroyed, 
  * user blew nose, etc.
@@ -69,6 +70,8 @@ namespace utils {
 	 */
 	extern bool set_log_level( log_level ll, const char* category="nullum" );
 
+	const char* decode_log_level( log_level ll );
+	log_level encode_log_level( const std::string& level );
 
 	class log_control {
 	private: // yes I know it's the default
@@ -81,7 +84,7 @@ namespace utils {
 		 * 
 		 * @return true on success, false on failure
 		 */
-		static bool initialize_logging( std::ostream& out,log_level default_level );
+		static bool initialize();
 
 		struct callback : ::utils::callback {
 			bool shutdown();
@@ -180,5 +183,5 @@ namespace utils {
  * @return a log_ptr class that holds the appropropriate (sp?) stream
  */
 extern utils::log_ptr LOG( log_level ll=LOG_NOTICE, const char *category="nullum" );
-
+extern bool logging_is_enabled();
 #endif // _UTILS_LOG_H_

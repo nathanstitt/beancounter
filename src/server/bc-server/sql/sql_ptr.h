@@ -18,15 +18,15 @@
  */
 
 
-#ifndef _SQL_PTR_H_
-#define _SQL_PTR_H_
+#ifndef _SQL_SQL_PTR_H_
+#define _SQL_SQL_PTR_H_
 
 #include "bc-server/sql/rdms.h"
 #include <omnithread.h>
 
 
 namespace sql {
-	class sql;
+
 	//! a simple class using the shared_ptr idiom, however
 	//! instead of deleting the underlying pointer to a
 	//! sql class this calles ->release() on it,
@@ -56,4 +56,4 @@ namespace sql {
 	};
 }
 
-#endif // _SQL_PTR_H_
+#endif // _SQL_SQL_PTR_H_
