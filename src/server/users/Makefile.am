@@ -4,6 +4,9 @@ libusers_a_SOURCES =  \
 user.cc \
 group.cc \
 group_cache.cc \
-current_user.cc
+current_user.cc \
+login.cc \
+permissions_cache.cc \
+permission.cc
 
 INCLUDES = -I../../ -I../../bc-corba -I@top_srcdir@/src/server

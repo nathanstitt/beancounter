@@ -2,10 +2,11 @@
 
 #pragma prefix "omniturtle.com"
 
-#ifndef __PERMS_IDL__
-#define __PERMS_IDL__
+#ifndef _PERMS_IDL_
+#define _PERMS_IDL_
 
 #include "beancounter.idl"
+
 
 module PERMS { // The root of the Permission Tree
 
@@ -46,4 +47,4 @@ module PERMS { // The root of the Permission Tree
 };
 
 
-#endif // __PERMS_IDL__
+#endif // _PERMS_IDL_

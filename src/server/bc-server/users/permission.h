@@ -1,0 +1,100 @@
+/* -*- Mode: C++; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/*
+ * $Id$ 
+ * Copyright (C) 2001 Nathan Stitt  
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public  
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of   
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#ifndef __PERMISSIONS_PERMISSION_H__
+#define __PERMISSIONS_PERMISSION_H__
+
+#include "bc-server/types/string_obj.h"
+#include "bc-server/types/savable.h"
+#include "bc-server/modules/entry.h"
+#include "bc-corba/beancounter.h"
+#include "bc-server/sql/managed_row.h"
+#include "bc-server/sql/tables/permissions.h"
+#include "bc-server/utils/tree.h"
+#include <string>
+#include <vector>
+#include "bc-server/users/permissions_cache.h"
+
+namespace USERS {
+	class cache;
+	class permission_i : public virtual POA_USERS::permission,
+			     public TYPES::savable_i
+	{
+		friend class permissions_cache;
+	public:
+		//! initialize from database with id
+ 		permission_i( int id );
+		//! create blank record
+		permission_i();
+		//! return module that holds this permission
+		MODULES::entry_ptr module_defining();
+		//! the permissions code
+		PERMS::perm_code perm_code();
+		//! the node that the permission refers to
+		UTILS::tree<permission_i*>* get_node();
+		//! returns the permissions parent
+		USERS::permission_ptr parent();
+		//! returns the groups that have this permission
+		USERS::groups_seq* groups_having();
+		//! returns the users that have this permission
+		USERS::users_seq* users_having();
+		//! return a sequence of permissions that are children of this
+		permissions_seq* child_permissions();
+		//! reparent the permission to have a different parent
+		CORBA::Boolean reparent( permission_ptr parent );
+		//! add a group to this permission
+		CORBA::Boolean add_group(USERS::group_ptr group);
+		//! remove the group from this permission
+		CORBA::Boolean del_group( USERS::group_ptr group );
+		//! return the name
+		TYPES::string_obj_ptr name();
+		//! return the description
+		TYPES::string_obj_ptr description();
+		//! assign the permission to use database id 
+		int operator=( int id );
+		//! return the database id the permission refers to
+		virtual int curval();
+		//! save permission state to database
+		virtual CORBA::Boolean sync();
+	protected:
+		//! set the node that the permission refers to
+		bool set_node( UTILS::tree<permission_i*> *node );
+	private:
+		// remove group from all children
+		void remove_group_from_children( permission_i *perm,const USERS::group_ptr& group );
+		// utility method to initialize state
+		void init_common();
+		// our managed row
+		SQL::managed_row mr;
+		// various database fields used
+		SQL::TABLES::permissions::id<> where_;
+		SQL::TABLES::permissions::permissions_seq<> sequence_;
+		SQL::TABLES::permissions::code<> code_;
+		SQL::TABLES::permissions::name<TYPES::string_obj_i> name_;
+		SQL::TABLES::permissions::description<TYPES::string_obj_i> description_;
+		
+		int id_;
+
+		UTILS::tree<permission_i*> *node_;
+
+	};
+}
+
+
+#endif // __USERS_PERMISSION_H__

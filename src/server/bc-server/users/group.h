@@ -26,7 +26,7 @@
 #include "bc-server/sql/tables/groups.h"
 #include "bc-server/types/string_obj.h"
 #include "bc-server/types/savable.h"
-#include "bc-server/permissions/permission.h"
+#include "bc-server/users/permission.h"
 
 #include <vector>
 #include <string>
@@ -48,7 +48,7 @@ namespace USERS {
 		//! return users belonging to group
 		USERS::users_seq* users_belonging();
 		//! list of permissions this group holds 
-		PERMISSIONS::permissions_seq* permissions_granted();
+		permissions_seq* permissions_granted();
 		//! add user to group
 		CORBA::Boolean add_user(USERS::user_ptr user);
 		//! remove user from group

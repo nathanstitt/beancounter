@@ -41,10 +41,9 @@
 #include "bc-server/modules/entries.h"
 #include "bc-server/modules/cache.h"
 #include "bc-server/utils/log.h"
-#include "bc-server/users/user.h"
 #include "bc-server/users/current_user.h"
-#include "bc-server/permissions/cache.h"
-
+#include "bc-server/users/permissions_cache.h"
+#include "bc-server/users/login.h"
 
 
 
@@ -114,12 +113,6 @@ int main(int argc, char **argv)
 	}
 
 
-	PERMISSIONS::cache *pc = PERMISSIONS::cache::instance();
-	USERS::user_i *user = new USERS::user_i(1);
-	user->_add_ref();
-	USERS::current_user *cu = USERS::current_user::instance();
-	cu->login( user );
-
 	return ! status;
 
 	
@@ -188,13 +181,14 @@ bool init_corba(int argc, char **argv){
 
 		//		USERS::login_i *login = new USERS::login_i();
 		//		TYPES::string_obj_i *login = new TYPES::string_obj_i();
-		USERS::user_i *user = new USERS::user_i(1);
+		USERS::login_i *login = new USERS::login_i;
+		login->_add_ref();
 
 		cookie_key = omni_thread::allocate_key();
 		omniORB::getInterceptors()->serverReceiveRequest.add(&cookie_interceptor);
 
-		PortableServer::ObjectId_var login_id = poa->activate_object( user );
-		obj = user->_this();
+		PortableServer::ObjectId_var login_id = poa->activate_object( login );
+		obj = login->_this();
 
 		CosNaming::Name obj_name;
 		obj_name.length(1);

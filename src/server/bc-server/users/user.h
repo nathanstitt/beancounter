@@ -55,11 +55,14 @@ namespace USERS {
 		  do anything else with the system. */
 		virtual TYPES::boolean_obj_ptr disabled();
 		//! list of permissions account holds 
-		virtual PERMISSIONS::permissions_seq* permissions_granted();
+		virtual permissions_seq* permissions_granted();
 		//! list of groups account belongs to
 		virtual USERS::groups_seq* groups();
 		//! save object state to database
 		virtual CORBA::Boolean sync();
+		//! check a single permission for validity on the user's account
+
+		CORBA::Boolean has_perm(const char* mod, CORBA::Short perm);
 
 		virtual int curval();
 		int operator=( int value );

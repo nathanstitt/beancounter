@@ -106,9 +106,9 @@ group_i::users_belonging(){
 }
 
 
-PERMISSIONS::permissions_seq* 
+permissions_seq* 
 group_i::permissions_granted(){
-	PERMISSIONS::permissions_seq *ret_val = new PERMISSIONS::permissions_seq;
+	permissions_seq *ret_val = new permissions_seq;
 	return ret_val;
 }
 

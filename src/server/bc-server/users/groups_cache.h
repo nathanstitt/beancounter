@@ -22,26 +22,32 @@
 #define _USERS_GROUP_CACHE_H_
 
 #include <map>
-#include <vector>
+#include <list>
 
 #include "bc-server/utils/hash_map.h"
-
-//#include "bc-server/users/current-user.hh"
+#include "bc-server/users/user.h"
+//current-user.hh"
 
 namespace USERS{
 	class group_i;
 	class group_cache {
 	public:
-		typedef std::vector<group_i*> users_groups_type;
+
+
 		//! return single instance of singleton
 		static group_cache* instance();
-		//! get all groups currently logged in user belongs to
-		users_groups_type* cug();
+
+		//! get all groups user belongs to
+		std::list<group_i*> users_groups( user_i *user );
+
 		//! get group represented by database id
 		group_i* get_group( int id );
+
 		//! return all groups known to system
-		std::vector<group_i*> all_groups();
+		std::list<group_i*> all_groups();
 	private:
+		typedef std::list<group_i*> users_groups_type;
+
 		// hash to hold mapping of user id -> groups they belong to
 		typedef gnu::hash_map<int,users_groups_type*, gnu::hash<int>, gnu::equal_to<int> > user_hash_type;
 		// has to hold mapping of database id -> group

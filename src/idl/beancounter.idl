@@ -7,6 +7,7 @@
 #define  __BEANCOUNTER_IDL__
 
 
+
 typedef sequence<string> string_seq;
 
 module ERRORS {
@@ -16,6 +17,11 @@ module ERRORS {
 		VAL_MOD, // value was changed behind our back
 		PERM     // permission conditions would be violated
 	};
+};
+
+
+module PERMS {
+	typedef short perm_code;
 };
 
 module TYPES {
@@ -118,7 +124,7 @@ module TYPES {
 module MODULES {
 
 	typedef string mcode;
-
+ 
 	interface entry : TYPES::savable {
 		//! code module goes by
 		readonly attribute mcode code;
@@ -146,21 +152,15 @@ module MODULES {
 	};
 };
 
-module PERMS {
-	typedef short perm_code;
 
-};
-
-module PERMISSIONS {
+module USERS {
+        // forward declarations
 	interface permission;
+        interface group;
 
 	//!  sequence of permission objects
 	typedef sequence<permission> permissions_seq;
-};
 
-module USERS {
-        // forward declaration
-        interface group;
         //! sequence of group objects
         typedef sequence<group> groups_seq;
 	/*! user, inherits from people::person.  holds
@@ -180,9 +180,11 @@ module USERS {
 		  do anything else with the system. */
 		TYPES::boolean_obj disabled();
 		//! list of permissions account holds 
-		PERMISSIONS::permissions_seq permissions_granted();
+		permissions_seq permissions_granted();
 		//! list of groups account belongs to
 		USERS::groups_seq groups();
+		//! check a single permission for validity on the user's account
+ 		boolean has_perm(in MODULES::mcode mod, in PERMS::perm_code perm);
 	};
 
 	//! sequence of user objects
@@ -190,40 +192,22 @@ module USERS {
 
         /*!  group, holds all information about a user group.  */ 
         interface group : TYPES::savable {
-
                 TYPES::string_obj name();
-
                 TYPES::string_obj description();
-
                 USERS::users_seq users_belonging();
-
                 //! list of permissions this group holds 
-                PERMISSIONS::permissions_seq permissions_granted();
-
+                permissions_seq permissions_granted();
                 boolean add_user(in USERS::user user);
-
                 boolean del_user(in USERS::user user);
 
         };
 
 	//! Login, performs an interactive login of an user.
 	interface login {
-		//! Attempt login.  On success returns an user object, on failure raises EXC::permission_deny
+		//! Attempt login.  On success return an user object, on failure return nil reference
 		user attempt (in string user, in string password);
-		// 		//! check a single permission for validity on the user's account
-		// 		boolean has_perm(in short perm);
-		// 		//! check many permissions for validity on the user's account
-		// 		PERMISSIONS::results_seq check_many_perms(in PERMISSIONS::permissions_query perms);
+		void logout();
 	};
-	
-
-
-};
-
-
-
-module PERMISSIONS {
-
 
 
 	//! sequece of permission id's to query
@@ -251,7 +235,9 @@ module PERMISSIONS {
 
 		permissions_seq child_permissions();
 	};
+
 };
+
 
 
 

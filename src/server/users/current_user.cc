@@ -76,9 +76,9 @@ current_user::logout(){
 
 bool
 current_user::login(user_i *user){
-	omni_mutex_lock l( current_user_mutex );
 	bool ret_val = false;
 	hash_type::iterator it = this->cur_user();
+	omni_mutex_lock l( current_user_mutex );
 	if ( users_hash_.end() == it ) {
 		login_info li;
 		li.user = user;
@@ -103,9 +103,7 @@ current_user::reclaim_entries() {
 current_user::hash_type::iterator
 current_user::cur_user(){
 	omni_mutex_lock l( current_user_mutex );
-	hash_type::iterator ret_val;
-	ret_val = users_hash_.find( get_cookie() );
-	return ret_val;
+	return users_hash_.find( get_cookie() );
 }
 
 

@@ -18,10 +18,13 @@
  */
 
 #include "bc-server/users/user.h"
+#include "bc-server/users/permissions_cache.h"
 #include "bc-server/utils/log.h"
 #include "bc-server/utils/user_cookie.h"
 
+
 extern omni_thread::key_t key;
+
 using namespace USERS;
 
 user_i::user_i( int id ) : 
@@ -108,9 +111,9 @@ user_i::disabled(){
 	return ret_val->_this();
 }
 
-PERMISSIONS::permissions_seq*
+permissions_seq*
 user_i::permissions_granted(){
-	PERMISSIONS::permissions_seq *seq = new PERMISSIONS::permissions_seq;
+	permissions_seq *seq = new permissions_seq;
 	return seq;
 }
 
@@ -126,6 +129,14 @@ user_i::sync(){
 	return mr.write_values();
 }
 
+
+
+CORBA::Boolean
+user_i::has_perm(const char* mod, CORBA::Short perm) {
+	//	PERMISSIONS::cache *pcache = PERMISSIONS::cache::instance();
+	//	return pcache->has_perm( this, mod, perm );
+	return true;
+}
 
 int
 user_i::curval(){

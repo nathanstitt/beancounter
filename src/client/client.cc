@@ -18,6 +18,7 @@
  */
 
 #include "bc-corba/beancounter.h"
+#include "bc-corba/perms.h"
 #include "bc-client/utils/cb_ptr.h"
 #include <iostream>
 
@@ -32,21 +33,32 @@ main (int argc, char **argv)
 
 		CORBA::Object_var obj = getObjectReference(orb);
 
-		USERS::user_ptr user_ref = USERS::user::_narrow(obj);
+		USERS::login_ptr login = USERS::login::_narrow(obj);
 
+		
 
-
-		if( CORBA::is_nil( user_ref ) ) {
+		if( CORBA::is_nil( login ) ) {
 			std::cerr << "Can't narrow reference to type user (or it was nil)." << std::endl;
 			return 1;
 		}
-		{
-			UTILS::cb_ptr<TYPES::string_obj_ptr> passwd =  user_ref->password();
-			std::cout << passwd->get() << std::endl;
-			//			std::string a;
-			//			std::cin >> a;
+
+		USERS::user_ptr user = login->attempt( "nas","test" );
+		if ( ! CORBA::is_nil( user ) ){
+			std::cout << "check perm: " << user->has_perm( PERMS::CORE::CODE,PERMS::CORE::PERMS::ID ) << std::endl;
+
 		}
-		//		CORBA::release( user_ref );
+
+		login->logout();
+		
+// 		{
+// 			USERS::login_ptr = user_ref->password();
+// 			UTILS::cb_ptr<TYPES::string_obj_ptr> passwd =  
+// 			std::cout << passwd->get() << std::endl;
+// 			//			std::string a;
+// 			//			std::cin >> a;
+// 		}
+
+		CORBA::release( obj );
 		orb->destroy();
 	}
 	catch(CORBA::COMM_FAILURE& ex) {

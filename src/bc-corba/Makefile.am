@@ -1,6 +1,6 @@
 noinst_LIBRARIES = libcorba.a
 
-libcorba_a_SOURCES = beancounter.cc
+libcorba_a_SOURCES = perms.cc beancounter.cc
 
 
 INCLUDES = -I@top_srcdir@/src/bc-corba

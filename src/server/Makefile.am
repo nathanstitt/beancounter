@@ -1,4 +1,4 @@
-SUBDIRS = types sql modules utils users permissions
+SUBDIRS = types sql modules utils users
 
 bin_PROGRAMS = server 
 
@@ -8,10 +8,8 @@ INCLUDES =  -I../common -I../ -I../bc-corba -I@top_srcdir@/src/server/include
 #CXXFLAGS = $(CXXFLAGS) -Wno-ctor-dtor-privacy
 LDFLAGS = -export-dynamic
 
-
 LDADD = \
 modules/libmodules.a \
-permissions/libpermissions.a \
 users/libusers.a \
 types/libtypes.a \
 sql/libsql.a \

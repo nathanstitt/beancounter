@@ -114,7 +114,7 @@ group_cache::add_group_to_user( int user,group_i* group ){
 	if ( user_hash_.end() != it ){
 		(*it).second->push_back( group );
 	} else {
-		std::vector<group_i*> *uv = new std::vector<group_i*>;
+		std::list<group_i*> *uv = new std::list<group_i*>;
 		uv->push_back(group);
 		user_hash_[ user ] = uv;
 	}
@@ -122,27 +122,21 @@ group_cache::add_group_to_user( int user,group_i* group ){
 }
 
 
-group_cache::users_groups_type*
-group_cache::cug(){
-	users_groups_type *ret_val;
-
- 	USERS::current_user *cur_user = USERS::current_user::instance();
-
- 	USERS::user_i *user = cur_user->user();
-
- 	if ( user ) {
-		omni_mutex_lock l( groups_mutex );
- 		user_hash_type::iterator it = user_hash_.find( user->curval() );
- 		if ( user_hash_.end() != it ){
- 			ret_val = (*it).second;
- 		}
- 	}
+std::list<group_i*>
+group_cache::users_groups( user_i *user ){
+	std::list<group_i*> ret_val;
+	omni_mutex_lock l( groups_mutex );
+	user_hash_type::iterator it = user_hash_.find( user->curval() );
+	if ( user_hash_.end() != it ){
+		ret_val = *(*it).second;
+	}
+ 	
 	return ret_val;
 }
 
-std::vector<group_i*>
+std::list<group_i*>
 group_cache::all_groups(){
-	std::vector<group_i*> ret_val;
+	std::list<group_i*> ret_val;
 	for ( group_hash_type::iterator it = group_hash_.begin(); group_hash_.end() != it; it++){
 		ret_val.push_back( (*it).second );
 	}
