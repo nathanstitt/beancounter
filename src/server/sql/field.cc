@@ -64,12 +64,12 @@ SQL::field::unlock(){
 
 
 std::string
-SQL::field::name(){
+SQL::field::name() const{
 	return name_;
 }
 
 std::string
-SQL::field::table(){
+SQL::field::table() const{
 	return table_;
 }
 
@@ -85,18 +85,18 @@ SQL::field::string_set(const std::string& value ){
 }
 
 std::string
-SQL::field::string_get(){
+SQL::field::string_get() const {
 	return this->string_curval();
 }
 
 bool
-SQL::field::is_set(){
+SQL::field::is_set() const {
 	return is_set_;
 }
 
 
 bool
-SQL::field::is_modified(){
+SQL::field::is_modified() const{
 	std::cout << this->string_curval() << " " <<  orig_value_ << "\n";
 	return	( this->string_curval() != orig_value_ );
 }

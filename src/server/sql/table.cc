@@ -28,7 +28,7 @@ SQL::table::table( const std::string& name) :
 }
 
 std::string
-SQL::table::table_name() {
+SQL::table::table_name() const {
         return name_;
 }
 

@@ -54,7 +54,7 @@ namespace SQL {
 			return new valued_field<CONV_FUNC>( *this );
 		}
 
-		virtual valued_field<conv_func>* create() const {
+		virtual valued_field<CONV_FUNC>* create() const {
 			return new valued_field<CONV_FUNC>();
 		}
 
@@ -82,7 +82,7 @@ namespace SQL {
 			this->set_value( conv_func.from_string( value ) );
 		}
 
-		virtual std::string string_curval(){
+		virtual std::string string_curval() const {
 			return conv_func.to_string( value_ );
 		}
 

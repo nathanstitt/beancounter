@@ -82,7 +82,7 @@ cache::get_entry( int id ){
 
 
 cache::cache(){
-	SQL::TABLES::modules::id_v = id_field;
+	//SQL::TABLES::modules::id_v = id_field;
 	SQL::sql_ptr sql;
 	
 	

@@ -44,10 +44,10 @@ namespace SQL{
 			return dynamic_cast<T*>( (*this)[ index ] );
 		}
 
-		std::vector<field*>::const_iterator begin() const;
-		std::vector<field*>::const_iterator  end() const;
-		std::vector<field*>::iterator begin();
-		std::vector<field*>::iterator  end();
+		const_iterator begin() const;
+		const_iterator  end() const;
+		iterator begin();
+		iterator  end();
 
 		~row_container();
 	private:

@@ -27,7 +27,7 @@ namespace SQL {
 	class table {
 	public:
 		table( const std::string& name);
-		std::string table_name();
+		std::string table_name() const;
 		virtual ~table();
 	protected:
 		std::string name_;

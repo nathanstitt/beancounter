@@ -21,17 +21,31 @@
 #ifndef _SQL_RECORDSET_H_
 #define _SQL_RECORDSET_H_
 
+#include "bc-server/sql/field.h"
+#include "bc-server/sql/table.h"
+#include "bc-server/sql/row_container.h"
+
+#include <list>
 
 namespace SQL {
 
 	class recordset {
 	public:
-		recordset( const SQL::table& table );
+		typedef std::list<row_container*>::iterator iterator;
+		typedef std::list<row_container*>::const_iterator const_iterator;
 
+		recordset( const SQL::table& table, 
+			   const SQL::row_container &row, 
+			   const SQL::field& where );
 
+		const_iterator begin() const;
+		const_iterator  end() const;
+		iterator begin();
+		iterator end();
 
+		~recordset();
 	private:
-		SQL::table table_;
+		std::list<SQL::row_container*> container_;
 	};
 
 }

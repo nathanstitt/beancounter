@@ -27,7 +27,7 @@ namespace UTILS {
 	struct strtoi {
 		typedef int result_type;
 		typedef std::string argument_type;
-		result_type operator()(const argument_type& x) { 
+		result_type operator()(const argument_type& x) const { 
 			return atoi( x.c_str() );
 		}
 	};
@@ -35,7 +35,7 @@ namespace UTILS {
 	struct itostr {
 		typedef std::string result_type;
 		typedef int argument_type;
-		result_type operator()(argument_type x) { 
+		result_type operator()(argument_type x) const { 
 			std::stringstream val;
 			val << x;
 			return val.str();
@@ -53,7 +53,7 @@ namespace UTILS {
 	struct strtobool {
 		typedef bool result_type;
 		typedef std::string argument_type;
-		result_type operator()(const argument_type& x) { 
+		result_type operator()(const argument_type& x) const { 
 			result_type ret_val = false;
 			if ( "t" == x || "T" == x || "y" == x || "Y" == x || "1" == x ) {
 				ret_val = true;
@@ -65,7 +65,7 @@ namespace UTILS {
 	struct booltostr {
 		typedef bool argument_type;
 		typedef std::string result_type;
-		result_type operator()(argument_type x) { 
+		result_type operator()(argument_type x) const { 
 			std::string ret_val;
 			if ( true == x ) {
 				ret_val = "t";
@@ -84,10 +84,10 @@ namespace UTILS {
 
 	struct str_t {
 		typedef std::string value_type;
-		value_type from_string(const std::string& str){
+		value_type from_string(const std::string& str) const{
 			return std::string(str);
 		}
-		value_type to_string(const std::string& str){
+		value_type to_string(const std::string& str) const{
 			return std::string(str);
 		}
 	};

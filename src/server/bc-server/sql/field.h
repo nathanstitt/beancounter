@@ -34,13 +34,13 @@ namespace SQL {
 		void lock();
 		void unlock();
 
-		std::string name();
-		std::string table();
+		std::string name() const;
+		std::string table() const;
 
 		void string_set(const std::string& value );
-		std::string string_get();
-		bool is_set();
-		bool is_modified();
+		std::string string_get() const;
+		bool is_set() const;
+		bool is_modified() const;
 		std::string final();
 
 		std::string operator=(const std::string& value);
@@ -61,7 +61,7 @@ namespace SQL {
 
 		virtual void unset_notifying_field()=0;
 		virtual void set_string_value( const std::string& value ) = 0;
-		virtual std::string string_curval()=0;
+		virtual std::string string_curval() const = 0;
 
 		std::string orig_value_;
 		bool is_set_;

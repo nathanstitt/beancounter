@@ -103,7 +103,7 @@ namespace SQL {
 			this->set_value( conv_func.from_string( value ) );
 		}
 
-		virtual std::string string_curval(){
+		virtual std::string string_curval() const {
 			return conv_func.to_string( value_ );
 		}
 
