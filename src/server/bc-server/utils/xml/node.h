@@ -374,7 +374,7 @@ namespace utils {
 			friend class tree_parser;
 			friend class node_iterator;
 		}; // end xml::node class
-
+		
 	} // end xml namespace
 
 } // end utils namespace
