@@ -62,8 +62,9 @@ namespace USERS {
 		//! save object state to database
 		virtual CORBA::Boolean sync();
 		//! check a single permission for validity on the user's account
-
 		CORBA::Boolean has_perm(const char* mod, CORBA::Short perm);
+		//! is password valid for this account?
+		bool is_password_valid( const std::string &password );
 
 		virtual int curval();
 		int operator=( int value );

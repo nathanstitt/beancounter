@@ -38,11 +38,7 @@ namespace UTILS {
 		std::string salt();
 		crypt_pass();
 		crypt_pass( const crypt_pass& );
-
 		bool refresh_pool();
-
-		std::vector<unsigned char> rand_buffer_;
-
 };
 
 

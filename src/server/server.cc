@@ -36,6 +36,9 @@
 #include <signal.h>
 
 
+
+#include "bc-server/utils/crypt_pass.h"
+
 bool init_logging();
 bool init_shutdown_thread();
 bool init_corba(int argc, char **argv);
@@ -45,14 +48,22 @@ bool init_corba(int argc, char **argv);
 int main(int argc, char **argv)
 {
 	bool status = true;
-	if ( init_logging() &&  init_shutdown_thread() ) {
+	init_logging() ;
+	UTILS::crypt_pass *cp = UTILS::crypt_pass::instance();
+	std::string crypted = cp->encrypt( "test" );
+	
+	std::cout << "crypt: " << crypted << " compares " << cp->compare("test",crypted) << std::endl;
 
-		(*LOG(LOG_NOTICE,"server")) << "begining operation - starting corba" << std::endl;
-		init_corba( argc,argv );
-		(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
-	} else {
-		(*LOG(LOG_NOTICE,"server")) << "failed to start server" << std::endl;
-	}
+
+// 	if ( init_logging() &&  init_shutdown_thread() ) {
+
+// 		(*LOG(LOG_NOTICE,"server")) << "begining operation - starting corba" << std::endl;
+// 		init_corba( argc,argv );
+// 		(*LOG(LOG_NOTICE,"server")) << "shutdown cleanly" << std::endl;
+// 	} else {
+// 		(*LOG(LOG_NOTICE,"server")) << "failed to start server" << std::endl;
+// 	}
+
 
 
 	return ! status;

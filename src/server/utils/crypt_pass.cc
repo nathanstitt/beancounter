@@ -37,11 +37,9 @@ const char *const seedchars = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk
 
 static const int buffer_size = 600;
 
+unsigned char buffer[buffer_size];
 
-
-crypt_pass::crypt_pass() :
-	rand_buffer_( buffer_size )
-{
+crypt_pass::crypt_pass() {
 
 	this->refresh_pool();
 }
@@ -74,10 +72,10 @@ crypt_pass::salt(){
 		this->refresh_pool();
 	}
 	for ( int i = 0; i < 2; i++ ) {
-		ret_val += seedchars[ rand_buffer_[current_pos-i]  >> 2 ];
-		ret_val += seedchars[ ((rand_buffer_[current_pos-i] & 3) << 4) | ( rand_buffer_[current_pos-(i+1)] >> 4) ];
-		ret_val += seedchars[ ((rand_buffer_[current_pos-(i+1)] & 0xF) << 2) | (rand_buffer_[current_pos-(i+2)] >> 6) ];
-		ret_val += seedchars[ rand_buffer_[current_pos-(i+2)] & 0x3F ];
+		ret_val += seedchars[ buffer[current_pos-i]  >> 2 ];
+		ret_val += seedchars[ ((buffer[current_pos-i] & 3) << 4) | ( buffer[current_pos-(i+1)] >> 4) ];
+		ret_val += seedchars[ ((buffer[current_pos-(i+1)] & 0xF) << 2) | (buffer[current_pos-(i+2)] >> 6) ];
+		ret_val += seedchars[ buffer[current_pos-(i+2)] & 0x3F ];
 		current_pos -= 3;		
 	}
 	return ret_val;
@@ -87,15 +85,12 @@ crypt_pass::salt(){
 bool
 crypt_pass::refresh_pool(){
 	(*LOG(LOG_NOTICE,"crypt_pass")) << "reading " << buffer_size << " bytes from /dev/urandom" << std::endl;
-
 	std::ifstream rand_dev ("/dev/urandom", std::ios::in | std::ios::binary);
 	rand_buffer_mutex_.lock();
-
-	for ( std::vector<unsigned char>::iterator it = rand_buffer_.begin(); rand_buffer_.end() != it; it++ ) {
-		rand_dev >> (*it);
+	for ( int i = 0 ; i <= buffer_size; i++ ){
+		rand_dev >> buffer[i];
 	}
 	current_pos=buffer_size;	
-
 	rand_buffer_mutex_.unlock();
 	rand_dev.close();
 	return true;
