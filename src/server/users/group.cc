@@ -68,9 +68,9 @@ group_i::set_id(int value){
 }
 
 
-TYPES::string_obj_ptr
+types::string_obj_ptr
 group_i::name(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	types::string_obj_i *ret_val = new types::string_obj_i("Name");
 	name_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );
@@ -78,9 +78,9 @@ group_i::name(){
 	return ret_val->_this();
 }
 
-TYPES::string_obj_ptr 
+types::string_obj_ptr 
 group_i::description(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	types::string_obj_i *ret_val = new types::string_obj_i("Name");
 	description_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );

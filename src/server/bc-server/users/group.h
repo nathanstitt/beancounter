@@ -34,7 +34,7 @@
 namespace USERS {
 
 	class group_i : public virtual POA_USERS::group,
-			public TYPES::savable_i
+			public types::savable_i
 	{
 	public:
 		//! create object with values taken from database key id
@@ -42,9 +42,9 @@ namespace USERS {
 		//! create blank object
 		group_i();
 		//! return name of group
-		TYPES::string_obj_ptr name();
+		types::string_obj_ptr name();
 		//! return description of group
-		TYPES::string_obj_ptr description();
+		types::string_obj_ptr description();
 		//! return users belonging to group
 		USERS::users_seq* users_belonging();
 		//! list of permissions this group holds 
@@ -71,8 +71,8 @@ namespace USERS {
 	
 		// various database fields used
 		typedef utils::tuple<
-			sql::TABLES::groups::name<TYPES::string_obj_i>,
-			sql::TABLES::groups::description<TYPES::string_obj_i> 
+			sql::TABLES::groups::name<types::string_obj_i>,
+			sql::TABLES::groups::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
@@ -81,8 +81,8 @@ namespace USERS {
 		sql::TABLES::groups::groups_seq<> sequence_;
 		sql::TABLES::groups::id<> where_;
 
-		sql::TABLES::groups::name<TYPES::string_obj_i> *name_;
-		sql::TABLES::groups::description<TYPES::string_obj_i> *description_;
+		sql::TABLES::groups::name<types::string_obj_i> *name_;
+		sql::TABLES::groups::description<types::string_obj_i> *description_;
 	};
 
 

@@ -21,7 +21,7 @@
 
 #include "bc-server/types/savable.h"
 
-using namespace TYPES;
+using namespace types;
 
 savable_i::savable_i( const std::string& label ) :
 	base_i( label )

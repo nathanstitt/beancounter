@@ -22,7 +22,7 @@
 #include "bc-server/types/multi_choice_string.h"
 
 
-using namespace TYPES;
+using namespace types;
 
 
 multi_choice_string_i::multi_choice_string_i( const std::string& label ) :

@@ -18,14 +18,14 @@
  */
 
 
-#ifndef _TYPES_SAVABLE_H_
-#define _TYPES_SAVABLE_H_
+#ifndef _types_SAVABLE_H_
+#define _types_SAVABLE_H_
 
 #include "bc-server/types/base.h"
 
-namespace TYPES {
+namespace types {
 	class savable_i :
-		public virtual POA_TYPES::savable,
+		public virtual POA_types::savable,
 		public base_i
 	{
 	public:
@@ -39,4 +39,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_SAVABLE_H_
+#endif // _types_SAVABLE_H_

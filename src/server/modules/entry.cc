@@ -94,16 +94,16 @@ entry_i::code(){
 	return CORBA::string_dup( code_->string_get().c_str() );
 }
 
-TYPES::string_obj_ptr
+types::string_obj_ptr
 entry_i::name(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	types::string_obj_i *ret_val = new types::string_obj_i("Name");
 	name_->observe( ret_val );
 	return ret_val->_this();
 }
 
-TYPES::string_obj_ptr
+types::string_obj_ptr
 entry_i::description(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Description");
+	types::string_obj_i *ret_val = new types::string_obj_i("Description");
 	description_->observe( ret_val );
 	return ret_val->_this();
 }

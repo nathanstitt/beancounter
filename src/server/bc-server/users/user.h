@@ -36,25 +36,25 @@ namespace USERS {
 
 	class user_i :
 		public virtual POA_USERS::user,
-                public TYPES::savable_i
+                public types::savable_i
 	{
 	public:
 		user_i( int id );
 		user_i();
 
 		//! Date user last logged in
-		virtual TYPES::date_obj_ptr last_login();
+		virtual types::date_obj_ptr last_login();
 		//! Date account was created.
-		virtual TYPES::date_obj_ptr created_on();
+		virtual types::date_obj_ptr created_on();
 		//! user's login
-		virtual TYPES::string_obj_ptr login();
-		//! Password TYPES::string_obj_ptr
-		virtual TYPES::string_obj_ptr  password();
+		virtual types::string_obj_ptr login();
+		//! Password types::string_obj_ptr
+		virtual types::string_obj_ptr  password();
 		/*! is account active.  For various reasons, administrators may wish to 
 		  temporarily deactivate accounts rather than outright deleting them.
 		  If account is deactivated the user will be unable to login, or
 		  do anything else with the system. */
-		virtual TYPES::boolean_obj_ptr disabled();
+		virtual types::boolean_obj_ptr disabled();
 		//! list of permissions account holds 
 		virtual permissions_seq* permissions_granted();
 		//! list of groups account belongs to
@@ -79,11 +79,11 @@ namespace USERS {
 	
 		// various database fields used
 		typedef utils::tuple<
-			sql::TABLES::users::last_login<TYPES::date_obj_i>,
-			sql::TABLES::users::created_on<TYPES::date_obj_i>,
-			sql::TABLES::users::login<TYPES::string_obj_i>,
-			sql::TABLES::users::disabled<TYPES::boolean_obj_i>,
-			sql::TABLES::users::password<TYPES::string_obj_i>
+			sql::TABLES::users::last_login<types::date_obj_i>,
+			sql::TABLES::users::created_on<types::date_obj_i>,
+			sql::TABLES::users::login<types::string_obj_i>,
+			sql::TABLES::users::disabled<types::boolean_obj_i>,
+			sql::TABLES::users::password<types::string_obj_i>
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
@@ -92,11 +92,11 @@ namespace USERS {
  		sql::TABLES::users::id<> where_;
  		sql::TABLES::users::users_seq<> sequence_;
 
- 		sql::TABLES::users::last_login<TYPES::date_obj_i> 	*last_login_;
- 		sql::TABLES::users::created_on<TYPES::date_obj_i> 	*created_on_;
- 		sql::TABLES::users::login<TYPES::string_obj_i> 		*login_;
- 		sql::TABLES::users::disabled<TYPES::boolean_obj_i> 	*disabled_;
- 		sql::TABLES::users::password<TYPES::string_obj_i> 	*password_;
+ 		sql::TABLES::users::last_login<types::date_obj_i> 	*last_login_;
+ 		sql::TABLES::users::created_on<types::date_obj_i> 	*created_on_;
+ 		sql::TABLES::users::login<types::string_obj_i> 		*login_;
+ 		sql::TABLES::users::disabled<types::boolean_obj_i> 	*disabled_;
+ 		sql::TABLES::users::password<types::string_obj_i> 	*password_;
 	};
 }
 

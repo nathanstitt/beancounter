@@ -21,7 +21,7 @@
 
 #include "bc-server/types/multi_choice.h"
 
-using namespace TYPES;
+using namespace types;
 
 
 multi_choice_i::multi_choice_i( const std::string& label ) :

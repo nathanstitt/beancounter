@@ -20,7 +20,7 @@
 
 #include "bc-server/types/boolean_obj.h"
 
-using namespace TYPES;
+using namespace types;
 
 boolean_obj_i::boolean_obj_i ( const std::string& label ) :
 	base_i( label ),

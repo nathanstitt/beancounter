@@ -18,17 +18,17 @@
  */
 
 
-#ifndef _TYPES_BOOLEAN_OBJ_H_
-#define _TYPES_BOOLEAN_OBJ_H_
+#ifndef _types_BOOLEAN_OBJ_H_
+#define _types_BOOLEAN_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
 #include <string>
 
-namespace TYPES {
+namespace types {
 	class boolean_obj_i : 
-		public virtual POA_TYPES::boolean_obj,
-		public TYPES::base_i
+		public virtual POA_types::boolean_obj,
+		public types::base_i
 	{
 	public:
 
@@ -49,4 +49,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_BOOLEAN_OBJ_H_
+#endif // _types_BOOLEAN_OBJ_H_

@@ -20,7 +20,7 @@
 
 #include "bc-server/types/long_obj.h"
 
-using namespace TYPES;
+using namespace types;
 
 long_obj_i::long_obj_i( CORBA::Long value,
 			const std::string& label ) :

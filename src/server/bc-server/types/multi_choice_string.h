@@ -18,17 +18,17 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef __TYPES_MULTI_CHOICE_STRING_H__
-#define __TYPES_MULTI_CHOICE_STRING_H__
+#ifndef __types_MULTI_CHOICE_STRING_H__
+#define __types_MULTI_CHOICE_STRING_H__
 
 #include <string>
 #include "bc-server/types/multi_choice.h"
 #include "bc-corba/beancounter.h"
 
 
-namespace TYPES {
+namespace types {
 	class multi_choice_string_i :
-		public virtual POA_TYPES::multi_choice_string,
+		public virtual POA_types::multi_choice_string,
 		public multi_choice_i
 	{
 	public:
@@ -46,4 +46,4 @@ namespace TYPES {
 	};
 }
 
-#endif // __TYPES_MULTI_CHOICE_STRING_H__
+#endif // __types_MULTI_CHOICE_STRING_H__

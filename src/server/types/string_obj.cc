@@ -20,7 +20,7 @@
 #include "bc-server/types/string_obj.h"
 
 
-using namespace TYPES;
+using namespace types;
 
 string_obj_i::string_obj_i ( const std::string& label ) :
 	base_i( label )

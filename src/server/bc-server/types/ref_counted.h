@@ -19,8 +19,8 @@
 
 
 
-#ifndef _TYPES_REF_COUNTED_
-#define _TYPES_REF_COUNTED_
+#ifndef _types_REF_COUNTED_
+#define _types_REF_COUNTED_
 
 #include <string>
 
@@ -28,9 +28,9 @@
 #include "bc-server/sql/base_field.h"
 #include "omnithread.h"
 
-namespace TYPES {
+namespace types {
 	class ref_counted_i :
-		public virtual POA_TYPES::ref_counted
+		public virtual POA_types::ref_counted
 	{
 	public:
 		//! destroy instance 
@@ -58,4 +58,4 @@ namespace TYPES {
 
 };
 
-#endif // _TYPES_REF_COUNTED
+#endif // _types_REF_COUNTED

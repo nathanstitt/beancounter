@@ -17,8 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _TYPES_BASE_H_
-#define _TYPES_BASE_H_
+#ifndef _types_BASE_H_
+#define _types_BASE_H_
 
 #include <string>
 
@@ -26,10 +26,10 @@
 #include "bc-server/sql/base_field.h"
 #include "bc-server/types/ref_counted.h"
 
-namespace TYPES {
+namespace types {
 	//! our base type, holds attributes common to most if not all corba based objects
 	class base_i :
-		public virtual POA_TYPES::base,
+		public virtual POA_types::base,
 		public ref_counted_i  {
 	public:
 		//! ctor, sets label to a very default value
@@ -85,4 +85,4 @@ namespace TYPES {
 	};
 
 }
-#endif // _TYPES_BASE_H_
+#endif // _types_BASE_H_

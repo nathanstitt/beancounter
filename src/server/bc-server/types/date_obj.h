@@ -18,17 +18,17 @@
  */
 
 
-#ifndef _TYPES_DATE_OBJ_H_
-#define _TYPES_DATE_OBJ_H_
+#ifndef _types_DATE_OBJ_H_
+#define _types_DATE_OBJ_H_
 
 #include "bc-server/types/base.h"
 #include "bc-corba/beancounter.h"
 #include <string>
 
-namespace TYPES {
+namespace types {
 	//! class to represent a date
-	class date_obj_i : public virtual POA_TYPES::date_obj,
-			   public TYPES::base_i
+	class date_obj_i : public virtual POA_types::date_obj,
+			   public types::base_i
 	{
 	public:
 		//! ctor, set date to unix timestamp value
@@ -58,4 +58,4 @@ namespace TYPES {
 
 }
 
-#endif // _TYPES_DATE_OBJ_H_
+#endif // _types_DATE_OBJ_H_

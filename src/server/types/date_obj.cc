@@ -23,7 +23,7 @@
 #include "bc-server/types/date_obj.h"
 #include <time.h>
 
-using namespace TYPES;
+using namespace types;
 
 date_obj_i::date_obj_i( CORBA::Long value,
 			const std::string& label ) :

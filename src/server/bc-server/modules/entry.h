@@ -32,7 +32,7 @@ namespace modules {
 	//! holds all information about a module ( shared object, generally )
         class entry_i :
                 public virtual POA_modules::entry,
-                public TYPES::savable_i
+                public types::savable_i
         {
         public:
 		//! ctor, initialize from database id id
@@ -50,9 +50,9 @@ namespace modules {
 		//! code module goes by
                 virtual modules::mcode code();
 		//! name of module
-                virtual TYPES::string_obj_ptr name();
+                virtual types::string_obj_ptr name();
 		//! description of module
-                virtual TYPES::string_obj_ptr description();
+                virtual types::string_obj_ptr description();
 		//! set module to correspond to database id given by val
 		int operator = (int id);
 		//! return current value of database id
@@ -62,8 +62,8 @@ namespace modules {
         private:
 		typedef utils::tuple<
 			sql::TABLES::modules::code<>,
-			sql::TABLES::modules::name<TYPES::string_obj_i>,
-			sql::TABLES::modules::description<TYPES::string_obj_i> 
+			sql::TABLES::modules::name<types::string_obj_i>,
+			sql::TABLES::modules::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
@@ -81,8 +81,8 @@ namespace modules {
 		sql::TABLES::modules::modules_seq<> sequence_;
 
 		sql::TABLES::modules::code<> *code_;
-		sql::TABLES::modules::name<TYPES::string_obj_i> *name_;
-		sql::TABLES::modules::description<TYPES::string_obj_i> *description_;
+		sql::TABLES::modules::name<types::string_obj_i> *name_;
+		sql::TABLES::modules::description<types::string_obj_i> *description_;
 	};
 }
 

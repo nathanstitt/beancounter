@@ -24,7 +24,7 @@
 
 extern PortableServer::POA_var poa;
 
-using namespace TYPES;
+using namespace types;
 
 ref_counted_i::ref_counted_i() :
 	count_ ( 0 )	

@@ -18,18 +18,18 @@
  */
 
 
-#ifndef _TYPES_STRING_OBJ_H_
-#define _TYPES_STRING_OBJ_H_
+#ifndef _types_STRING_OBJ_H_
+#define _types_STRING_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
 #include <string>
 
-namespace TYPES {
+namespace types {
 	//! class to hold a string value
 	class string_obj_i : 
-		public virtual POA_TYPES::string_obj,
-		public TYPES::base_i
+		public virtual POA_types::string_obj,
+		public types::base_i
 	{
 	public:
 		//! ctor
@@ -53,4 +53,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_STRING_OBJ_H_
+#endif // _types_STRING_OBJ_H_

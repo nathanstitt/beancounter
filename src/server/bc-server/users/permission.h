@@ -34,7 +34,7 @@
 namespace USERS {
 	class cache;
 	class permission_i : public virtual POA_USERS::permission,
-			     public TYPES::savable_i
+			     public types::savable_i
 	{
 		friend class permissions_cache;
 	public:
@@ -63,9 +63,9 @@ namespace USERS {
 		//! remove the group from this permission
 		CORBA::Boolean del_group( USERS::group_ptr group );
 		//! return the name
-		TYPES::string_obj_ptr name();
+		types::string_obj_ptr name();
 		//! return the description
-		TYPES::string_obj_ptr description();
+		types::string_obj_ptr description();
 		//! assign the permission to use database id 
 		int operator=( int id );
 		//! return the database id the permission refers to
@@ -86,16 +86,16 @@ namespace USERS {
 		// various database fields used
 		typedef utils::tuple<
 			sql::TABLES::permissions::code<>,
-			sql::TABLES::permissions::name<TYPES::string_obj_i>,
-			sql::TABLES::permissions::description<TYPES::string_obj_i> 
+			sql::TABLES::permissions::name<types::string_obj_i>,
+			sql::TABLES::permissions::description<types::string_obj_i> 
 		> tuple_type;
 
 		sql::recordset<tuple_type> rs;
 		sql::row<tuple_type> *row;
 
 		sql::TABLES::permissions::code<> *code_;
-		sql::TABLES::permissions::name<TYPES::string_obj_i> *name_;
-		sql::TABLES::permissions::description<TYPES::string_obj_i> *description_;
+		sql::TABLES::permissions::name<types::string_obj_i> *name_;
+		sql::TABLES::permissions::description<types::string_obj_i> *description_;
 
 		sql::TABLES::permissions::id<> where_;
 		sql::TABLES::permissions::permissions_seq<> sequence_;

@@ -17,16 +17,16 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _TYPES_MULTI_CHOICE_H_
-#define _TYPES_MULTI_CHOICE_H_
+#ifndef _types_MULTI_CHOICE_H_
+#define _types_MULTI_CHOICE_H_
 
 #include "bc-server/types/base.h"
 #include "bc-corba/beancounter.h"
 
 
-namespace TYPES {
+namespace types {
 	class multi_choice_i :
-		public virtual POA_TYPES::multi_choice_string,
+		public virtual POA_types::multi_choice_string,
 		public base_i  {
 	public:
 		multi_choice_i( const std::string& label="Multi-Choice" );
@@ -54,4 +54,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_MULTI_CHOICE_H_
+#endif // _types_MULTI_CHOICE_H_

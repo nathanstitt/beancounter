@@ -80,16 +80,16 @@ permission_i::sync(){
  	return ret_val;
 }
 
-TYPES::string_obj_ptr
+types::string_obj_ptr
 permission_i::name(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i;
+	types::string_obj_i *ret_val = new types::string_obj_i;
 	name_->observe( ret_val );
 	return ret_val->_this();
 }
 
-TYPES::string_obj_ptr
+types::string_obj_ptr
 permission_i::description(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i;
+	types::string_obj_i *ret_val = new types::string_obj_i;
 	description_->observe( ret_val );
 	return ret_val->_this();
 }

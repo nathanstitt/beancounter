@@ -21,7 +21,7 @@
 #include "bc-server/types/short_obj.h"
 
 
-using namespace TYPES;
+using namespace types;
 
 short_obj_i::short_obj_i( CORBA::Short value,
 			  const std::string& label ) :

@@ -21,7 +21,7 @@
 
 #include "bc-server/types/base.h"
 
-using namespace TYPES;
+using namespace types;
 
 base_i::base_i( const std::string& label ) :
 	label_(label),

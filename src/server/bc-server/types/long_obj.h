@@ -17,16 +17,16 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#ifndef _TYPES_LONG_OBJ_H_
-#define _TYPES_LONG_OBJ_H_
+#ifndef _types_LONG_OBJ_H_
+#define _types_LONG_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
 #include <string>
 
-namespace TYPES {
-	class long_obj_i : public virtual POA_TYPES::long_obj,
-			   public TYPES::base_i
+namespace types {
+	class long_obj_i : public virtual POA_types::long_obj,
+			   public types::base_i
 	{
 	public:
 		long_obj_i( CORBA::Long value,
@@ -47,4 +47,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_LONG_OBJ_H_
+#endif // _types_LONG_OBJ_H_

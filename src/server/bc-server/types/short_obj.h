@@ -18,16 +18,16 @@
  */
 
 
-#ifndef _TYPES_SHORT_OBJ_H_
-#define _TYPES_SHORT_OBJ_H_
+#ifndef _types_SHORT_OBJ_H_
+#define _types_SHORT_OBJ_H_
 
 #include "bc-corba/beancounter.h"
 #include "bc-server/types/base.h"
 #include <string>
 
-namespace TYPES {
-	class short_obj_i : public virtual POA_TYPES::short_obj,
-			    public TYPES::base_i {
+namespace types {
+	class short_obj_i : public virtual POA_types::short_obj,
+			    public types::base_i {
 	public:
 		
 		short_obj_i( CORBA::Short value,
@@ -48,4 +48,4 @@ namespace TYPES {
 	};
 }
 
-#endif // _TYPES_SHORT_OBJ_H_
+#endif // _types_SHORT_OBJ_H_

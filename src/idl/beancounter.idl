@@ -24,7 +24,7 @@ module PERMS {
 	typedef short perm_code;
 };
 
-module TYPES {
+module types {
 
 	interface ref_counted {
 		void destroy();
@@ -77,35 +77,35 @@ module TYPES {
 		boolean remove (in string name);
 	};
 
-	interface string_obj : TYPES::base {
+	interface string_obj : types::base {
 		//! get value
 		string get();
 		//! set value
 		boolean set( in string val );
 	};
 
-	interface short_obj : TYPES::base {
+	interface short_obj : types::base {
 		//! get value
 		short get();
 		//! set value
 		boolean set(in short val);
 	};
 
-	interface long_obj : TYPES::base {
+	interface long_obj : types::base {
 		//! get value
 		long get();
 		//! set value
 		boolean set(in long val);
 	};
 
-	interface boolean_obj : TYPES::base {
+	interface boolean_obj : types::base {
 		//! get value
 		boolean get();
 		//! set value
 		boolean set(in boolean val);
 	};
 
- 	interface date_obj : TYPES::base {
+ 	interface date_obj : types::base {
 		//! return the date as a unix timestamp value
 		long get();
 		//! set the date class
@@ -125,15 +125,15 @@ module modules {
 
 	typedef string mcode;
  
-	interface entry : TYPES::savable {
+	interface entry : types::savable {
 		//! code module goes by
 		readonly attribute mcode code;
 		//! return if module is active or not
 		boolean is_active();
 		//! name of module
-		TYPES::string_obj name();
+		types::string_obj name();
 		//! description of module
-		TYPES::string_obj description();
+		types::string_obj description();
 	};
 
 	typedef sequence<entry> modules_seq;
@@ -165,20 +165,20 @@ module USERS {
         typedef sequence<group> groups_seq;
 	/*! user, inherits from people::person.  holds
 	  info about an user's account */
-	interface user : TYPES::savable {
+	interface user : types::savable {
 		//! Date user last logged in
-		TYPES::date_obj last_login();
+		types::date_obj last_login();
 		//! Date account was created.
-		TYPES::date_obj created_on();
+		types::date_obj created_on();
 		//! user's login
-		TYPES::string_obj login();
+		types::string_obj login();
 		//! Password
-		TYPES::string_obj password();
+		types::string_obj password();
 		/*! is account active.  For various reasons, administrators may wish to 
 		  temporarily disable accounts rather than outright deleting them.
 		  If account is disabled the user will be unable to login, or
 		  do anything else with the system. */
-		TYPES::boolean_obj disabled();
+		types::boolean_obj disabled();
 		//! list of permissions account holds 
 		permissions_seq permissions_granted();
 		//! list of groups account belongs to
@@ -191,9 +191,9 @@ module USERS {
         typedef sequence<user> users_seq;
 
         /*!  group, holds all information about a user group.  */ 
-        interface group : TYPES::savable {
-                TYPES::string_obj name();
-                TYPES::string_obj description();
+        interface group : types::savable {
+                types::string_obj name();
+                types::string_obj description();
                 USERS::users_seq users_belonging();
                 //! list of permissions this group holds 
                 permissions_seq permissions_granted();
@@ -215,9 +215,9 @@ module USERS {
 	//! sequence of results returned from the query.
 	//	typedef sequence<perm_result> results_seq;
 
-	interface permission : TYPES::savable {
-		TYPES::string_obj name();
-		TYPES::string_obj description();
+	interface permission : types::savable {
+		types::string_obj name();
+		types::string_obj description();
 
 		permission parent();
 

@@ -74,25 +74,25 @@ user_i::set_id(int value){
 
 
 
-TYPES::date_obj_ptr
+types::date_obj_ptr
 user_i::last_login(){
-	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
+	types::date_obj_i *ret_val = new types::date_obj_i;
 	last_login_->observe( ret_val );
 	return ret_val->_this();
 }
 
 //! Date account was created.
-TYPES::date_obj_ptr
+types::date_obj_ptr
 user_i::created_on(){
-	TYPES::date_obj_i *ret_val = new TYPES::date_obj_i;
+	types::date_obj_i *ret_val = new types::date_obj_i;
 	last_login_->observe( ret_val );
 	return ret_val->_this();
 }
 
 //! user's login
-TYPES::string_obj_ptr
+types::string_obj_ptr
 user_i::login(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Name");
+	types::string_obj_i *ret_val = new types::string_obj_i("Name");
 	std::cout << ret_val->get() << std::endl;
 	login_->observe ( ret_val );
 	ret_val->set_mandatory( true );
@@ -100,10 +100,10 @@ user_i::login(){
 }
 
 //! Password
-//TYPES::string_obj_ptr
-TYPES::string_obj_ptr
+//types::string_obj_ptr
+types::string_obj_ptr
 user_i::password(){
-	TYPES::string_obj_i *ret_val = new TYPES::string_obj_i("Password");
+	types::string_obj_i *ret_val = new types::string_obj_i("Password");
 	password_->observe( ret_val );
 	if ( id_ ) {
 		ret_val->set_mandatory( true );
@@ -116,9 +116,9 @@ user_i::password(){
 	return ret_val->_this();	
 }
 
-TYPES::boolean_obj_ptr
+types::boolean_obj_ptr
 user_i::disabled(){
-	TYPES::boolean_obj_i *ret_val = new TYPES::boolean_obj_i();
+	types::boolean_obj_i *ret_val = new types::boolean_obj_i();
 	disabled_->observe( ret_val );
 	return ret_val->_this();
 }
